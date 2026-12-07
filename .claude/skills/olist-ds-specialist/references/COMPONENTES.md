@@ -1,8 +1,8 @@
 # Componentes — API Completa
 
 **Auto-gerado por `npm run build`**
-**Última atualização:** 2026-11-18
-**Versão do pacote:** 1.0.84
+**Última atualização:** 2026-12-07
+**Versão do pacote:** 1.1.0
 **Versão da skill:** 3.25
 
 ---

@@ -1,8 +1,8 @@
 # Olist Design System — Wiki
 
-**Pacote:** `@pedrohenriquevalentim/olist-ds@1.0.84`  
+**Pacote:** `@pedrohenriquevalentim/olist-ds@1.1.0`  
 **Skill:** v3.25  
-**Última atualização:** 2026-11-18  
+**Última atualização:** 2026-12-07  
 **Gerado por:** `npm run wiki` (generate-wiki.mjs)
 
 ---
@@ -36,7 +36,7 @@ Combina componentes React, Storybook, skill para Claude, integração com Figma 
 | Ícones SVG | 556 |
 | Arquivos da Skill | 28 |
 | Arquivos Figma permitidos | 1 |
-| Versão npm | 1.0.84 |
+| Versão npm | 1.1.0 |
 | Versão skill | 3.25 |
 
 ## Componentes
@@ -803,4 +803,4 @@ O `SKILL.md` original (726 linhas, 53 KB) era carregado integralmente em toda in
 
 ---
 
-*Gerado automaticamente em 2026-11-18 por `generate-wiki.mjs`. Não edite manualmente.*
+*Gerado automaticamente em 2026-12-07 por `generate-wiki.mjs`. Não edite manualmente.*

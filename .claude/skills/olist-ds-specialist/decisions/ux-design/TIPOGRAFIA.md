@@ -71,8 +71,8 @@ Elementos de texto internos a componentes (`<label>`, helper text, placeholder, 
 .label {
   font-size: var(--font-size-14px);
   font-weight: var(--font-weight-600);
-  line-height: var(--line-height-normal);
-  color: var(--color-gray-900);
+  line-height: var(--font-line-height-16px);
+  color: var(--color-text-container-label);
 }
 ```
 
