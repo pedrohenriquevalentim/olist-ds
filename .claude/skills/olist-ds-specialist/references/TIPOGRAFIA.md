@@ -92,7 +92,7 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
   font-size: var(--font-size-24px);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-32px);
-  color: var(--color-gray-900);
+  color: var(--color-text-container-title);
 }
 
 /* Subheading — texto de apoio abaixo do Heading */
@@ -101,7 +101,7 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
   font-size: var(--font-size-14px);
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-20px);
-  color: var(--color-gray-500);
+  color: var(--color-text-container-text);
 }
 
 /* Section Title — título de seção */
@@ -110,7 +110,7 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
   font-size: var(--font-size-16px);
   font-weight: var(--font-weight-600);
   line-height: var(--font-line-height-24px);
-  color: var(--color-gray-900);
+  color: var(--color-text-container-title);
 }
 
 /* Body — parágrafo de conteúdo */
@@ -119,7 +119,7 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
   font-size: var(--font-size-14px);
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-20px);
-  color: var(--color-gray-900);
+  color: var(--color-text-container-text);
 }
 
 /* Label — rótulo de campo de formulário */
@@ -128,7 +128,7 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
   font-size: var(--font-size-14px);
   font-weight: var(--font-weight-medium);
   line-height: var(--font-line-height-20px);
-  color: var(--color-gray-700);
+  color: var(--color-text-container-label);
 }
 
 /* Helper — texto auxiliar abaixo de campo */
@@ -137,7 +137,7 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
   font-size: var(--font-size-12px);
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-16px);
-  color: var(--color-gray-500);
+  color: var(--color-text-container-text);
 }
 
 /* Error — mensagem de erro de validação */
@@ -155,7 +155,7 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
   font-size: var(--font-size-12px);
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-16px);
-  color: var(--color-gray-500);
+  color: var(--color-text-container-text);
 }
 
 /* CTA Label — texto dentro de botão */

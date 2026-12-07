@@ -42,7 +42,7 @@ jobs:
         run: npm run lint
 
       - name: Verificar TypeScript (inclui arquivos gerados pela IA)
-        run: tsc --noEmit --allowJs false
+        run: npx tsc --noEmit --allowJs false
 
       - name: Instalar browsers do Playwright
         run: npx playwright install chromium --with-deps

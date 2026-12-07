@@ -1,7 +1,7 @@
 # Mapa de Fontes — Estrutura do Repositório
 
 **Auto-gerado por `npm run build`**  
-**Última atualização:** 2026-11-18  
+**Última atualização:** 2026-12-07  
 **Versão da skill:** 3.25
 
 ---
