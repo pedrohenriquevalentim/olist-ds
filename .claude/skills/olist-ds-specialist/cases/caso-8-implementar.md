@@ -20,6 +20,7 @@ Você:
 
 6. Buscar COMPONENTES.md atualizado do GitHub (fonte primária de props reais):
    https://raw.githubusercontent.com/pedrohenriquevalentim/olist-ds/main/.claude/skills/olist-ds-specialist/references/COMPONENTES.md
+   Para consultar o código de um componente ou rodar protótipo sem o repo instalado: references/PROTOTIPOS_INTERATIVOS.md
 
 7. Gerar código React de produto:
    - Imports dos componentes DS: import { Button, InputText } from '@pedrohenriquevalentim/olist-ds'

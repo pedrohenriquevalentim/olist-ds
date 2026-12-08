@@ -38,6 +38,17 @@ recorra a `color-*` semântico se o Figma não expôs um token de componente
 para aquele caso específico; só recorra ao primitivo (`color-gray-gray-*`)
 se nem o semântico cobrir (raro, e normalmente sinal de gap a reportar).
 
+### 1.1 Cadeia 03 → 02 → 01 e verificação automática
+
+- Tokens de componente (`03`) referenciam só `{theme:…}`, `{components:globals/…}` ou, em
+  `focus/*`, `text/*` e `link/*`, outro token de componente. Valor cru ou `{base:…}` pula a camada.
+- `globals/*` (em `03`) agrupa altura, raio e tipografia dos controles padrão
+  (`interaction`, `inside interaction`, `smallest`; `label`, `caption`, `inside`) e aponta para o tema.
+- CSS de componente nunca usa primitivo (valor literal da camada base), nem cor/`px` literal.
+- `npm run validate:tokens` aplica essas regras no CI. A dívida anterior fica em
+  `scripts/token-governance-baseline.json`: só pode diminuir (item corrigido deve sair da lista).
+- Larguras mínimas (`card`/`modal`/`drawer`) e `illustration/*` passam pelo tema (`shape/size/x35|x50|x30…`), sem valor cru.
+
 ---
 
 ## 2. Cor

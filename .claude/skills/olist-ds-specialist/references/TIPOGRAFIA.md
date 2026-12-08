@@ -61,11 +61,13 @@ Pesos carregados: 200, 300, 400, 500, 600, 700, 800.
 
 Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinação padrão de tokens. Use estas composições como ponto de partida.
 
+> **Heading, Section Title e Métrica usam os estilos semânticos `--text-heading-h*`** (escala H1–H6 abaixo). Se a escala mudar, só os tokens mudam; as classes não repetem o valor em px.
+
 | Papel | Tamanho | Peso | Altura | Cor | Classe CSS sugerida |
 |---|---|---|---|---|---|
-| **Heading** | `24px` | `bold` (700) | `32px` | `gray-900` | `.heading` |
+| **Heading** | **H4** (`--text-heading-h4-*`) | `--text-heading-font-weight` | H4 | `--text-heading-color` | `.heading` |
 | **Subheading** | `14px` | `regular` (400) | `20px` | `gray-500` | `.subheading` |
-| **Section Title** | `16px` | `semibold` (600) | `24px` | `gray-900` | `.sectionTitle` |
+| **Section Title** | **H6** (`--text-heading-h6-*`) | `--text-heading-font-weight` | H6 | `--text-heading-color` | `.sectionTitle` |
 | **Body** | `14px` | `regular` (400) | `20px` | `gray-900` | `.body` |
 | **Label** | `14px` | `medium` (500) | `20px` | `gray-700` | `.label` |
 | **Helper** | `12px` | `regular` (400) | `16px` | `gray-500` | `.helper` |
@@ -78,7 +80,7 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
 
 - **Header de Tabela:** `12px` + `semibold` (600) + `16px` + `gray-600`
 - **Badge:** `12px` + `semibold` (600) + `16px` + (cor do badge)
-- **Métrica (Dashboard):** `32px` + `bold` (700) + `40px` + `gray-900`
+- **Métrica (Dashboard):** estilo **H3** (`--text-heading-h3-*`)
 - **Placeholder de Input:** `12px` + `regular` (400) + `16px` + `gray-400`
 
 ---
@@ -89,10 +91,10 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
 /* Heading — título principal da tela */
 .heading {
   font-family: var(--font-family-jakarta), sans-serif;
-  font-size: var(--font-size-24px);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--font-line-height-32px);
-  color: var(--color-text-container-title);
+  font-size: var(--text-heading-h4-font-size);
+  font-weight: var(--text-heading-font-weight);
+  line-height: var(--text-heading-h4-line-height);
+  color: var(--text-heading-color);
 }
 
 /* Subheading — texto de apoio abaixo do Heading */
@@ -107,10 +109,10 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
 /* Section Title — título de seção */
 .sectionTitle {
   font-family: var(--font-family-jakarta), sans-serif;
-  font-size: var(--font-size-16px);
-  font-weight: var(--font-weight-600);
-  line-height: var(--font-line-height-24px);
-  color: var(--color-text-container-title);
+  font-size: var(--text-heading-h6-font-size);
+  font-weight: var(--text-heading-font-weight);
+  line-height: var(--text-heading-h6-line-height);
+  color: var(--text-heading-color);
 }
 
 /* Body — parágrafo de conteúdo */
@@ -200,3 +202,18 @@ Cada papel de texto (definido em `GLOSSARIO_PAPEIS_TEXTO.md`) tem uma combinaç�
 - `GLOSSARIO_PAPEIS_TEXTO.md` — definição semântica de cada papel de texto
 - `CORES.md` — paleta de cores para texto
 - `SDD_PARA_TELA.md` — como mapear requisitos em papéis de texto
+
+---
+
+## Escala de headings (atualizada em 2026-12-08)
+
+| Estilo Figma | Token CSS | Tamanho / line-height |
+|---|---|---|
+| `text/H1` | `--text-heading-h1-font-size` | 48 / 56 |
+| `text/H2` | `--text-heading-h2-font-size` | 40 / 48 |
+| `text/H3` | `--text-heading-h3-font-size` | 32 / 40 |
+| `text/H4` | `--text-heading-h4-font-size` | 24 / 32 |
+| `text/H5` | `--text-heading-h5-font-size` | 20 / 24 |
+| `text/H6` | `--text-heading-h6-font-size` | 16 / 24 |
+
+O H5 antigo (16px) virou H6; título de card e de passo usam H6.

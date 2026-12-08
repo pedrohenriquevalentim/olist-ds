@@ -44,6 +44,14 @@ function resolveSkillDir() {
 const SKILL_DIR = resolveSkillDir() ?? join(ROOT_DIR, '.claude', 'skills', 'olist-ds-specialist');
 const REFERENCES_DIR = join(SKILL_DIR, 'references');
 const COMPONENTS_DIR = join(ROOT_DIR, 'src', 'components');
+const ORGANISMS_DIR = join(ROOT_DIR, 'src', 'organisms');
+
+function listOrganisms() {
+  if (!existsSync(ORGANISMS_DIR)) return [];
+  return readdirSync(ORGANISMS_DIR)
+    .filter(name => statSync(join(ORGANISMS_DIR, name)).isDirectory() && existsSync(join(ORGANISMS_DIR, name, `${name}.tsx`)))
+    .sort();
+}
 const FIGMA_CONFIG_PATH = join(SKILL_DIR, 'figma-config.json');
 const CLAUDE_MD_PATH = join(ROOT_DIR, 'CLAUDE.md');
 
@@ -164,8 +172,9 @@ Este arquivo contém a API completa de todos os componentes do design system.
 
 `;
 
-  for (const componentName of components) {
-    const componentPath = join(COMPONENTS_DIR, componentName);
+  const renderEntries = (names, baseDir, relBase) => {
+  for (const componentName of names) {
+    const componentPath = join(baseDir, componentName);
     const { props, variants, metadata } = extractComponentInfo(componentPath);
 
     markdown += `### ${componentName}\n\n`;
@@ -206,12 +215,21 @@ Este arquivo contém a API completa de todos os componentes do design system.
       markdown += `\n\`\`\`\n\n`;
     }
     
-    markdown += `**Caminho:** \`src/components/${componentName}/\`\n\n`;
+    markdown += `**Caminho:** \`${relBase}/${componentName}/\`\n\n`;
     markdown += `---\n\n`;
   }
-  
+  };
+
+  renderEntries(components, COMPONENTS_DIR, 'src/components');
+
+  const organisms = listOrganisms();
+  if (organisms.length > 0) {
+    markdown += `## Organismos Disponíveis (${organisms.length})\n\nOrganismos compõem átomos do DS e ficam em \`src/organisms/\` (Storybook: \`Organisms/\`).\n\n`;
+    renderEntries(organisms, ORGANISMS_DIR, 'src/organisms');
+  }
+
   writeFileSync(join(REFERENCES_DIR, 'COMPONENTES.md'), markdown, 'utf-8');
-  console.log(`✅ COMPONENTES.md gerado (${components.length} componentes)\n`);
+  console.log(`✅ COMPONENTES.md gerado (${components.length} componentes, ${listOrganisms().length} organismos)\n`);
 }
 
 // ============================================================================
@@ -285,8 +303,30 @@ src/
     }
   }
   
+  const organismsMap = listOrganisms();
+  if (organismsMap.length > 0) {
+    markdown += `\n## Organismos por Caminho\n\n`;
+    for (const name of organismsMap) {
+      markdown += `- **${name}:** \`src/organisms/${name}/${name}.tsx\`\n`;
+    }
+  }
+
   writeFileSync(join(REFERENCES_DIR, 'MAPA_FONTES.md'), markdown, 'utf-8');
   console.log('✅ MAPA_FONTES.md gerado\n');
+}
+
+// ============================================================================
+// 2b. Snapshot dos tokens CSS (quem não tem o repo usa para rodar protótipos)
+// ============================================================================
+
+function copyVariablesCss() {
+  const src = join(ROOT_DIR, 'src', 'generated', 'variables.css');
+  if (!existsSync(src)) {
+    console.log('⚠️  src/generated/variables.css não encontrado (rode npm run build:tokens). Pulando snapshot...');
+    return;
+  }
+  writeFileSync(join(REFERENCES_DIR, 'variables.css'), readFileSync(src, 'utf-8'), 'utf-8');
+  console.log('✅ references/variables.css copiado (snapshot dos tokens para protótipos)\n');
 }
 
 // ============================================================================
@@ -311,9 +351,11 @@ function updateVisaoGeralMarkdown() {
       .filter(name => statSync(join(COMPONENTS_DIR, name)).isDirectory())
       .sort();
 
+    const organisms = listOrganisms();
+    const lista = `- ${components.join(', ')}` + (organisms.length ? `\n\n**Organismos (React, \`src/organisms/\`):** ${organisms.join(', ')}` : '');
     content = content.replace(
-      /^- Button, Checkbox.*$/m,
-      `- ${components.join(', ')}`
+      /(### Componentes Existentes\n\nAntes de criar QUALQUER elemento novo, verifique se um destes já existe:\n\n)[\s\S]*?(\n\nPara API completa dos componentes)/,
+      `$1${lista}$2`
     );
   }
 
@@ -456,6 +498,7 @@ function syncReadmeMd() {
 try {
   generateComponentsMarkdown();
   generateMapaFontesMarkdown();
+  copyVariablesCss();
   updateVisaoGeralMarkdown();
   syncClaudeMd();
   syncReadmeMd();

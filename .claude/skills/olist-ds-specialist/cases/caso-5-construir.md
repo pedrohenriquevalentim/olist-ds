@@ -72,6 +72,19 @@ Você:
    | altura medium | button/size/height-medium | shape/size/x5 (40px) | shape/size/40px | criar alias |
    | ...          | ...      | ...           | ...           | reutilizar |
 
+   Regras de governança do plano (checar ANTES de apresentar; ver GOVERNANCA_TOKENS.md §1.1):
+   - Cadeia obrigatória 03 → 02 → 01. Nenhum token de 03 com valor cru nem apontando direto
+     para 01. Largura/medida nova sem token de tema: criar primeiro em 01 e 02.
+   - Alias 03 → `globals/*` (também em 03) é permitido para controles padrão (altura, raio,
+     tipografia de label/caption/inside). Alias 03 → 03 de outra família só para `focus/*`,
+     `text/*` e `link/*`; qualquer outro precisa ser justificado no plano.
+   - Todo token novo em 03 leva `description` ("<Componente> — <propósito>") e escopos
+     específicos do tipo (nunca ALL_SCOPES): cor → fill/stroke/text, medida → width/height/gap/radius.
+   - Nome começa pelo componente (`componente/grupo/propriedade`), sem duplicar token que
+     outro componente já tem (ex.: `modal/*` vs `alert dialog/*`: reutilize ou justifique).
+   - Depois de construir, rodar o mesmo critério no repo: `npm run build:tokens && npm run validate:tokens`
+     (falha em valor cru/base em tokens de componente, primitivo em CSS e px/cor literal).
+
    Aguardar aprovação explícita antes de prosseguir para construção.
 
 --- CONSTRUÇÃO NO FIGMA ---

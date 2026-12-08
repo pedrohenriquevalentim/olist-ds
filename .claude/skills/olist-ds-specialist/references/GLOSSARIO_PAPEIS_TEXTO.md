@@ -8,9 +8,9 @@
 
 | Papel | Definição | Exemplo de uso | Tokens típicos |
 |---|---|---|---|
-| **Heading** | Título principal da tela. Apenas 1 por tela. | "Pedidos", "Configurações de Conta" | `--font-size-24px`, `--font-weight-bold`, `--color-gray-900` |
+| **Heading** | Título principal da tela. Apenas 1 por tela. | "Pedidos", "Configurações de Conta" | estilo **H4** (`--text-heading-h4-*`, `--text-heading-font-weight`, `--text-heading-color`) |
 | **Subheading** | Texto de apoio logo abaixo do Heading. Contexto ou descrição curta. | "Gerencie todos os pedidos da sua loja" | `--font-size-14px`, `--font-weight-regular`, `--color-gray-500` |
-| **Section Title** | Título de uma seção dentro da tela. Pode haver múltiplos. | "Filtros", "Pedidos Recentes", "Histórico" | `--font-size-16px`, `--font-weight-semibold`, `--color-gray-900` |
+| **Section Title** | Título de uma seção dentro da tela. Pode haver múltiplos. | "Filtros", "Pedidos Recentes", "Histórico" | estilo **H6** (`--text-heading-h6-*`, `--text-heading-font-weight`, `--text-heading-color`) |
 | **Body** | Parágrafo de conteúdo. Texto descritivo, instruções longas. | "Para alterar o status, selecione os pedidos..." | `--font-size-14px`, `--font-weight-regular`, `--color-gray-900` |
 | **Label** | Rótulo de campo de formulário. Identifica o input. | "Nome do produto", "E-mail", "CPF" | `--font-size-14px`, `--font-weight-medium`, `--color-gray-700` |
 | **Helper** | Texto auxiliar abaixo de um campo. Instrução ou dica. | "Digite apenas números", "Mínimo 8 caracteres" | `--font-size-12px`, `--font-weight-regular`, `--color-gray-500` |
@@ -31,7 +31,8 @@
    - Se o SDD diz "Mensagem de erro quando CPF inválido" → traduzir como **Error**
 
 2. **Combine papéis com tokens corretos**
-   - Heading sempre usa `24px` + `bold` + `gray-900`
+   - Heading sempre usa o estilo **H4** (tamanho, peso e cor vêm dos tokens `--text-heading-*`; nunca escreva o valor em px)
+   - Section Title sempre usa o estilo **H6**
    - Helper sempre usa `12px` + `regular` + `gray-500`
    - Error sempre usa `12px` + `regular` + `red-500`
 
@@ -61,7 +62,7 @@
    - ❌ Usar **Heading** para título de seção → usar **Section Title**
 
 3. **Misturar tokens de papéis diferentes**
-   - ❌ Heading com `16px` → Heading é sempre `24px`
+   - ❌ Heading com o tamanho de outro estilo (por exemplo H6) → Heading é sempre **H4**
    - ❌ Error com `gray-500` → Error é sempre `red-500`
 
 4. **Criar textos sem papel definido**

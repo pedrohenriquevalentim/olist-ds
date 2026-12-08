@@ -64,6 +64,7 @@ Buscar via `WebFetch` antes de gerar código React:
 https://raw.githubusercontent.com/pedrohenriquevalentim/olist-ds/main/.claude/skills/olist-ds-specialist/references/COMPONENTES.md
 ```
 Fallback: `references/COMPONENTES.md` local.
+- **Código-fonte dos componentes e organismos** (tsx, css, stories, metadata): repositório público, `src/components/<Nome>/` e `src/organisms/<Nome>/`, via `raw.githubusercontent.com/pedrohenriquevalentim/olist-ds/main/...`. Para **protótipos interativos sem o repo instalado**, ler `references/PROTOTIPOS_INTERATIVOS.md` e usar `scripts/fetch-ds.mjs` + `templates/prototipo-vite/`.
 - Só usar componentes listados — nunca inventar
 - Respeitar props exatas (nomes, tipos, valores do TypeScript)
 - Imports de `src/components/NomeComponente`
@@ -76,6 +77,7 @@ Fallback: `references/COMPONENTES.md` local.
 | `references/VISAO_GERAL.md` | **Sempre primeiro** |
 | `figma-config.json` + `references/FIGMA_CONFIG.md` | Antes de usar Figma MCP |
 | `references/TEMPLATES_PRODUTO.md` + `references/templates/<id>.json` | Antes de criar telas (escolher template e zonas) |
+| `references/PROTOTIPOS_INTERATIVOS.md` | Antes de montar protótipo rodando com componentes e organismos reais (inclui como baixar o código sem clonar o repo) |
 | `references/ORGANISMOS.md` | Antes de preencher uma zona de template (inclui Content Card) |
 | `references/ILUSTRACOES.md` + `references/ilustracoes-catalogo.json` | Antes de usar qualquer ilustração (moldura `ilustracao`) |
 | `references/HARNEES_TELAS.md` | Antes de qualquer frame no Figma |

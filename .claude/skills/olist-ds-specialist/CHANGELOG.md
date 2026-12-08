@@ -1,3 +1,20 @@
+## v3.26 (2026-12-08) — organismos em React, tipografia H6, governança de tokens e protótipos sem o repo
+
+#### Added
+
+- **Organismos em React (`src/organisms/`):** `NoticeBar`, `EmptyState`, `ContentCard` (com prop `padding`) e `FloatingActionBar`; Storybook em `Organisms/`. Documentados em `ORGANISMOS.md` v1.2.
+- **Lote 7 de componentes:** Modal, AlertBar, Calendar, Table e Scrollbar, mais ajustes em Chip, Stepper, Toggle, Toast, AlertDialog e SegmentedButton.
+- **Heading H6 (16/24):** novo estilo `text/H6` e tokens `text-heading-h6-*`; o H5 passou a 20/24 e os usos antigos de H5 migraram para H6.
+- **Governança de tokens:** `scripts/validate-tokens.mjs` com baseline no CI e regras em `GOVERNANCA_TOKENS.md` §1.1; novos tokens `color/shape/*` e `font/size/x2_5 (20px)`.
+- **Protótipos interativos sem o repo:** `references/PROTOTIPOS_INTERATIVOS.md`, `scripts/fetch-ds.mjs` (baixa componentes, organismos, dependências e tokens do GitHub), `templates/prototipo-vite/` e `references/variables.css` (snapshot dos tokens gerado no sync).
+- **Registry e metadata:** `component-registry.json` sincronizado com a library publicada (keys, variantes, propriedades, `text/H6`); `componentKey` preenchido nos `.metadata.json` de componentes e organismos.
+
+#### Changed
+
+- **`sync-skill.mjs`:** passou a ler `src/organisms/` (COMPONENTES, MAPA_FONTES e VISAO_GERAL) e a lista de componentes do VISAO_GERAL deixou de ficar parada.
+- **`TIPOGRAFIA.md`:** tabela da escala de headings H1–H6.
+- **`GLOSSARIO_PAPEIS_TEXTO.md` e `TIPOGRAFIA.md`:** Heading = H4, Section Title = H6 e Métrica = H3 por token semântico `--text-heading-*`, sem px fixo; o peso do Heading segue o token (600, antes documentado como 700).
+
 ## v3.25 (2026-10-23) — Content Card, ilustrações e intenção (danger)
 
 ### component-registry.json + referências + decisões + scripts

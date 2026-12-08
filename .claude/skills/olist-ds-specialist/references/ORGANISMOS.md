@@ -1,7 +1,7 @@
 # Organismos — Catálogo
 
-**Versão:** 1.1
-**Última atualização:** 2026-10-23
+**Versão:** 1.2
+**Última atualização:** 2026-12-08
 **Fonte Figma:** arquivo `HeyN4w209HWh8rfpTDiwyf` (`design system (base)`), páginas `🧩 …` (inclui `🧩 Content Card`, `12148:19`), `📊 Gráficos (átomos)` e `Table`
 **Leia junto com:** `TEMPLATES_PRODUTO.md` (onde cada organismo entra) · `component-registry.json` (keys)
 
@@ -110,3 +110,18 @@ Aparecem como `*` nos placeholders de template. Não construir à mão numa tela
 ## Metadata de organismo
 
 Cada organismo ganha, quando for implementado no React, o campo `allowedZones` no `.metadata.json` (ver `METADATA_SCHEMA.md`): Page Header → `["B"]`; Notice Bar → `["B0","R","C-F"]`; Dataset → `["C-F"]`; Content Card → `["C-F"]`; KPI Strip → `["D"]`; Chart Card → `["E"]`; Floating Action Bar → `["camada"]`.
+
+---
+
+## Implementação em React (`src/organisms/`)
+
+Organismos já implementados vivem em `src/organisms/<Nome>/` e aparecem no Storybook em `Organisms/<Nome>`. Cada um tem `.metadata.json` com `allowedZones`, aprovado antes do código. Imports saem do mesmo pacote dos componentes.
+
+| Organismo | Zonas | API principal |
+|---|---|---|
+| `NoticeBar` | B0, R, C–F | `intent`, `message`, `icon`, `action` (slot: Link ou Button small), `onDismiss` exibe o X. Compõe `AlertBar`. |
+| `EmptyState` | C–F | `tipo` (vazio, sem-resultado, erro, sem-permissao, sucesso, primeiro-uso, educativo), `title`, `description`, `icon`, `actions`; `media` e `eyebrow` só em primeiro-uso; `children` (cards) só em educativo. |
+| `ContentCard` | C–F | `surface` (padrao, sutil, destaque), `layout` (vertical, horizontal, horizontal-invertido), `padding` (none, compact, default, comfortable), slots `media`, `action`, `children`, `footer`; `selectable`, `selected`, `disabled`. |
+| `FloatingActionBar` | camada | `mode` (selecao, alteracoes); seleção: `selectedCount`, `actions`, `moreActions`, `onClear`; alterações: `message`, `onSave`, `onDiscard`. Não se posiciona sozinho. |
+
+Ainda sem React: Page Header, Dataset, KPI Strip e Chart Card.

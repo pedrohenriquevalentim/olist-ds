@@ -1,11 +1,11 @@
 ---
 name: olist-ds-specialist
 description: Use esta skill para TODO trabalho de UI/UX da Olist — criação de telas a partir de SDDs/PRDs, geração de componentes React, revisão de consistência visual, criação de protótipos no Figma, manutenção do design system e criação/revisão de textos de UI (UX Writing, copy, tom de voz). Acione quando alguém mencionar interface Olist, design system, tokens, componentes, telas, layouts, SDD, PRD, protótipo, wireframe, Figma, Storybook, copy, texto de botão, mensagem de erro, empty state, toast, label, placeholder ou qualquer tarefa de criação ou revisão de UI/copy para produtos Olist. NÃO use para backend, APIs, banco de dados, autenticação ou lógica de negócio sem relação com UI.
-version: 3.25
-lastModified: 2026-12-07
+version: 3.26
+lastModified: 2026-12-08
 ---
 
-# Olist DS Specialist — Dispatcher v3.25 · 2026-12-07
+# Olist DS Specialist — Dispatcher v3.26 · 2026-12-08
 
 ## Slash Commands
 
@@ -47,6 +47,7 @@ Qual tipo de tarefa?
     ├── Criar ou revisar textos de UI         → UX_WRITING.md (contexto dos Casos 1–4)
     ├── Revisar tela existente                → Caso 3
     ├── Gerar manifesto de handoff            → Caso 9
+    ├── Protótipo interativo com componentes reais → references/PROTOTIPOS_INTERATIVOS.md
     └── Gerar testes/stories                  → COMPONENTES.md + MAPA_FONTES.md
 ```
 
@@ -62,7 +63,7 @@ Regras que valem para todo caso que produza UI (detalhes em `globals.md`):
 
 - **Ação destrutiva = `intent=danger`** em `Button`, `Button Icon` e `Link` (`type` é só a hierarquia; `type=danger` não existe mais).
 - **Ilustração só pela moldura `ilustracao`** (ler `references/ILUSTRACOES.md`); nunca recortar, redimensionar ou recolorir a arte.
-- **Content Card** é um organismo existente (zonas C–F): compor átomos do DS nos slots, sem card dentro de card (ler `references/ORGANISMOS.md`).
+- **Organismos** (`NoticeBar`, `EmptyState`, `ContentCard`, `FloatingActionBar`) existem também em React, em `src/organisms/`. **Content Card** (zonas C–F): compor átomos do DS nos slots, sem card dentro de card (ler `references/ORGANISMOS.md`).
 
 | Caso | Arquivo |
 |---|---|
@@ -77,5 +78,5 @@ Regras que valem para todo caso que produza UI (detalhes em `globals.md`):
 
 ---
 
-**Versão:** 3.25 · **Última atualização:** 2026-12-07
+**Versão:** 3.26 · **Última atualização:** 2026-12-08
 **Changelog:** ver `CHANGELOG.md`

@@ -1,0 +1,6 @@
+body {
+  margin: 0;
+  background: var(--color-background-surface-system);
+  color: var(--color-text-container-text);
+  font-family: var(--text-font-family-default), sans-serif;
+}

@@ -64,7 +64,9 @@ Para o catálogo completo com todos os 1.537 tokens e valores Figma RGB → `TOK
 
 Antes de criar QUALQUER elemento novo, verifique se um destes já existe:
 
-- Button, ButtonIcon, Card, Checkbox, Chip, Icon, InputPassword, InputSearch, InputSelect, InputText, ItensMenuGlobal, Logo, MenuGlobal, ProdutosOlistIcons, Toggle _(stub incompleto — apenas module.css, sem tsx)_
+- AlertBar, AlertDialog, Avatar, Badge, Breadcrumb, Button, ButtonIcon, Calendar, Card, Checkbox, Chip, ContextSwitch, Drawer, Dropdown, Icon, InputDate, InputEmail, InputFile, InputParagraph, InputPassword, InputSearch, InputSelect, InputText, InputToken, ItensMenuGlobal, Link, List, Logo, MenuGlobal, Modal, NotificationCard, NotificationStack, Overlay, Pagination, ProductSwitch, ProdutosOlistIcons, RadioButton, Scrollbar, SegmentedButton, Stepper, Table, Tabs, Toast, Toggle, Tooltip
+
+**Organismos (React, `src/organisms/`):** ContentCard, EmptyState, FloatingActionBar, NoticeBar
 
 Para API completa dos componentes, leia `COMPONENTES.md`.
 Para caminhos dos arquivos, leia `MAPA_FONTES.md`.
