@@ -15,6 +15,8 @@ export default defineConfig({
       extends: true,
       test: {
         globals: true,
+        // Só os testes do pacote: protótipos locais (prototypes/, ignorada pelo git) ficam de fora.
+        include: ['src/**/*.test.{ts,tsx}'],
         environment: 'jsdom',
         setupFiles: './src/test-setup.ts',
         css: {
