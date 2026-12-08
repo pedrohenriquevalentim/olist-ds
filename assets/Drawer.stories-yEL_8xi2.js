@@ -1,0 +1,36 @@
+import{a as e,i as t,s as n}from"./preload-helper-CxWOkEOm.js";import{lt as r}from"./iframe-DFjfHogP.js";import{t as i}from"./react-dom-DZcYzUEt.js";import{t as a}from"./jsx-runtime-CvrI17ha.js";import{t as o}from"./ButtonIcon-DsHMSlu5.js";import{t as s}from"./ButtonIcon-sRzLGnvs.js";import{r as c,t as l}from"./Icon-CVAa5Ds2.js";import{t as u}from"./Button-C5wD5kZO.js";import{t as d}from"./Button-BLwg2JZ1.js";import{t as f}from"./Overlay-D8qODC8q.js";import{t as p}from"./Overlay-bGPnEXjk.js";var m,h,g,_,v,y,b,x,S,C,w,T,E=t((()=>{m=`_overlay_ffd3y_4`,h=`_drawer_ffd3y_13`,g=`_close_ffd3y_29`,_=`_media_ffd3y_38`,v=`_spacer_ffd3y_51`,y=`_content_ffd3y_56`,b=`_top_ffd3y_66`,x=`_title_ffd3y_73`,S=`_subtitle_ffd3y_82`,C=`_body_ffd3y_91`,w=`_actions_ffd3y_100`,T={overlay:m,drawer:h,close:g,media:_,spacer:v,content:y,top:b,title:x,subtitle:S,body:C,actions:w}})),D,O,k,A,j,M=t((()=>{D=n(r(),1),O=n(i(),1),s(),c(),p(),E(),k=a(),A=`a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])`,j=({open:e,content:t=`simple`,title:n,subtitle:r,media:i,children:a,actions:s,onClose:c,closeLabel:u=`Fechar`,className:d,...p})=>{let m=(0,D.useId)(),h=(0,D.useId)(),g=(0,D.useRef)(null),_=(0,D.useRef)(null),v=(0,D.useRef)(c);if((0,D.useEffect)(()=>{v.current=c},[c]),(0,D.useEffect)(()=>{if(!e)return;let t=document.activeElement,n=document.body.style.overflow;document.body.style.overflow=`hidden`;let r=_.current?.querySelector(`button`),i=g.current?.querySelector(A);(r??i)?.focus();let a=e=>{if(e.key===`Escape`){e.preventDefault(),v.current?.();return}if(e.key!==`Tab`)return;let t=g.current;if(!t)return;let n=Array.from(t.querySelectorAll(A));if(n.length===0){e.preventDefault();return}let r=n[0],i=n[n.length-1],a=document.activeElement;t.contains(a)?e.shiftKey&&a===r?(e.preventDefault(),i.focus()):!e.shiftKey&&a===i&&(e.preventDefault(),r.focus()):(e.preventDefault(),(e.shiftKey?i:r).focus())};return document.addEventListener(`keydown`,a),()=>{document.removeEventListener(`keydown`,a),document.body.style.overflow=n,t&&typeof t.focus==`function`&&t.focus()}},[e]),!e)return null;let y=t===`media`;return(0,O.createPortal)((0,k.jsx)(f,{onClick:()=>c?.(),className:T.overlay,children:(0,k.jsxs)(`div`,{...p,ref:g,role:`dialog`,"aria-modal":`true`,"aria-labelledby":m,"aria-describedby":r?h:void 0,className:[T.drawer,d].filter(Boolean).join(` `),children:[(0,k.jsx)(`div`,{ref:_,className:T.close,children:(0,k.jsx)(o,{variant:`secondary`,size:`medium`,"aria-label":u,icon:(0,k.jsx)(l,{name:`close`,size:24,color:`currentColor`}),onClick:c})}),y?(0,k.jsx)(`div`,{className:T.media,children:i}):(0,k.jsx)(`div`,{className:T.spacer,"aria-hidden":`true`}),(0,k.jsxs)(`div`,{className:T.content,children:[(0,k.jsxs)(`div`,{className:T.top,children:[(0,k.jsx)(`h2`,{id:m,className:T.title,children:n}),r&&(0,k.jsx)(`p`,{id:h,className:T.subtitle,children:r})]}),a&&(0,k.jsx)(`div`,{className:T.body,children:a})]}),s&&(0,k.jsx)(`div`,{className:T.actions,children:s})]})}),document.body)}})),N=e({ComAcoes:()=>U,ConteudoLongo:()=>W,Media:()=>H,Simple:()=>V,__namedExportsOrder:()=>G,default:()=>I}),P,F,I,L,R,z,B,V,H,U,W,G,K=t((()=>{P=n(r(),1),M(),d(),F=a(),I={title:`Components/Overlay/Drawer`,component:j,parameters:{layout:`centered`},argTypes:{open:{control:`boolean`,description:`Controla a visibilidade do painel.`},content:{control:`select`,options:[`simple`,`media`],description:"Variante: `simple` reserva espaço no topo; `media` mostra a área de mídia.",table:{defaultValue:{summary:`simple`}}},title:{control:`text`,description:`Título do painel.`},subtitle:{control:`text`,description:`Texto de apoio abaixo do título.`},closeLabel:{control:`text`,description:`Rótulo acessível do botão fechar.`,table:{defaultValue:{summary:`Fechar`}}},onClose:{action:`onClose`,description:`Chamado ao fechar (botão, fundo ou Escape).`}},args:{title:`Detalhes do pedido`,subtitle:`Pedido #1234 · Realizado em 12/11`,content:`simple`,closeLabel:`Fechar`}},L=e=>{let[t,n]=(0,P.useState)(!1);return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(u,{variant:`primary`,onClick:()=>n(!0),children:`Abrir painel`}),(0,F.jsx)(j,{...e,open:t,onClose:()=>n(!1)})]})},R=({children:e})=>(0,F.jsx)(`p`,{style:{margin:0},children:e}),z=()=>(0,F.jsx)(`div`,{role:`img`,"aria-label":`Imagem de destaque`,style:{width:`100%`,height:`100%`,background:`linear-gradient(135deg, var(--color-background-feedback-brand-subtle), var(--color-background-feedback-informative-subtle))`}}),B=e=>(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(u,{variant:`secondary`,onClick:()=>e?.(!1),children:`Cancelar`}),(0,F.jsx)(u,{variant:`primary`,onClick:()=>e?.(!1),children:`Salvar`})]}),V={render:e=>(0,F.jsx)(L,{...e,children:(0,F.jsx)(R,{children:`Itens, valores e dados de entrega do pedido aparecem aqui.`})})},H={args:{content:`media`,media:(0,F.jsx)(z,{})},render:e=>(0,F.jsx)(L,{...e,children:(0,F.jsx)(R,{children:`Descrição do produto com a mídia de destaque acima do conteúdo.`})})},U={render:e=>(0,F.jsx)(()=>{let[t,n]=(0,P.useState)(!1);return(0,F.jsxs)(F.Fragment,{children:[(0,F.jsx)(u,{variant:`primary`,onClick:()=>n(!0),children:`Abrir painel`}),(0,F.jsx)(j,{...e,open:t,onClose:()=>n(!1),actions:B(n),children:(0,F.jsx)(R,{children:`Revise as informações antes de salvar.`})})]})},{})},W={render:e=>(0,F.jsx)(L,{...e,actions:B(),children:Array.from({length:30},(e,t)=>(0,F.jsxs)(R,{children:[`Linha `,t+1,`: o corpo rola internamente enquanto o título e as ações permanecem visíveis.`]},t))})},G=[`Simple`,`Media`,`ComAcoes`,`ConteudoLongo`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+  render: args => <Interativo {...args}>
+      <Paragrafo>Itens, valores e dados de entrega do pedido aparecem aqui.</Paragrafo>
+    </Interativo>
+}`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+  args: {
+    content: 'media',
+    media: <MidiaMock />
+  },
+  render: args => <Interativo {...args}>
+      <Paragrafo>Descrição do produto com a mídia de destaque acima do conteúdo.</Paragrafo>
+    </Interativo>
+}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+  render: args => {
+    const Host = () => {
+      const [open, setOpen] = useState(false);
+      return <>
+          <Button variant="primary" onClick={() => setOpen(true)}>
+            Abrir painel
+          </Button>
+          <Drawer {...args} open={open} onClose={() => setOpen(false)} actions={AcoesMock(setOpen)}>
+            <Paragrafo>Revise as informações antes de salvar.</Paragrafo>
+          </Drawer>
+        </>;
+    };
+    return <Host />;
+  }
+}`,...U.parameters?.docs?.source}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+  render: args => <Interativo {...args} actions={AcoesMock()}>
+      {Array.from({
+      length: 30
+    }, (_, i) => <Paragrafo key={i}>
+          Linha {i + 1}: o corpo rola internamente enquanto o título e as ações permanecem visíveis.
+        </Paragrafo>)}
+    </Interativo>
+}`,...W.parameters?.docs?.source}}}}));K();export{U as ComAcoes,W as ConteudoLongo,H as Media,V as Simple,G as __namedExportsOrder,I as default,K as n,N as t};

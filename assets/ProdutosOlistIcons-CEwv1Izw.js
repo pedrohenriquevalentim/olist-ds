@@ -1,0 +1,1 @@
+import{i as e}from"./preload-helper-CxWOkEOm.js";import{n as t}from"./ProdutosOlistIcons-D-rgXElA.js";var n=e((()=>{t()}));export{n as t};
