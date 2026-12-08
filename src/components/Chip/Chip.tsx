@@ -4,14 +4,22 @@ import { Icon } from '../Icon';
 
 export interface ChipProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> {
   label: string;
+  /** Ícone exibido quando o chip NÃO está selecionado (ex.: ícone de filtro). Opcional. */
+  icon?: React.ReactNode;
+  /** Ícone exibido quando o chip está selecionado. Padrão: check. */
+  selectedIcon?: React.ReactNode;
+  /** Reserva o espaço do ícone mesmo sem ícone visível, evitando mudar a largura ao alternar a seleção. */
+  reserveIconSpace?: boolean;
   isSelected?: boolean;
   isDisabled?: boolean;
   onChange?: (isSelected: boolean) => void;
 }
 
-
 export const Chip = ({
   label,
+  icon,
+  selectedIcon,
+  reserveIconSpace = false,
   isSelected = false,
   isDisabled = false,
   onChange,
@@ -26,6 +34,11 @@ export const Chip = ({
     }
   };
 
+  const iconContent = isSelected
+    ? (selectedIcon ?? <Icon name="check" size={16} />)
+    : icon;
+  const hasIconSlot = isSelected || icon != null || reserveIconSpace;
+
   return (
     <button
       type="button"
@@ -35,13 +48,14 @@ export const Chip = ({
       aria-disabled={isDisabled}
       disabled={isDisabled}
       data-selected={isSelected ? 'true' : undefined}
+      data-has-icon={hasIconSlot ? 'true' : undefined}
       className={[styles.chip, className].filter(Boolean).join(' ')}
       onClick={handleClick}
       {...rest}
     >
-      {isSelected && (
-        <span className={styles.checkIcon} aria-hidden="true">
-          <Icon name="check" size={16} color="currentColor" />
+      {hasIconSlot && (
+        <span className={styles.iconSlot} aria-hidden="true">
+          {iconContent}
         </span>
       )}
       <span className={styles.label}>{label}</span>

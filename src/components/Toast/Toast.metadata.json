@@ -1,0 +1,42 @@
+{
+  "name": "Toast",
+  "purpose": "Mensagem temporária que confirma o resultado de uma ação sem interromper o trabalho, como salvar, enviar ou falhar. Some sozinha ou pode ser fechada.",
+  "useWhen": [
+    "Confirmar que uma ação foi concluída (\"Pedido salvo\")",
+    "Avisar de falhas que não bloqueiam o fluxo",
+    "Indicar que uma ação está em andamento (intent loading) e depois substituí-la pelo resultado",
+    "Oferecer uma ação rápida junto ao feedback, como Desfazer ou Ver detalhes"
+  ],
+  "doNotUseWhen": [
+    "Erro de campo de formulário — usar o texto de apoio do campo",
+    "Decisão ou confirmação que exige resposta — usar Alert Dialog",
+    "Aviso persistente da tela — usar Alert Bar",
+    "Evento da central de notificações, com histórico e estado de leitura — usar NotificationCard"
+  ],
+  "pairsWith": ["Button", "ButtonIcon", "Icon", "NotificationCard"],
+  "note": "Não é persistente: tempo mínimo de leitura de 5s, com auto-dismiss pausado no hover e no foco; loading nunca fecha sozinho. role=\"status\" nas intenções neutral/informative/success/warning/loading e role=\"alert\" em error. A cor da borda e do ícone reaproveita --toast-font-color-* de cada intenção via currentColor (o Figma não tem token de shape color para o Toast).",
+  "variants": {
+    "intent": ["neutral", "informative", "success", "warning", "error", "loading"]
+  },
+  "states": ["com descrição", "sem descrição", "com ação", "sem ação", "com fechar", "sem fechar"],
+  "slots": ["title", "description", "icon", "action"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "toast-color-*",
+      "toast-font-color-*",
+      "toast-border-width-default",
+      "toast-border-radius-default",
+      "toast-spacing-padding",
+      "toast-spacing-gap",
+      "toast-spacing-content-gap",
+      "toast-size-min-width",
+      "text-label-*",
+      "text-description-*",
+      "font-family-jakarta",
+      "shadow-* (nível 1)",
+      "focus-border-*"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "11570:467", "componentKey": "014c6c6d68d8a5c172d2763d8d63c6348201967b" }
+}

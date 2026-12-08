@@ -1,0 +1,68 @@
+@import '../../generated/variables.css';
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--alert-dialog-spacing-gap);
+  background-color: var(--overlay-color-default);
+}
+
+/* Design: 480px de largura (3 x 160px). Não há token de 480px, então a largura
+   é composta por tokens existentes, com o mínimo vindo de alert-dialog-size-min-width. */
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--alert-dialog-spacing-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: var(--alert-dialog-size-min-width);
+  max-width: calc(var(--shape-size-x20-160px) * 3);
+  padding: var(--alert-dialog-spacing-padding);
+  border-radius: var(--alert-dialog-border-radius-default);
+  background-color: var(--alert-dialog-color-default);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-feature-settings: 'ss03' 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--alert-dialog-spacing-title-gap);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-heading-color);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-size: var(--text-heading-h4-font-size);
+  font-weight: var(--text-heading-font-weight);
+  line-height: var(--text-heading-h4-line-height);
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+}
+
+.description {
+  margin: 0;
+  color: var(--text-paragraph-color);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-size: var(--text-paragraph-font-size);
+  font-weight: var(--text-paragraph-font-weight);
+  line-height: var(--text-paragraph-line-height);
+  font-feature-settings: normal;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--alert-dialog-spacing-action-gap);
+}
+
+.action {
+  display: inline-flex;
+}

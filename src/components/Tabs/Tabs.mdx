@@ -1,0 +1,79 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as TabsStories from './Tabs.stories';
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+Abas em linha para alternar entre visões irmãs de um mesmo contexto na mesma página. A aba ativa se destaca com cor e sublinhado. Diferente do SegmentedButton, que filtra dados, o Tabs troca o conteúdo exibido (painel).
+
+## Import
+
+```tsx
+import { Tabs } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Tabs
+  aria-label="Detalhes do pedido"
+  items={[
+    { id: 'dados', label: 'Dados', content: <p>Dados do pedido</p> },
+    { id: 'historico', label: 'Histórico', content: <p>Histórico</p> },
+  ]}
+/>
+```
+
+## Playground
+
+<Canvas of={TabsStories.Playground} />
+<Controls of={TabsStories.Playground} />
+
+## Quantidade de abas
+
+Recomendado de 2 a 5 abas. Com mais, use InputSelect ou reorganize a página. Passos sequenciais pedem Stepper e filtros de listagem pedem SegmentedButton ou Chip.
+
+<Canvas of={TabsStories.DuasAbas} />
+<Canvas of={TabsStories.TresAbas} />
+<Canvas of={TabsStories.QuatroAbas} />
+<Canvas of={TabsStories.CincoAbas} />
+
+## Com Badge
+
+O slot `badge` recebe um `ReactNode`, normalmente o componente Badge com uma contagem.
+
+<Canvas of={TabsStories.ComBadge} />
+
+## Aba desabilitada
+
+<Canvas of={TabsStories.ComAbaDesabilitada} />
+
+## Com painéis
+
+Cada item pode ter `content`. Só as abas com conteúdo geram um `tabpanel`, e os painéis inativos ficam com `hidden`.
+
+<Canvas of={TabsStories.ComPaineis} />
+
+## Ativação manual
+
+Com `activationMode="manual"`, as setas só movem o foco; a aba é ativada com Enter ou Space. Útil quando trocar de painel é custoso.
+
+<Canvas of={TabsStories.AtivacaoManual} />
+
+## Controlado
+
+Use `value` e `onChange` para controlar a aba ativa. Sem `value`, o componente guarda o estado e usa `defaultValue` (padrão: primeira aba habilitada).
+
+<Canvas of={TabsStories.Controlado} />
+
+## Acessibilidade
+
+- Contêiner com `role="tablist"`, abas com `role="tab"`, `aria-selected` e `aria-controls`, painéis com `role="tabpanel"` e `aria-labelledby`.
+- Roving tabindex: só a aba ativa entra na ordem de Tab; o painel é focável.
+- `ArrowLeft` e `ArrowRight` navegam com wrap pulando abas desabilitadas; `Home` e `End` vão à primeira e à última; no modo manual, `Enter` e `Space` ativam.
+- A aba ativa tem fundo e sublinhado, não depende só da cor.
+
+## Props
+
+<ArgTypes of={TabsStories} />

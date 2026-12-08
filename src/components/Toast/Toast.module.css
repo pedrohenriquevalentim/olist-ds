@@ -1,0 +1,139 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Base
+   ============================ */
+
+.toast {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--toast-spacing-gap);
+  min-width: var(--toast-size-min-width);
+  padding: var(--toast-spacing-padding);
+  border: var(--toast-border-width-default) solid currentColor;
+  border-radius: var(--toast-border-radius-default);
+  box-shadow: var(--shadow-distance-x) var(--shadow-distance-level-1) var(--shadow-blur-level-1) var(--shadow-color-level-1);
+  font-family: var(--font-family-jakarta);
+}
+
+/* ============================
+   Intenções
+   ============================ */
+
+.neutral {
+  background-color: var(--toast-color-neutral);
+  color: var(--toast-font-color-neutral);
+}
+
+.informative {
+  background-color: var(--toast-color-informative);
+  color: var(--toast-font-color-informative);
+}
+
+.success {
+  background-color: var(--toast-color-success);
+  color: var(--toast-font-color-success);
+}
+
+.warning {
+  background-color: var(--toast-color-warning);
+  color: var(--toast-font-color-warning);
+}
+
+.error {
+  background-color: var(--toast-color-error);
+  color: var(--toast-font-color-error);
+}
+
+/* loading não tem token próprio: reaproveita o fundo e o texto neutros */
+.loading {
+  background-color: var(--toast-color-neutral);
+  color: var(--toast-font-color-neutral);
+}
+
+/* ============================
+   Partes
+   ============================ */
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--shape-size-x3-24px);
+  height: var(--shape-size-x3-24px);
+  color: currentColor;
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--toast-spacing-content-gap);
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: currentColor;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  font-feature-settings: 'ss03' 1;
+}
+
+.description {
+  color: currentColor;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-description-font-size);
+  font-weight: var(--text-description-font-weight);
+  line-height: var(--text-description-line-height);
+}
+
+.action {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  color: currentColor;
+}
+
+.close {
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.toast :focus-visible {
+  outline: var(--focus-border-width-default) solid var(--focus-border-color-default);
+  outline-offset: var(--shape-border-width-x2-2px);
+}
+
+/* ============================
+   Spinner (loading)
+   ============================ */
+
+.spinner {
+  animation: toast-spin 0.9s linear infinite;
+}
+
+.spinnerTrack {
+  opacity: 0.25;
+}
+
+@keyframes toast-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

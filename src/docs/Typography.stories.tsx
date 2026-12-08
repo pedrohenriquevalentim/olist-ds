@@ -35,11 +35,12 @@ export const TextRoles: StoryObj = {
         <h2 style={{ ...base, fontSize: 12, fontWeight: 700, color: '#918e83', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 24 }}>Headings</h2>
 
         {[
-          { el: 'H1', size: 56, weight: 600, lh: 64, token: '--text-heading-h1-font-size', usage: 'Display de página — hero sections' },
-          { el: 'H2', size: 48, weight: 600, lh: 56, token: '--text-heading-h2-font-size', usage: 'Título principal de tela' },
-          { el: 'H3', size: 40, weight: 600, lh: 48, token: '--text-heading-h3-font-size', usage: 'Heading de seção maior' },
-          { el: 'H4', size: 32, weight: 600, lh: 40, token: '--text-heading-h4-font-size', usage: 'Métricas de dashboard, números destaque' },
-          { el: 'H5', size: 24, weight: 600, lh: 32, token: '--text-heading-h5-font-size', usage: 'Título de card, modal, seção' },
+          { el: 'H1', size: 48, weight: 600, lh: 56, token: '--text-heading-h1-font-size', usage: 'Display de página — hero sections' },
+          { el: 'H2', size: 40, weight: 600, lh: 48, token: '--text-heading-h2-font-size', usage: 'Título principal de tela' },
+          { el: 'H3', size: 32, weight: 600, lh: 40, token: '--text-heading-h3-font-size', usage: 'Heading de seção maior' },
+          { el: 'H4', size: 24, weight: 600, lh: 32, token: '--text-heading-h4-font-size', usage: 'Métricas de dashboard, números destaque' },
+          { el: 'H5', size: 20, weight: 600, lh: 24, token: '--text-heading-h5-font-size', usage: 'Título de seção, modal e destaque de card' },
+          { el: 'H6', size: 16, weight: 600, lh: 24, token: '--text-heading-h6-font-size', usage: 'Título de card, passo e item compacto' },
         ].map(({ el, size, weight, lh, token, usage }) => (
           <div key={el} style={{ display: 'flex', alignItems: 'baseline', gap: 24, padding: '12px 0', borderBottom: '1px solid #f2f0e8' }}>
             <div style={{ minWidth: 300 }}>
@@ -133,13 +134,13 @@ export const EscalaDeTamanhos: StoryObj = {
 
       {[
         { size: 64, token: '--font-size-x8-64px', usage: 'Display — uso excepcional' },
-        { size: 56, token: '--font-size-x7-56px', usage: 'H1, display de página' },
-        { size: 48, token: '--font-size-x6-48px', usage: 'H2, headers de marketing' },
-        { size: 40, token: '--font-size-x5-40px', usage: 'H3, números grandes' },
-        { size: 32, token: '--font-size-x4-32px', usage: 'H4, métricas de dashboard' },
-        { size: 24, token: '--font-size-x3-24px', usage: 'H5, título de card/modal' },
-        { size: 20, token: '--font-size-x25-20px', usage: 'Sub-headers, títulos de card' },
-        { size: 16, token: '--font-size-x2-16px', usage: 'Corpo, seção headers' },
+        { size: 56, token: '--font-size-x7-56px', usage: 'Display, números grandes' },
+        { size: 48, token: '--font-size-x6-48px', usage: 'H1, display de página' },
+        { size: 40, token: '--font-size-x5-40px', usage: 'H2, título principal de tela' },
+        { size: 32, token: '--font-size-x4-32px', usage: 'H3, heading de seção' },
+        { size: 24, token: '--font-size-x3-24px', usage: 'H4, métricas de dashboard' },
+        { size: 20, token: '--font-size-x25-20px', usage: 'H5, título de seção e modal' },
+        { size: 16, token: '--font-size-x2-16px', usage: 'H6, título de card; corpo de texto' },
         { size: 14, token: '--font-size-x175-14px', usage: '⭐ Padrão ERP — células, inputs' },
         { size: 12, token: '--font-size-x15-12px', usage: 'Captions, helper, badges' },
         { size: 10, token: '--font-size-x125-10px', usage: 'Micro labels, badges compactos' },

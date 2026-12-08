@@ -1,0 +1,354 @@
+@import '../../generated/variables.css';
+
+/* ── Wrapper ──────────────────────────────────────────────────────────────── */
+
+.wrapper {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-feature-settings: normal;
+}
+
+/* ── Gatilho ──────────────────────────────────────────────────────────────── */
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  border: none;
+  border-radius: var(--product-switch-border-radius-default);
+  background-color: var(--product-switch-color-enabled);
+  color: var(--product-switch-font-font-color-default);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+}
+
+.triggerExpanded {
+  box-sizing: border-box;
+  width: 14.5rem; /* 232px: o design não define token de largura */
+  height: var(--product-switch-size-height);
+  padding-inline: var(--product-switch-spacing-padding);
+  gap: var(--product-switch-spacing-gap);
+}
+
+.triggerCompact {
+  width: var(--product-switch-size-compact);
+  height: var(--product-switch-size-compact);
+  justify-content: center;
+}
+
+.trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.trigger:hover::after {
+  background-color: var(--product-switch-color-hover);
+}
+
+.trigger:active::after {
+  background-color: var(--product-switch-color-pressed);
+}
+
+.trigger:focus-visible {
+  outline: var(--product-switch-border-width-focused) solid var(--product-switch-border-color-focused);
+  outline-offset: var(--effects-distance-2px);
+}
+
+.triggerIconBox,
+.heroIconBox,
+.tileIconBox,
+.rowIconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.triggerIconBox {
+  width: var(--product-switch-size-icon-box);
+  height: var(--product-switch-size-icon-box);
+}
+
+.heroIconBox {
+  width: var(--product-launcher-hero-size-icon-box);
+  height: var(--product-launcher-hero-size-icon-box);
+}
+
+.tileIconBox {
+  width: var(--product-launcher-tile-size-icon-box);
+  height: var(--product-launcher-tile-size-icon-box);
+}
+
+.rowIconBox {
+  width: var(--product-launcher-row-size-icon-box);
+  height: var(--product-launcher-row-size-icon-box);
+  border-radius: var(--product-launcher-row-border-radius-icon-box);
+}
+
+/* O pill do ProdutosOlistIcons tem tamanho fixo; aqui ele preenche a caixa. */
+.triggerIconBox > div,
+.heroIconBox > div,
+.tileIconBox > div,
+.rowIconBox > div {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.triggerContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--product-switch-spacing-gap-content);
+  min-width: 0;
+}
+
+.triggerLegend {
+  font-size: var(--product-switch-font-font-size-legend);
+  line-height: var(--product-switch-font-line-height-legend);
+  font-weight: var(--product-switch-font-font-weight-legend);
+}
+
+.triggerName {
+  font-size: var(--product-switch-font-font-size-label);
+  line-height: var(--product-switch-font-line-height-label);
+  font-weight: var(--product-switch-font-font-weight-label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Launcher ─────────────────────────────────────────────────────────────── */
+
+.launcher {
+  position: absolute;
+  z-index: 100;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-launcher-spacing-gap);
+  width: var(--product-launcher-size-width);
+  padding: var(--product-launcher-spacing-padding);
+  border-radius: var(--product-launcher-border-radius-default);
+  background-color: var(--product-launcher-color-panel);
+  color: var(--product-launcher-font-font-color-default);
+  box-shadow:
+    0 var(--shadow-distance-level-3) var(--shadow-blur-level-3) var(--shadow-color-level-3),
+    0 var(--shadow-distance-contact) var(--shadow-blur-contact) var(--shadow-color-contact);
+}
+
+.launcherBelow {
+  top: 100%;
+  left: 0;
+  margin-top: var(--product-launcher-spacing-gap);
+}
+
+.launcherRight {
+  top: 0;
+  left: 100%;
+  margin-left: var(--product-launcher-spacing-gap);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-launcher-spacing-gap);
+}
+
+.groupLabel {
+  margin: 0;
+  padding-inline: var(--product-launcher-group-spacing-padding-x);
+  font-size: var(--product-launcher-group-font-font-size-label);
+  line-height: var(--product-launcher-group-font-line-height-label);
+  font-weight: var(--product-launcher-group-font-font-weight-label);
+  color: var(--product-launcher-font-font-color-default);
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+
+.hero {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--product-launcher-hero-size-height);
+  padding: var(--product-launcher-hero-spacing-padding);
+  gap: var(--product-launcher-hero-spacing-gap);
+  border: var(--product-launcher-hero-border-width) solid transparent;
+  border-radius: var(--product-launcher-hero-border-radius);
+}
+
+.heroName {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--product-launcher-hero-font-font-size-name);
+  line-height: var(--product-launcher-hero-font-line-height-name);
+  font-weight: var(--product-launcher-hero-font-font-weight-name);
+}
+
+/* ── Grade de tiles ───────────────────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--product-launcher-spacing-gap);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--product-launcher-tile-spacing-padding-y) var(--product-launcher-tile-spacing-padding-x);
+  gap: var(--product-launcher-tile-spacing-gap);
+  border: var(--product-launcher-tile-border-width) solid var(--product-launcher-border-color-tile);
+  border-radius: var(--product-launcher-tile-border-radius);
+  background-color: var(--product-launcher-color-tile);
+  color: var(--product-launcher-font-font-color-default);
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.tileName {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--product-launcher-tile-size-label-height);
+  font-size: var(--product-launcher-tile-font-font-size-name);
+  line-height: var(--product-launcher-tile-font-line-height-name);
+  font-weight: var(--product-launcher-tile-font-font-weight-name);
+  text-align: center;
+}
+
+.tile:focus-visible,
+.row :focus-visible {
+  outline: var(--product-launcher-border-width-focused) solid var(--product-launcher-border-color-focused);
+  outline-offset: var(--effects-distance-2px);
+}
+
+/* ── Linhas (produtos não ativados) ───────────────────────────────────────── */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--product-launcher-row-size-height);
+  padding-inline: var(--product-launcher-row-spacing-padding);
+  gap: var(--product-launcher-row-spacing-gap);
+  border-radius: var(--product-launcher-row-border-radius);
+}
+
+.rowName {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--product-launcher-row-font-font-size-name);
+  line-height: var(--product-launcher-row-font-line-height-name);
+  font-weight: var(--product-launcher-row-font-font-weight-name);
+}
+
+/* ── Paleta por produto ───────────────────────────────────────────────────── */
+
+.hero[data-product='erp'] {
+  border-color: var(--color-border-selected-product-erp);
+  background-color: var(--color-background-selected-product-erp);
+  color: var(--color-text-selected-product-erp);
+}
+
+.tile[data-product='erp']:hover {
+  border-color: var(--color-border-hover-product-erp);
+  background-color: var(--color-background-hover-product-erp);
+}
+
+.hero[data-product='hub'] {
+  border-color: var(--color-border-selected-product-hub);
+  background-color: var(--color-background-selected-product-hub);
+  color: var(--color-text-selected-product-hub);
+}
+
+.tile[data-product='hub']:hover {
+  border-color: var(--color-border-hover-product-hub);
+  background-color: var(--color-background-hover-product-hub);
+}
+
+.hero[data-product='pdv'] {
+  border-color: var(--color-border-selected-product-pdv);
+  background-color: var(--color-background-selected-product-pdv);
+  color: var(--color-text-selected-product-pdv);
+}
+
+.tile[data-product='pdv']:hover {
+  border-color: var(--color-border-hover-product-pdv);
+  background-color: var(--color-background-hover-product-pdv);
+}
+
+.hero[data-product='conta'] {
+  border-color: var(--color-border-selected-product-conta);
+  background-color: var(--color-background-selected-product-conta);
+  color: var(--color-text-selected-product-conta);
+}
+
+.tile[data-product='conta']:hover {
+  border-color: var(--color-border-hover-product-conta);
+  background-color: var(--color-background-hover-product-conta);
+}
+
+.hero[data-product='envios'] {
+  border-color: var(--color-border-selected-product-envios);
+  background-color: var(--color-background-selected-product-envios);
+  color: var(--color-text-selected-product-envios);
+}
+
+.tile[data-product='envios']:hover {
+  border-color: var(--color-border-hover-product-envios);
+  background-color: var(--color-background-hover-product-envios);
+}
+
+.hero[data-product='ia'] {
+  border-color: var(--color-border-selected-product-ia);
+  background-color: var(--color-background-selected-product-ia);
+  color: var(--color-text-selected-product-ia);
+}
+
+.tile[data-product='ia']:hover {
+  border-color: var(--color-border-hover-product-ia);
+  background-color: var(--color-background-hover-product-ia);
+}
+
+.hero[data-product='ecom'] {
+  border-color: var(--color-border-selected-product-ecom);
+  background-color: var(--color-background-selected-product-ecom);
+  color: var(--color-text-selected-product-ecom);
+}
+
+.tile[data-product='ecom']:hover {
+  border-color: var(--color-border-hover-product-ecom);
+  background-color: var(--color-background-hover-product-ecom);
+}
+
+.hero[data-product='credito'] {
+  border-color: var(--color-border-selected-product-credito);
+  background-color: var(--color-background-selected-product-credito);
+  color: var(--color-text-selected-product-credito);
+}
+
+.tile[data-product='credito']:hover {
+  border-color: var(--color-border-hover-product-credito);
+  background-color: var(--color-background-hover-product-credito);
+}

@@ -1,0 +1,131 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Base (centralizado)
+   ============================ */
+
+.emptyState {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--shape-spacing-x2-16px);
+  width: 100%;
+  padding: var(--shape-spacing-x3-24px);
+  text-align: center;
+  font-family: var(--text-font-family-default);
+}
+
+.iconFrame {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--shape-border-radius-x2-16px);
+  background-color: var(--color-background-selected-neutral-brand);
+  color: var(--color-text-container-title);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: var(--shape-spacing-x05-4px);
+  width: 100%;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-container-title);
+  font-family: var(--text-font-family-default);
+  font-size: var(--text-heading-h4-font-size);
+  font-weight: var(--text-heading-font-weight);
+  line-height: var(--text-heading-h4-line-height);
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+  word-break: break-word;
+}
+
+.description {
+  margin: 0;
+  color: var(--color-text-enabled-neutral);
+  font-family: var(--text-font-family-default);
+  font-size: var(--text-paragraph-font-size);
+  font-weight: var(--text-paragraph-font-weight);
+  line-height: var(--text-paragraph-line-height);
+  font-feature-settings: 'ss03' 1;
+  word-break: break-word;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-text-enabled-neutral);
+  font-family: var(--text-font-family-default);
+  font-size: var(--text-caption-font-size);
+  font-weight: var(--text-caption-font-weight);
+  line-height: var(--text-caption-line-height);
+  font-feature-settings: 'ss03' 1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--shape-spacing-x1-8px);
+}
+
+/* ============================
+   Primeiro uso (mídia + texto à esquerda)
+   ============================ */
+
+.primeiroUso {
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+}
+
+.primeiroUso .media {
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--shape-border-radius-x2-16px);
+}
+
+.primeiroUso .media > * {
+  display: block;
+  max-width: 100%;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--shape-spacing-x2-16px);
+  min-width: 0;
+}
+
+.primeiroUso .text {
+  align-items: flex-start;
+}
+
+.primeiroUso .actions {
+  justify-content: flex-start;
+}
+
+/* ============================
+   Educativo (título + cards de apoio)
+   ============================ */
+
+.educativo .text {
+  align-items: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--shape-spacing-x2-16px);
+  width: 100%;
+  text-align: left;
+}

@@ -175,4 +175,27 @@ describe('Checkbox', () => {
       expect(container.querySelectorAll('svg').length).toBeGreaterThanOrEqual(1);
     });
   });
+
+  describe('Tamanhos', () => {
+    it('usa small por padrão (sem classe de tamanho)', () => {
+      const { container } = render(<Checkbox label="Padrão" />);
+      const wrapper = container.firstChild as HTMLElement;
+      expect(wrapper.className).not.toMatch(/sizeMedium|sizeBig/);
+    });
+
+    it('aplica classe sizeMedium quando size="medium"', () => {
+      const { container } = render(<Checkbox label="Médio" size="medium" />);
+      expect((container.firstChild as HTMLElement).className).toMatch(/sizeMedium/);
+    });
+
+    it('aplica classe sizeBig quando size="big"', () => {
+      const { container } = render(<Checkbox label="Grande" size="big" />);
+      expect((container.firstChild as HTMLElement).className).toMatch(/sizeBig/);
+    });
+
+    it('não repassa size ao input nativo', () => {
+      render(<Checkbox label="Grande" size="big" />);
+      expect(screen.getByRole('checkbox')).not.toHaveAttribute('size');
+    });
+  });
 });

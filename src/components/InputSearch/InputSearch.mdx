@@ -27,6 +27,12 @@ const [value, setValue] = useState('');
 />
 ```
 
+## Controlado ou não controlado
+
+Passe `value` e `onChange` para controlar o campo; sem `value`, o componente guarda o próprio estado (use `defaultValue` para o valor inicial). Escape limpa o campo e devolve o foco ao input. O contêiner tem `role="search"` e os atributos nativos de input (`name`, `autoFocus`, `onFocus`...) são repassados.
+
+<Canvas of={InputSearchStories.NaoControlado} />
+
 ## Playground
 
 <Canvas of={InputSearchStories.Playground} />

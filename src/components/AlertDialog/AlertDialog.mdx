@@ -1,0 +1,65 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as AlertDialogStories from './AlertDialog.stories';
+
+<Meta of={AlertDialogStories} />
+
+# AlertDialog
+
+Janela modal curta que interrompe o fluxo para pedir uma confirmação ou decisão, geralmente antes de uma ação irreversível.
+
+## Import
+
+```tsx
+import { AlertDialog } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<AlertDialog
+  open={open}
+  title="Descartar alterações?"
+  description="As alterações não salvas serão perdidas."
+  confirmLabel="Descartar"
+  onCancel={() => setOpen(false)}
+  onConfirm={handleDiscard}
+/>
+```
+
+## Playground
+
+<Canvas of={AlertDialogStories.Default} />
+<Controls of={AlertDialogStories.Default} />
+
+## Destrutivo
+
+Com `type="destructive"`, apenas o botão de confirmação muda para `intent="danger"`. O diálogo em si não muda de cor.
+
+<Canvas of={AlertDialogStories.Destrutivo} />
+
+## Sem descrição
+
+<Canvas of={AlertDialogStories.SemDescricao} />
+
+## Comportamento e acessibilidade
+
+- Usa `role="alertdialog"` e `aria-modal="true"`, com `aria-labelledby` e `aria-describedby` ligados ao título e à descrição.
+- O foco inicial vai para o botão cancelar (ação segura), nunca para o destrutivo.
+- O foco fica preso no diálogo: `Tab` e `Shift+Tab` circulam entre os botões.
+- `Escape` chama `onCancel`. Clicar no backdrop não fecha, pois a decisão é obrigatória.
+- Ao fechar, o foco volta ao elemento que abriu o diálogo e o scroll do body é restaurado.
+- Renderiza em um portal no `document.body`.
+
+## Largura
+
+O design pede 480px. Não existe token dessa medida, então a largura máxima é composta por tokens existentes (3 x `shape-size-x20-160px`), com mínimo em `alert-dialog-size-min-width`.
+
+## Quando usar
+
+- Confirmar ações destrutivas ou irreversíveis (excluir, descartar).
+- Avisar de perda de dados não salvos.
+
+## Quando não usar
+
+- Mensagens informativas: use Toast ou Alert Bar.
+- Formulários ou conteúdo extenso: use Modal ou Drawer.

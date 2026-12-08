@@ -1,9 +1,10 @@
-import React, { useId } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import styles from './InputSearch.module.css';
 import { Icon } from '../Icon';
 import { ButtonIcon } from '../ButtonIcon';
 
-export interface InputSearchProps {
+export interface InputSearchProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'value' | 'defaultValue' | 'onChange'> {
   /** Texto do label acima do campo */
   label?: string;
   /** Placeholder exibido quando o campo está vazio */
@@ -12,9 +13,11 @@ export interface InputSearchProps {
   support?: boolean;
   /** Texto de suporte */
   supportText?: string;
-  /** Valor controlado do input */
+  /** Valor controlado do input. Se omitido, o campo funciona não controlado */
   value?: string;
-  /** Callback disparado ao digitar */
+  /** Valor inicial no modo não controlado */
+  defaultValue?: string;
+  /** Callback disparado ao digitar ou ao limpar com Escape */
   onChange?: (value: string) => void;
   /** Callback disparado ao acionar a busca (botão ou Enter) */
   onSearch?: (value: string) => void;
@@ -28,21 +31,39 @@ export const InputSearch = ({
   placeholder = 'Buscar',
   support = false,
   supportText,
-  value = '',
+  value: controlledValue,
+  defaultValue = '',
   onChange,
   onSearch,
   isDisabled = false,
   className,
+  id: externalId,
+  onKeyDown,
+  'aria-label': ariaLabel,
+  ...rest
 }: InputSearchProps) => {
-  const inputId = useId();
+  const generatedId = useId();
+  const inputId = externalId ?? generatedId;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const isControlled = controlledValue !== undefined;
+  const value = isControlled ? controlledValue : internalValue;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!isControlled) setInternalValue(e.target.value);
     onChange?.(e.target.value);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented) return;
     if (e.key === 'Enter') {
       onSearch?.(value);
+    }
+    if (e.key === 'Escape') {
+      if (!isControlled) setInternalValue('');
+      onChange?.('');
+      inputRef.current?.focus();
     }
   };
 
@@ -51,7 +72,7 @@ export const InputSearch = ({
   };
 
   return (
-    <div className={[styles.wrapper, className].filter(Boolean).join(' ')}>
+    <div role="search" className={[styles.wrapper, className].filter(Boolean).join(' ')}>
       {label && (
         <label
           htmlFor={inputId}
@@ -63,6 +84,8 @@ export const InputSearch = ({
 
       <div className={styles.inputBase}>
         <input
+          {...rest}
+          ref={inputRef}
           id={inputId}
           type="search"
           className={styles.input}
@@ -71,7 +94,7 @@ export const InputSearch = ({
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           disabled={isDisabled}
-          aria-label={label ?? placeholder}
+          aria-label={ariaLabel ?? label ?? placeholder}
           autoComplete="off"
         />
 

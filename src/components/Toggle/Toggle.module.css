@@ -1,146 +1,143 @@
+@import '../../generated/variables.css';
+
 /* =============================================================================
    Toggle — Estilos do Componente
-   Anatomia: .toggle > .control > .dot
-             .toggle > .focusRing (opcional, visível apenas com foco via teclado)
+   Anatomia: .wrapper > .toggle > (input.input + .control > .dot)  + .labelText
+   O input nativo (role="switch") fica sobre o controle, invisível, e recebe
+   foco/clique/teclado. Os estados visuais vêm de seletores irmãos do input.
+   Geometria derivada dos tokens: trilho 56×32; dot = altura − 2×padding (24);
+   curso do dot = largura − dot − 2×padding (24).
    ============================================================================= */
 
-/* ── Track (container externo) ─────────────────────────────────────────────── */
+/* ── Wrapper (label raiz) ──────────────────────────────────────────────────── */
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--text-label-gap);
+  cursor: pointer;
+  user-select: none;
+}
+
+.wrapperDisabled {
+  cursor: not-allowed;
+}
+
+/* ── Trilho ────────────────────────────────────────────────────────────────── */
 
 .toggle {
   position: relative;
   display: inline-flex;
-  align-items: center;
+  flex-shrink: 0;
   width: var(--toggle-size-width);
   height: var(--toggle-size-height);
-  min-width: var(--toggle-size-width);
-  max-width: var(--toggle-size-width);
-  min-height: var(--toggle-size-height);
-  max-height: var(--toggle-size-height);
   border-radius: var(--toggle-border-radius-pill);
-  background-color: var(--toggle-color-enabled);
-  cursor: pointer;
-  flex-shrink: 0;
 }
 
-/* Hover — unselected */
-.toggle:hover:not(.selected):not(.disabled) {
-  background-color: var(--toggle-color-hover);
-}
-
-/* Pressed — unselected */
-.toggle:active:not(.selected):not(.disabled),
-.toggle.pressed:not(.selected) {
-  background-color: var(--toggle-color-pressed);
-}
-
-/* Selected — track fica transparente; a cor fica no .control */
-.toggle.selected {
-  background-color: transparent;
-}
-
-/* Disabled */
-.toggle.disabled {
-  background-color: var(--toggle-color-disabled);
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-/* ── Control (wrapper interno: borda + dot) ─────────────────────────────────── */
-
-.control {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;       /* 4px */
-  padding: 0.25rem;   /* 4px */
+.input {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: 9999px;
-  border: 0.0625rem solid var(--toggle-border-color-enabled);   /* 1px */
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 1;
+}
+
+/* ── Controle (fundo + borda) ──────────────────────────────────────────────── */
+
+.control {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: var(--toggle-border-radius-pill);
+  background-color: var(--toggle-color-enabled);
+  box-shadow: inset 0 0 0 var(--shape-border-width-x1-1px) var(--toggle-border-color-enabled);
   transition:
-    border-color      150ms ease,
-    background-color  150ms ease;
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
-/* Control — hover (unselected) */
-.toggle:hover:not(.selected):not(.disabled) .control {
-  border-color: var(--toggle-border-color-hover);
+/* Hover e pressed — não selecionado: o fundo continua o do estado enabled;
+   no Figma só a cor da borda muda (toggle/border color/hover e /pressed). */
+.input:hover:not(:checked):not(:disabled) + .control {
+  box-shadow: inset 0 0 0 var(--shape-border-width-x1-1px) var(--toggle-border-color-hover);
 }
 
-/* Control — pressed (unselected) */
-.toggle:active:not(.selected):not(.disabled) .control,
-.toggle.pressed:not(.selected) .control {
-  border-color: var(--toggle-border-color-pressed);
+.input:active:not(:checked):not(:disabled) + .control {
+  box-shadow: inset 0 0 0 var(--shape-border-width-x1-1px) var(--toggle-border-color-pressed);
 }
 
-/* Control — disabled */
-.toggle.disabled .control {
-  border-color: var(--toggle-border-color-disabled);
-}
-
-/* Control — selected */
-.toggle.selected .control {
+/* Selecionado (incluindo hover e pressed) — o Figma mantém toggle/color/selected e
+   não tem borda; só a posição do dot muda. */
+.input:checked + .control {
   background-color: var(--toggle-color-selected);
-  border-color: transparent;
+  box-shadow: none;
 }
 
-/* Control — selected hover */
-.toggle.selected:hover:not(.disabled) .control {
-  background-color: var(--toggle-color-selected-hover);
+/* Desabilitado — não selecionado */
+.input:disabled + .control {
+  background-color: var(--toggle-color-disabled);
+  box-shadow: inset 0 0 0 var(--shape-border-width-x1-1px) var(--toggle-border-color-disabled);
 }
 
-/* Control — selected pressed */
-.toggle.selected:active:not(.disabled) .control,
-.toggle.selected.pressed .control {
-  background-color: var(--toggle-color-selected-pressed);
+/* Desabilitado + selecionado — combinação sem variante no Figma: azul esmaecido
+   (mistura com a cor do dot) com a sobreposição de disabled, sem borda. */
+.input:disabled:checked + .control {
+  background-color: color-mix(in srgb, var(--toggle-color-selected), var(--toggle-color-dot));
+  background-image: linear-gradient(var(--toggle-color-disabled), var(--toggle-color-disabled));
+  box-shadow: none;
 }
 
-/* ── Dot ────────────────────────────────────────────────────────────────────── */
-
-/*
-  Dot travel (calculado a partir das dimensões do Figma):
-    Track width 56px - padding 4px×2 = 48px de área útil
-    Dot width 24px → espaço disponível = 24px
-    Centro (pressed) = 12px = 0.75rem
-    Direita (selected) = 24px = 1.5rem
-*/
+/* ── Dot ───────────────────────────────────────────────────────────────────── */
 
 .dot {
-  width: 1.5rem;    /* 24px */
-  height: 100%;
-  border-radius: 9999px;
-  flex-shrink: 0;
+  position: absolute;
+  top: var(--segmented-button-control-spacing-padding);
+  left: var(--segmented-button-control-spacing-padding);
+  width: calc(var(--toggle-size-height) - 2 * var(--segmented-button-control-spacing-padding));
+  height: calc(var(--toggle-size-height) - 2 * var(--segmented-button-control-spacing-padding));
+  border-radius: var(--toggle-border-radius-pill);
   background-color: var(--toggle-color-dot);
   transform: translateX(0);
-  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.2s ease;
 }
 
-/* Pressed — unselected → centro */
-.toggle:active:not(.selected) .dot,
-.toggle.pressed:not(.selected) .dot {
-  transform: translateX(0.75rem);
+/* Curso do dot = largura − dot − 2×padding = largura − altura do trilho.
+   Pressed (selecionado ou não) — dot vai ao meio do curso */
+.input:active:not(:disabled) + .control .dot {
+  transform: translateX(calc((var(--toggle-size-width) - var(--toggle-size-height)) / 2));
 }
 
-/* Selected → direita */
-.toggle.selected .dot {
-  transform: translateX(1.5rem);
+/* Selecionado — dot à direita */
+.input:checked + .control .dot {
+  transform: translateX(calc(var(--toggle-size-width) - var(--toggle-size-height)));
 }
 
-/* Selected pressed → centro */
-.toggle.selected:active .dot,
-.toggle.selected.pressed .dot {
-  transform: translateX(0.75rem);
+.input:checked:active:not(:disabled) + .control .dot {
+  transform: translateX(calc((var(--toggle-size-width) - var(--toggle-size-height)) / 2));
 }
 
-/* ── Focus ring (visível apenas em foco via teclado — :focus-visible) ──────── */
+/* ── Foco (apenas teclado) ─────────────────────────────────────────────────── */
 
-.focusRing {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 3.75rem;   /* 60px */
-  height: 2.25rem;  /* 36px */
-  border-radius: 9999px;
-  border: 0.125rem solid var(--toggle-color-selected);
-  pointer-events: none;
+.input:focus-visible + .control {
+  outline: var(--focus-border-width-default) solid var(--focus-border-color-default);
+  outline-offset: var(--focus-border-width-default);
+}
+
+/* ── Label ─────────────────────────────────────────────────────────────────── */
+
+.labelText {
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  color: var(--text-label-color-enabled);
+  font-feature-settings: 'ss03' 1;
+}
+
+.wrapperDisabled .labelText {
+  color: var(--text-label-color-disabled);
 }

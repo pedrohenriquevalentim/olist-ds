@@ -1,0 +1,62 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as InputFileStories from './InputFile.stories';
+
+<Meta of={InputFileStories} />
+
+# InputFile
+
+Área para anexar um único arquivo, por clique, teclado (Enter ou Espaço) ou arrastando e soltando. Use para comprovantes, documentos e planilhas de importação.
+
+## Import
+
+```tsx
+import { InputFile } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const [arquivo, setArquivo] = useState<File | null>(null);
+
+<InputFile
+  label="Comprovante"
+  hasSupport
+  supportText="Formatos aceitos: PDF e imagens. Tamanho máximo: 5 MB."
+  accept=".pdf,image/*"
+  maxSize={5 * 1024 * 1024}
+  value={arquivo}
+  onChange={setArquivo}
+  onError={(motivo) => console.warn(motivo)}
+/>
+```
+
+## Playground
+
+<Canvas of={InputFileStories.Playground} />
+<Controls of={InputFileStories.Playground} />
+
+## Arquivo preenchido
+
+No estado preenchido o nome do arquivo aparece com ícone de confirmação e um botão "Remover arquivo" devolve o foco à área de envio.
+
+<Canvas of={InputFileStories.Preenchido} />
+
+## Erro por tamanho
+
+Arquivos fora de `accept` ou acima de `maxSize` não são aceitos: o campo entra em erro e a mensagem aparece no apoio com `role="alert"`. O erro nunca depende só da cor.
+
+<Canvas of={InputFileStories.ErroPorTamanho} />
+
+## Desabilitado
+
+<Canvas of={InputFileStories.Desabilitado} />
+
+## Acessibilidade
+
+- A área tem `role="button"` e abre o seletor nativo com clique, Enter e Espaço.
+- O arquivo anexado é anunciado ("nome anexado") por uma região `aria-live="polite"`.
+- Informe formatos e tamanho máximo no texto de apoio.
+
+## Props
+
+<ArgTypes of={InputFileStories} />

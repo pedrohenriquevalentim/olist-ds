@@ -1,0 +1,108 @@
+@import '../../generated/variables.css';
+
+/* O Overlay cobre a tela (fixed inset 0); aqui só alinhamos o painel à direita. */
+.overlay {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+/* Design: 400px de largura = --drawer-size-min-width (25rem). Não há token de largura
+   máxima, então o painel ocupa 100% limitado pelo próprio token; em telas mais estreitas
+   que 25rem o mínimo cede para 100vw. */
+.drawer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: min(var(--drawer-size-min-width), 100vw);
+  max-width: var(--drawer-size-min-width);
+  height: 100vh;
+  overflow: hidden;
+  border-radius: var(--drawer-border-radius-default) 0 0 var(--drawer-border-radius-default);
+  background-color: var(--drawer-color-default);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-feature-settings: 'ss03' 1;
+}
+
+.close {
+  position: absolute;
+  top: var(--drawer-spacing-gap);
+  right: var(--drawer-spacing-gap);
+  z-index: 1;
+  display: inline-flex;
+}
+
+/* Variante media: área de 400px de altura (320px + 80px, tokens de tamanho). */
+.media {
+  flex: none;
+  height: calc(var(--shape-size-x40-320px) + var(--shape-size-x10-80px));
+  overflow: hidden;
+}
+
+.media > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Variante simple: espaço de 80px no topo para o botão fechar. */
+.spacer {
+  flex: none;
+  height: var(--shape-size-x10-80px);
+}
+
+.content {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--drawer-spacing-gap);
+  min-height: 0;
+  padding: var(--drawer-spacing-padding);
+}
+
+.top {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--drawer-spacing-title-gap);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-heading-color);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-size: var(--text-heading-h3-font-size);
+  font-weight: var(--text-heading-font-weight);
+  line-height: var(--text-heading-h3-line-height);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-paragraph-color);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-size: var(--text-paragraph-font-size);
+  font-weight: var(--text-paragraph-font-weight);
+  line-height: var(--text-paragraph-line-height);
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--drawer-spacing-content-gap);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--drawer-spacing-action-gap);
+  padding: var(--drawer-spacing-padding);
+}

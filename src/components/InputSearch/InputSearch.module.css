@@ -82,6 +82,7 @@
    ============================ */
 
 .input {
+  box-sizing: border-box;
   flex: 1;
   min-width: 0;
   border: none;

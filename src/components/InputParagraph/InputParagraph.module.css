@@ -1,0 +1,240 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Wrapper
+   ============================ */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--shape-spacing-x1-8px);
+  width: 100%;
+  min-width: var(--input-base-size-min-width);
+}
+
+/* ============================
+   Linha do label
+   ============================ */
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--text-label-gap);
+  height: var(--text-label-height);
+}
+
+.label {
+  display: block;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  color: var(--text-label-color-enabled);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-feature-settings: 'ss03' 1;
+}
+
+.wrapper[data-state='disabled'] .label {
+  color: var(--text-label-color-disabled);
+}
+
+.tooltipWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--shape-size-x2-16px);
+  height: var(--shape-size-x2-16px);
+  flex-shrink: 0;
+  color: var(--input-base-shape-color-enabled);
+  cursor: default;
+}
+
+.wrapper[data-state='disabled'] .tooltipWrapper {
+  color: var(--input-base-shape-color-disabled);
+}
+
+/* ============================
+   Input base (container do campo)
+   ============================ */
+
+.inputBase {
+  box-sizing: border-box;
+  display: flex;
+  padding: var(--input-base-spacing-padding);
+  border-radius: var(--input-base-border-radius-default);
+  border: var(--input-base-border-width-enabled) solid var(--input-base-border-color-enabled);
+  background-color: var(--input-base-color-enabled);
+  box-shadow: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.rows2 {
+  height: var(--input-paragraph-2-lines-height);
+}
+
+.rows3 {
+  height: var(--input-paragraph-3-lines-height);
+}
+
+.rows4 {
+  height: var(--input-paragraph-4-lines-height);
+}
+
+.rows5 {
+  height: var(--input-paragraph-5-lines-height);
+}
+
+.inputBase:hover:not(:has(textarea:disabled)) {
+  border-color: var(--input-base-border-color-hover);
+  background-color: var(--input-base-color-hover);
+}
+
+.inputBase:active:not(:has(textarea:disabled)) {
+  border-color: var(--input-base-border-color-pressed);
+  box-shadow: inset 0 0 0 1px var(--input-base-border-color-pressed);
+  background-color: var(--input-base-color-pressed);
+}
+
+.inputBase:focus-within:not(:has(textarea:disabled)) {
+  border-color: var(--input-base-border-color-focused);
+  box-shadow: inset 0 0 0 1px var(--input-base-border-color-focused);
+  background-color: var(--input-base-color-focused);
+}
+
+/* Filled — campo com conteúdo */
+.inputBase:has(textarea:not(:placeholder-shown)):not(:focus-within):not(:has(textarea:disabled)) {
+  border-color: var(--input-base-border-color-filled);
+  background-color: var(--input-base-color-filled);
+}
+
+.wrapper[data-state='success'] .inputBase {
+  border-color: var(--input-base-border-color-success);
+  box-shadow: inset 0 0 0 1px var(--input-base-border-color-success);
+  background-color: var(--input-base-color-success);
+}
+
+.wrapper[data-state='error'] .inputBase {
+  border-color: var(--input-base-border-color-error);
+  box-shadow: inset 0 0 0 1px var(--input-base-border-color-error);
+  background-color: var(--input-base-color-error);
+}
+
+.inputBase:has(textarea:disabled) {
+  border-color: var(--input-base-border-color-disabled);
+  background-color: var(--input-base-color-disabled);
+}
+
+/* ============================
+   Textarea nativo
+   ============================ */
+
+.textarea {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow-y: auto;
+  background: transparent;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-placeholder-text-font-size);
+  /* Fallback 400 por bug de referência circular em --font-weight-regular no gerador de tokens */
+  font-weight: var(--text-placeholder-text-font-weight, 400);
+  line-height: var(--text-placeholder-text-line-height);
+  color: var(--input-base-font-color-filled);
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+}
+
+.textarea::placeholder {
+  color: var(--input-base-font-color-enabled);
+}
+
+.wrapper[data-state='success'] .textarea {
+  color: var(--input-base-font-color-success);
+}
+
+.wrapper[data-state='error'] .textarea {
+  color: var(--input-base-font-color-error);
+}
+
+.textarea:disabled {
+  color: var(--input-base-font-color-disabled);
+  cursor: not-allowed;
+}
+
+.textarea:disabled::placeholder {
+  color: var(--input-base-font-color-disabled);
+}
+
+/* ============================
+   Rodapé — suporte e contador
+   ============================ */
+
+.footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--shape-spacing-x1-8px);
+}
+
+.supportText,
+.counter {
+  margin: 0;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-support-text-font-size);
+  /* Fallback 400 por bug de referência circular em --font-weight-regular no gerador de tokens */
+  font-weight: var(--text-support-text-font-weight, 400);
+  line-height: var(--text-support-text-line-height);
+  color: var(--text-support-text-color-enabled);
+  font-feature-settings: 'ss03' 1;
+}
+
+.supportText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.counter {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+}
+
+.wrapper[data-state='success'] .supportText,
+.wrapper[data-state='success'] .counter {
+  color: var(--text-support-text-color-confirmed);
+}
+
+.wrapper[data-state='error'] .supportText,
+.wrapper[data-state='error'] .counter {
+  color: var(--text-support-text-color-error);
+}
+
+.wrapper[data-state='disabled'] .supportText {
+  color: var(--text-support-text-color-disabled);
+}
+
+/* Nó anunciado por leitores de tela, invisível na tela */
+.visuallyHidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -18,7 +18,7 @@
 }
 
 /* ============================
-   Área de toque / overlay de hover (48 × 48)
+   Área de toque / overlay de hover (32 / 36 / 40 conforme size)
    ============================ */
 
 .boxArea {
@@ -40,6 +40,25 @@
 
 .wrapper:not(.wrapperDisabled):active .boxArea {
   background-color: var(--checkbox-color-pressed);
+}
+
+/* Tamanhos: medium (36) e big (40) sobrescrevem a altura padrão small (32) */
+.sizeMedium,
+.sizeMedium .boxArea {
+  height: var(--checkbox-size-height-medium);
+}
+
+.sizeMedium .boxArea {
+  width: var(--checkbox-size-height-medium);
+}
+
+.sizeBig,
+.sizeBig .boxArea {
+  height: var(--checkbox-size-height-big);
+}
+
+.sizeBig .boxArea {
+  width: var(--checkbox-size-height-big);
 }
 
 /* ============================
@@ -157,16 +176,16 @@
 /* ============================
    Label (Regra #5 — tipografia explícita, nunca confiar em defaults do browser)
    Tokens: font-family, font-size, font-weight e line-height declarados explicitamente
-   conforme o Figma (Plus Jakarta Sans SemiBold 14px / 16px)
+   conforme o Figma (Plus Jakarta Sans Regular 14px / 16px)
    ============================ */
 
 .labelText {
   font-family: var(--font-family-jakarta);
   font-size: var(--text-label-font-size);
-  font-weight: var(--text-label-font-weight);
+  font-weight: var(--checkbox-font-font-weight);
   line-height: var(--text-label-line-height);
   color: var(--text-label-color-enabled);
-  font-feature-settings: 'ss03' 1;
+  font-feature-settings: normal;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

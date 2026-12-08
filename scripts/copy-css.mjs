@@ -1,9 +1,15 @@
 import { cpSync, readdirSync, mkdirSync, statSync } from 'fs';
 import { join } from 'path';
 
-const componentsDir = './src/components';
-const distDir = './dist/components';
+import { existsSync } from 'fs';
 
+const roots = [
+  { src: './src/components', dist: './dist/components' },
+  { src: './src/organisms', dist: './dist/organisms' },
+];
+
+for (const { src: componentsDir, dist: distDir } of roots) {
+if (!existsSync(componentsDir)) continue;
 const dirs = readdirSync(componentsDir);
 
 for (const dir of dirs) {
@@ -20,6 +26,7 @@ for (const dir of dirs) {
       console.log(`  ✅ ${dir}/${file}`);
     }
   }
+}
 }
 
 // Copia variables.css para dist/ (consumidores importam de dist/variables.css)

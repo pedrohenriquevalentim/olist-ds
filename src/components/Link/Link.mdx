@@ -1,0 +1,57 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as LinkStories from './Link.stories';
+
+<Meta of={LinkStories} />
+
+# Link
+
+Navegação para outra página, seção ou recurso externo, sem efeito colateral. Renderiza um `<a>` com `href`. Para disparar uma operação que muda estado, use o Button.
+
+## Import
+
+```tsx
+import { Link } from '@olist/design-system';
+```
+
+## Uso básico
+
+```tsx
+<Link href="/ajuda">Acessar central de ajuda</Link>
+
+<Link href="/termos" variant="description">Ver termos de uso</Link>
+
+<Link href="/conta/encerrar" intent="danger">Encerrar minha conta</Link>
+```
+
+## Playground
+
+<Canvas of={LinkStories.Playground} />
+<Controls of={LinkStories.Playground} />
+
+## Variantes
+
+`variant` define apenas o tamanho do texto: `paragraph` (16/24) e `description` (14/24). Não use a prop `type`, que é atributo nativo do `<a>`.
+
+<Canvas of={LinkStories.Variantes} />
+
+## Intent danger
+
+Use `intent="danger"` para navegação perigosa ou irreversível.
+
+<Canvas of={LinkStories.Danger} />
+
+## Desabilitado
+
+O `<a>` não tem `disabled` nativo. Com `disabled`, o componente aplica `aria-disabled="true"`, remove o `href` e define `tabIndex=-1`.
+
+<Canvas of={LinkStories.Desabilitado} />
+
+## Ícones
+
+Props `leadIcon` e `actionIcon` aceitam qualquer `ReactNode`. Use o componente `Icon` com `color="currentColor"` para herdar a cor em todos os estados.
+
+<Canvas of={LinkStories.ComIcones} />
+
+## Props
+
+<ArgTypes of={LinkStories} />

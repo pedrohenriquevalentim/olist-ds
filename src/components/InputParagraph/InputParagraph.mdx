@@ -1,0 +1,70 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as InputParagraphStories from './InputParagraph.stories';
+
+<Meta of={InputParagraphStories} />
+
+# InputParagraph
+
+Campo de texto de várias linhas para observações, descrições e mensagens. A altura é definida pela quantidade de linhas (2 a 5) e o contador de caracteres é opcional.
+
+## Import
+
+```tsx
+import { InputParagraph } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const [texto, setTexto] = useState('');
+
+<InputParagraph
+  label="Observações"
+  rows={3}
+  maxLength={200}
+  hasCounter
+  value={texto}
+  onChange={setTexto}
+/>
+```
+
+## Playground
+
+<Canvas of={InputParagraphStories.Playground} />
+<Controls of={InputParagraphStories.Playground} />
+
+## Linhas
+
+A prop `rows` aceita 2, 3, 4 ou 5 e define a altura do campo. Quando o texto excede a altura, a rolagem é interna e o campo não tem alça de redimensionamento.
+
+<Canvas of={InputParagraphStories.Linhas} />
+
+## Com contador
+
+O contador mostra `usado/limite` e exige `maxLength`. Funciona controlado e não controlado, e some quando o campo está desabilitado.
+
+<Canvas of={InputParagraphStories.ComContador} />
+
+## Erro por limite
+
+Passar do `maxLength` coloca o campo em erro visual, mas não bloqueia a digitação nem a colagem.
+
+<Canvas of={InputParagraphStories.ErroPorLimite} />
+
+## Sucesso
+
+<Canvas of={InputParagraphStories.Sucesso} />
+
+## Desabilitado
+
+<Canvas of={InputParagraphStories.Desabilitado} />
+
+## Acessibilidade
+
+- O label é associado ao campo por `for`/`id`.
+- Texto de apoio e contador entram em `aria-describedby`; o erro usa `aria-invalid` e `role="alert"` no apoio.
+- O contador é anunciado com `aria-live="polite"` apenas ao cruzar 90% do limite e ao excedê-lo, para não anunciar a cada tecla.
+
+## Props
+
+<ArgTypes of={InputParagraphStories} />

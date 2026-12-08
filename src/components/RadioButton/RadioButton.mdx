@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as RadioButtonStories from './RadioButton.stories';
+
+<Meta of={RadioButtonStories} />
+
+# RadioButton
+
+Seleção de uma única opção entre 2 e 5 opções visíveis e mutuamente exclusivas. Para múltiplas escolhas independentes, use o Checkbox.
+
+## Import
+
+```tsx
+import { RadioButton, RadioGroup } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const [frete, setFrete] = useState('correios');
+
+<RadioGroup legend="Forma de envio" value={frete} onChange={setFrete}>
+  <RadioButton label="Correios" value="correios" />
+  <RadioButton label="Transportadora" value="transportadora" />
+</RadioGroup>
+```
+
+## Playground
+
+<Canvas of={RadioButtonStories.Playground} />
+<Controls of={RadioButtonStories.Playground} />
+
+## Estados
+
+<Canvas of={RadioButtonStories.Estados} />
+
+## Tamanhos
+
+A prop `size` controla a altura da área clicável: `small` (32px, padrão), `medium` (36px) e `big` (40px). A caixa visual continua com 16px.
+
+<Canvas of={RadioButtonStories.Tamanhos} />
+
+## Grupo
+
+O `RadioGroup` renderiza `role="radiogroup"` com legenda, compartilha o `name` entre as opções e aceita `value`/`onChange` (controlado) ou `defaultValue`. As setas movem e selecionam a opção.
+
+<Canvas of={RadioButtonStories.Grupo} />
+
+## Props
+
+<ArgTypes of={RadioButtonStories} />

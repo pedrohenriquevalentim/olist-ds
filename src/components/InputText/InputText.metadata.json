@@ -2,11 +2,7 @@
   "name": "InputText",
   "purpose": "Campo de texto de linha única — label, ícone de lead, tooltip, texto de suporte e estados de validação.",
   "useWhen": ["Entrada de texto livre de linha única (nome, e-mail, campo genérico de formulário)"],
-  "doNotUseWhen": [
-    "Campo de senha — usar InputPassword",
-    "Campo com ação de busca embutida — usar InputSearch",
-    "Seleção de opções pré-definidas — usar InputSelect"
-  ],
+  "doNotUseWhen": ["Campo de senha — usar InputPassword", "Campo com ação de busca embutida — usar InputSearch", "Seleção de opções pré-definidas — usar InputSelect"],
   "pairsWith": ["Icon"],
   "note": "",
   "variants": [],

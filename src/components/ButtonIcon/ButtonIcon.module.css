@@ -83,14 +83,13 @@
 .secondary:active:not(:disabled) {
   background-color: var(--button-color-secondary-pressed);
   color: var(--button-font-font-color-secondary-pressed);
-  border-width: var(--button-border-width-pressed);
+  box-shadow: inset 0 0 0 calc(var(--button-border-width-pressed) - var(--button-border-width-enabled)) var(--button-border-color-pressed);
   border-color: var(--button-border-color-pressed);
 }
 
 .secondary:disabled {
   background-color: var(--button-color-secondary-disabled);
   color: var(--button-font-font-color-secondary-disabled);
-  border-width: var(--button-border-width-disabled);
   border-color: var(--button-border-color-disabled);
 }
 
@@ -116,6 +115,95 @@
 .tertiary:disabled {
   background-color: var(--button-color-tertiary-disabled);
   color: var(--button-font-font-color-tertiary-disabled);
+}
+
+/* ============================
+   Intent: danger
+   ============================ */
+
+.primary.danger {
+  background-color: var(--button-color-primary-danger-enabled);
+  color: var(--button-font-font-color-primary-danger-enabled);
+}
+
+.primary.danger:hover:not(:disabled) {
+  background-image: linear-gradient(
+    var(--button-color-primary-danger-hover),
+    var(--button-color-primary-danger-hover)
+  );
+  color: var(--button-font-font-color-primary-danger-hover);
+}
+
+.primary.danger:active:not(:disabled) {
+  background-image: linear-gradient(
+    var(--button-color-primary-danger-pressed),
+    var(--button-color-primary-danger-pressed)
+  );
+  color: var(--button-font-font-color-primary-danger-pressed);
+}
+
+.primary.danger:disabled {
+  background-color: var(--button-color-primary-danger-disabled);
+  background-image: none;
+  color: var(--button-font-font-color-primary-danger-disabled);
+}
+
+.secondary.danger {
+  background-color: var(--button-color-secondary-danger-enabled);
+  color: var(--button-font-font-color-secondary-danger-enabled);
+  border-color: var(--button-border-color-secondary-danger-enabled);
+}
+
+.secondary.danger:hover:not(:disabled) {
+  background-color: var(--button-color-secondary-danger-hover);
+  color: var(--button-font-font-color-secondary-danger-hover);
+  border-color: var(--button-border-color-secondary-danger-hover);
+}
+
+.secondary.danger:active:not(:disabled) {
+  background-color: var(--button-color-secondary-danger-pressed);
+  color: var(--button-font-font-color-secondary-danger-pressed);
+  border-color: var(--button-border-color-secondary-danger-pressed);
+}
+
+.secondary.danger:disabled {
+  background-color: var(--button-color-secondary-danger-disabled);
+  color: var(--button-font-font-color-secondary-danger-disabled);
+  border-color: var(--button-border-color-secondary-danger-disabled);
+}
+
+.tertiary.danger {
+  background-color: var(--button-color-tertiary-danger-enabled);
+  color: var(--button-font-font-color-tertiary-danger-enabled);
+}
+
+.tertiary.danger:hover:not(:disabled) {
+  background-color: var(--button-color-tertiary-danger-hover);
+  color: var(--button-font-font-color-tertiary-danger-hover);
+}
+
+.tertiary.danger:active:not(:disabled) {
+  background-color: var(--button-color-tertiary-danger-pressed);
+  color: var(--button-font-font-color-tertiary-danger-pressed);
+}
+
+.tertiary.danger:disabled {
+  background-color: var(--button-color-tertiary-danger-disabled);
+  color: var(--button-font-font-color-tertiary-danger-disabled);
+}
+
+/* ============================
+   Tamanho
+   ============================ */
+
+.medium {
+  width: var(--button-size-height-medium);
+  height: var(--button-size-height-medium);
+}
+
+.small {
+  width: var(--button-size-height-small);
+  height: var(--button-size-height-small);
 }
 
 /* ============================

@@ -29,6 +29,7 @@ const preview: Preview = {
           'AI',
           'Foundations', ['Colors', 'Typography'],
           'Components',
+          'Organisms',
         ],
       },
     },

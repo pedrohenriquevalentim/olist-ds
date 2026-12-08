@@ -1,0 +1,26 @@
+{
+  "name": "AlertDialog",
+  "purpose": "Janela modal curta que interrompe o fluxo para pedir uma confirmação ou decisão, geralmente antes de uma ação irreversível.",
+  "useWhen": ["Confirmar ações destrutivas ou irreversíveis (excluir, descartar)", "Avisar de perda de dados não salvos"],
+  "doNotUseWhen": ["Mensagens informativas — usar Toast ou Alert Bar", "Formulários ou conteúdo extenso — usar Modal ou Drawer"],
+  "pairsWith": ["Button"],
+  "note": "O botão destrutivo nunca é o foco inicial: o foco vai para a ação segura (cancelar). Usa role=\"alertdialog\". O type=destructive troca só o botão de confirmação para Button intent=\"danger\"; o diálogo não muda de cor. Clique no backdrop não fecha, pois exige decisão.",
+  "variants": ["default", "destructive"],
+  "states": [],
+  "slots": ["title", "description", "cancelAction", "confirmAction"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "alert-dialog-color-default",
+      "alert-dialog-border-radius-default",
+      "alert-dialog-spacing-*",
+      "alert-dialog-size-min-width",
+      "overlay-color-default",
+      "text-heading-*",
+      "text-paragraph-*",
+      "font-family-jakarta",
+      "focus-border-*"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "11568:30121", "componentKey": "396a32ed361409679dbfb2172d5520d9cb4a9900" }
+}

@@ -1,4 +1,4 @@
-# Setup — Olist DS Specialist Skill v3.25
+# Setup — Olist DS Specialist Skill v3.26
 
 Siga este guia para instalar e configurar a skill no seu projeto.
 
@@ -102,6 +102,7 @@ seu-projeto/
 │               ├── METADATA_SCHEMA.md
 │               ├── ORGANISMOS.md
 │               ├── PADROES.md
+│               ├── PROTOTIPOS_INTERATIVOS.md
 │               ├── SDD_AVANCADO.md
 │               ├── SDD_PARA_TELA.md
 │               ├── TEMPLATES_PRODUTO.md

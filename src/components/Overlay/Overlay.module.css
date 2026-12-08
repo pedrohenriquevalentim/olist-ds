@@ -1,0 +1,37 @@
+@import '../../generated/variables.css';
+
+/* z-index literal: não há token de camada no design system (mesmo valor do AlertDialog). */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Camada decorativa: recebe o clique no fundo. */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--overlay-color-default);
+}
+
+/* Fica acima da camada e herda o alinhamento do contêiner, para que o className
+   do consumidor posicione o painel. Só os filhos recebem eventos de ponteiro;
+   o espaço vazio deixa o clique chegar à camada. */
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: inherit;
+  justify-content: inherit;
+  pointer-events: none;
+}
+
+.content > * {
+  pointer-events: auto;
+}

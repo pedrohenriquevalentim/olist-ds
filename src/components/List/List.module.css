@@ -1,0 +1,184 @@
+@import '../../generated/variables.css';
+
+/* ── Lista (popover) ─────────────────────────────────────────────────────── */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: var(--list-spacing-padding);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--list-spacing-item-gap);
+  overflow-y: auto;
+  outline: none;
+  border-radius: var(--list-border-radius-default);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-feature-settings: 'ss03' 1;
+  scrollbar-color: var(--scrollbar-color-enabled) var(--scrollbar-color-background);
+}
+
+.list:focus-visible {
+  outline: var(--focus-border-width-default) solid var(--focus-border-color-default);
+  outline-offset: calc(var(--focus-border-width-default) * -1);
+}
+
+/* Superfície do popover: fundo, raio e sombra nível 3 + contato */
+.elevated {
+  background-color: var(--list-color-bg);
+  box-shadow:
+    var(--shadow-distance-x) var(--shadow-distance-level-3) var(--shadow-blur-level-3) var(--shadow-color-level-3),
+    var(--shadow-distance-x) var(--shadow-distance-contact) var(--shadow-blur-contact) var(--shadow-color-contact);
+}
+
+/* Modo de busca: o pai filtra; apenas reforça o espaçamento entre itens */
+.autocomplete {
+  gap: var(--list-spacing-item-gap);
+}
+
+.list::-webkit-scrollbar {
+  width: var(--scrollbar-size-width);
+}
+
+.list::-webkit-scrollbar-track {
+  background-color: var(--scrollbar-color-background);
+  border-radius: var(--scrollbar-border-radius-default);
+}
+
+.list::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-color-enabled);
+  border-radius: var(--scrollbar-border-radius-default);
+}
+
+.list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-color-hover);
+}
+
+.list::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-color-pressed);
+}
+
+/* ── Item ────────────────────────────────────────────────────────────────── */
+
+.item {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--list-list-item-spacing-gap);
+  box-sizing: border-box;
+  min-height: var(--list-list-item-size-height);
+  padding: var(--list-list-item-spacing-padding-y) var(--list-list-item-spacing-padding);
+  border-radius: var(--list-list-item-border-radius-default);
+  background-color: var(--list-list-item-color-enabled);
+  color: var(--list-list-item-font-font-color-enabled);
+  cursor: pointer;
+  user-select: none;
+}
+
+.itemWithDescription {
+  min-height: var(--list-list-item-size-height-description);
+}
+
+.item:hover:not(.itemDisabled),
+.itemActive:not(.itemSelected):not(.itemDisabled) {
+  background-color: var(--list-list-item-color-hover);
+  color: var(--list-list-item-font-font-color-hover);
+}
+
+.item:active:not(.itemDisabled) {
+  background-color: var(--list-list-item-color-pressed);
+  color: var(--list-list-item-font-font-color-pressed);
+}
+
+.itemSelected {
+  background-color: var(--list-list-item-color-selected-enabled);
+  color: var(--list-list-item-font-font-color-selected);
+}
+
+.itemSelected:hover:not(.itemDisabled),
+.itemSelected.itemActive:not(.itemDisabled) {
+  background-color: var(--list-list-item-color-selected-hover);
+  color: var(--list-list-item-font-font-color-selected);
+}
+
+.itemSelected:active:not(.itemDisabled) {
+  background-color: var(--list-list-item-color-selected-pressed);
+  color: var(--list-list-item-font-font-color-selected);
+}
+
+/* Foco visível do item ativo (navegação por teclado) */
+.itemActive:not(.itemDisabled) {
+  outline: var(--focus-border-width-default) solid var(--focus-border-color-default);
+  outline-offset: calc(var(--focus-border-width-default) * -1);
+}
+
+.itemDisabled {
+  cursor: not-allowed;
+  background-color: var(--list-list-item-color-disabled);
+  color: var(--list-list-item-font-font-color-disabled);
+}
+
+.itemIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--shape-size-x3-24px);
+  height: var(--shape-size-x3-24px);
+  color: currentColor;
+}
+
+.itemIcon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.itemContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: var(--list-list-item-spacing-gap-content);
+}
+
+.itemLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--list-list-item-font-font-size-label);
+  font-weight: var(--list-list-item-font-font-weight-label);
+  line-height: var(--list-list-item-font-line-height-label);
+  color: inherit;
+}
+
+/* Com descrição, o título usa a cor própria de título */
+.itemWithDescription:not(.itemSelected):not(.itemDisabled) .itemLabel {
+  color: var(--list-list-item-font-font-color-title-enabled);
+}
+
+.itemDescription {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--list-list-item-font-font-size-description);
+  font-weight: var(--list-list-item-font-font-weight-description);
+  line-height: var(--list-list-item-font-line-height-description);
+  font-feature-settings: normal;
+  color: inherit;
+}
+
+.itemCheckbox {
+  display: inline-flex;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.emptyMessage {
+  padding: var(--list-list-item-spacing-padding);
+  font-size: var(--list-list-item-font-font-size-label);
+  font-weight: var(--list-list-item-font-font-weight-label);
+  line-height: var(--list-list-item-font-line-height-label);
+  color: var(--list-list-item-font-font-color-disabled);
+  text-align: center;
+}

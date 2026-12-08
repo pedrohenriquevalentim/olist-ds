@@ -1,0 +1,189 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Wrapper (label raiz)
+   ============================ */
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--radio-button-spacing-gap);
+  height: var(--radio-button-size-height);
+  cursor: pointer;
+  user-select: none;
+}
+
+.wrapperDisabled {
+  cursor: not-allowed;
+}
+
+/* ============================
+   Área de toque / overlay de hover (32 / 36 / 40 conforme size)
+   ============================ */
+
+.boxArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--radio-button-size-height);
+  height: var(--radio-button-size-height);
+  border-radius: var(--radio-button-border-radius-area);
+  background-color: var(--radio-button-color-enabled);
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+
+/* Tamanhos: medium (36) e big (40) sobrescrevem a altura padrão small (32) */
+.sizeMedium,
+.sizeMedium .boxArea {
+  height: var(--radio-button-size-height-medium);
+}
+
+.sizeMedium .boxArea {
+  width: var(--radio-button-size-height-medium);
+}
+
+.sizeBig,
+.sizeBig .boxArea {
+  height: var(--radio-button-size-height-big);
+}
+
+.sizeBig .boxArea {
+  width: var(--radio-button-size-height-big);
+}
+
+.wrapper:not(.wrapperDisabled):hover .boxArea {
+  background-color: var(--radio-button-color-hover);
+}
+
+.wrapper:not(.wrapperDisabled):active .boxArea {
+  background-color: var(--radio-button-color-pressed);
+}
+
+/* ============================
+   Input nativo (semântico, visualmente oculto)
+   ============================ */
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: inherit;
+  z-index: 1;
+}
+
+/* ============================
+   Caixa visual (16 × 16, circular)
+   ============================ */
+
+.box {
+  box-sizing: border-box;
+  position: relative;
+  flex-shrink: 0;
+  width: var(--radio-button-size-box-height);
+  height: var(--radio-button-size-box-height);
+  border-radius: var(--radio-button-border-radius-box);
+  border: var(--checkbox-border-width-enabled) solid var(--radio-button-border-color-enabled);
+  background-color: transparent;
+  pointer-events: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+/* Ponto interno (metade da caixa), visível só quando selecionado */
+.box::after {
+  content: '';
+  position: absolute;
+  inset: 25%;
+  border-radius: var(--radio-button-border-radius-box);
+  background-color: var(--checkbox-shape-color-selected);
+  opacity: 0;
+}
+
+/* ---- Hover / Pressed (apenas desmarcado) ---- */
+.wrapper:not(.wrapperDisabled):hover .input:not(:checked) + .box {
+  border-color: var(--radio-button-border-color-hover);
+}
+
+.wrapper:not(.wrapperDisabled):active .input:not(:checked) + .box {
+  border-color: var(--radio-button-border-color-pressed);
+}
+
+/* ---- Selecionado ---- */
+.input:checked + .box {
+  background-color: var(--radio-button-color-selected);
+  border-color: var(--radio-button-border-color-selected);
+  border-width: var(--checkbox-border-width-selected);
+}
+
+.input:checked + .box::after {
+  opacity: 1;
+}
+
+/* ---- Desabilitado desmarcado ---- */
+.input:disabled + .box {
+  border-color: var(--radio-button-border-color-disabled);
+  background-color: transparent;
+}
+
+/* ---- Desabilitado selecionado ---- */
+.input:disabled:checked + .box {
+  background-color: var(--radio-button-color-disabled);
+  border-color: var(--radio-button-color-disabled);
+}
+
+.input:disabled:checked + .box::after {
+  background-color: var(--checkbox-shape-color-disabled);
+}
+
+/* ============================
+   Foco visível (WCAG 2.4.7)
+   ============================ */
+
+.input:focus-visible + .box {
+  outline: var(--focus-border-width-default) solid var(--focus-border-color-default);
+  outline-offset: 0.125rem;
+}
+
+/* ============================
+   Label (tipografia explícita via tokens: 14/16, peso 400)
+   ============================ */
+
+.labelText {
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--radio-button-font-font-weight);
+  line-height: var(--text-label-line-height);
+  color: var(--text-label-color-enabled);
+  font-feature-settings: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wrapperDisabled .labelText {
+  color: var(--text-label-color-disabled);
+}
+
+/* ============================
+   RadioGroup
+   ============================ */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.legend {
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  color: var(--text-label-color-enabled);
+}

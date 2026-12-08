@@ -1,0 +1,30 @@
+{
+  "name": "FloatingActionBar",
+  "purpose": "Barra flutuante, acima do rodapé da página, que reúne as ações de um contexto ativo: ações em massa sobre itens selecionados ou salvar/descartar alterações pendentes.",
+  "useWhen": ["Há um ou mais itens marcados em uma lista e o usuário precisa agir sobre eles (modo seleção)", "O usuário fez a primeira edição em um formulário e há alterações não salvas (modo alterações)"],
+  "doNotUseWhen": [
+    "Ações fixas da página que valem sem seleção ou edição — use o Page Header ou o rodapé do formulário",
+    "Confirmação que bloqueia o fluxo — use AlertDialog",
+    "Avisos e mensagens de resultado — use NoticeBar ou Toast",
+    "Navegação Voltar/Avançar de um Wizard — o modo wizard ainda não existe no DS"
+  ],
+  "pairsWith": ["Button", "ButtonIcon", "Table", "List", "Checkbox"],
+  "note": "Fica centralizada, sobre o conteúdo e sem empurrar o layout; deve ser renderizada só enquanto houver seleção ou alteração pendente. O componente não se posiciona: a posição (rodapé) vem do consumidor. Máximo de uma barra por tela. Usa role=\"region\" com aria-label; o contador é anunciado com aria-live=\"polite\". O modo wizard está planejado e fica fora desta versão.",
+  "variants": ["mode: selecao | alteracoes"],
+  "states": ["enabled"],
+  "slots": ["actions", "moreActions"],
+  "allowedZones": ["camada"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "floating-action-bar/container/color",
+      "floating-action-bar/border color",
+      "floating-action-bar/border radius",
+      "floating-action-bar/border width",
+      "floating-action-bar/spacing/gap | padding x | padding y",
+      "floating-action-bar/text/color",
+      "shadow/level 3 e contact"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "11888:223", "componentKey": "b40093eefe9b803f9a9d8b4218e77b905db3c2f2" }
+}

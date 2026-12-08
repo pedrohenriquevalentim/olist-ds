@@ -1,0 +1,63 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as DrawerStories from './Drawer.stories';
+
+<Meta of={DrawerStories} />
+
+# Drawer
+
+Painel lateral que abre pela direita sobre a página para mostrar detalhes, filtros ou um formulário curto sem sair do contexto atual.
+
+## Import
+
+```tsx
+import { Drawer } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Drawer
+  open={open}
+  title="Detalhes do pedido"
+  subtitle="Pedido #1234"
+  onClose={() => setOpen(false)}
+  actions={<Button onClick={salvar}>Salvar</Button>}
+>
+  Conteúdo livre
+</Drawer>
+```
+
+## Playground
+
+<Canvas of={DrawerStories.Simple} />
+<Controls of={DrawerStories.Simple} />
+
+## Com mídia
+
+Com `content="media"`, a prop `media` ocupa uma área de 400px de altura no topo e o botão fechar flutua sobre ela. Na variante `simple`, a prop `media` é ignorada e o topo reserva 80px para o botão fechar.
+
+<Canvas of={DrawerStories.Media} />
+
+## Com ações
+
+O slot `actions` fica no rodapé, alinhado ao fim.
+
+<Canvas of={DrawerStories.ComAcoes} />
+
+## Conteúdo longo
+
+O corpo (`children`) rola internamente; título e ações permanecem visíveis.
+
+<Canvas of={DrawerStories.ConteudoLongo} />
+
+## Largura
+
+O design define 400px de largura, igual a `--drawer-size-min-width` (25rem). Não existe token de largura máxima, então o painel usa 100% limitado por esse mesmo token e, em telas mais estreitas que 25rem, cede para 100vw.
+
+## Acessibilidade
+
+- `role="dialog"` com `aria-modal="true"`, `aria-labelledby` (título) e `aria-describedby` (apenas com `subtitle`).
+- Foco inicial no botão fechar; Tab e Shift+Tab ficam presos no painel.
+- `Escape`, o botão fechar e o clique no fundo chamam `onClose`.
+- O scroll do body é travado enquanto aberto e o foco volta ao elemento que abriu.
+- Diferente do AlertDialog, clicar no fundo fecha: o Drawer não exige uma decisão.

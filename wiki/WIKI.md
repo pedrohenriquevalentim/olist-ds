@@ -1,8 +1,8 @@
 # Olist Design System — Wiki
 
 **Pacote:** `@pedrohenriquevalentim/olist-ds@1.1.0`  
-**Skill:** v3.25  
-**Última atualização:** 2026-12-07  
+**Skill:** v3.26  
+**Última atualização:** 2026-12-08  
 **Gerado por:** `npm run wiki` (generate-wiki.mjs)
 
 ---
@@ -32,54 +32,112 @@ Combina componentes React, Storybook, skill para Claude, integração com Figma 
 
 | Métrica | Valor |
 |---|---|
-| Componentes | 16 |
+| Componentes | 45 |
 | Ícones SVG | 556 |
-| Arquivos da Skill | 28 |
+| Arquivos da Skill | 29 |
 | Arquivos Figma permitidos | 1 |
 | Versão npm | 1.1.0 |
-| Versão skill | 3.25 |
+| Versão skill | 3.26 |
 
 ## Componentes
 
-### Lista Completa (16)
+### Lista Completa (45)
 
+- `AlertBar` — `src/components/AlertBar/`
+- `AlertDialog` — `src/components/AlertDialog/`
+- `Avatar` — `src/components/Avatar/`
+- `Badge` — `src/components/Badge/`
+- `Breadcrumb` — `src/components/Breadcrumb/`
 - `Button` — `src/components/Button/`
 - `ButtonIcon` — `src/components/ButtonIcon/`
+- `Calendar` — `src/components/Calendar/`
 - `Card` — `src/components/Card/`
 - `Checkbox` — `src/components/Checkbox/`
 - `Chip` — `src/components/Chip/`
+- `ContextSwitch` — `src/components/ContextSwitch/`
+- `Drawer` — `src/components/Drawer/`
+- `Dropdown` — `src/components/Dropdown/`
 - `Icon` — `src/components/Icon/`
+- `InputDate` — `src/components/InputDate/`
+- `InputEmail` — `src/components/InputEmail/`
+- `InputFile` — `src/components/InputFile/`
+- `InputParagraph` — `src/components/InputParagraph/`
 - `InputPassword` — `src/components/InputPassword/`
 - `InputSearch` — `src/components/InputSearch/`
 - `InputSelect` — `src/components/InputSelect/`
 - `InputText` — `src/components/InputText/`
+- `InputToken` — `src/components/InputToken/`
 - `ItensMenuGlobal` — `src/components/ItensMenuGlobal/`
+- `Link` — `src/components/Link/`
+- `List` — `src/components/List/`
 - `Logo` — `src/components/Logo/`
 - `MenuGlobal` — `src/components/MenuGlobal/`
+- `Modal` — `src/components/Modal/`
 - `NotificationCard` — `src/components/NotificationCard/`
 - `NotificationStack` — `src/components/NotificationStack/`
+- `Overlay` — `src/components/Overlay/`
+- `Pagination` — `src/components/Pagination/`
+- `ProductSwitch` — `src/components/ProductSwitch/`
 - `ProdutosOlistIcons` — `src/components/ProdutosOlistIcons/`
+- `RadioButton` — `src/components/RadioButton/`
+- `Scrollbar` — `src/components/Scrollbar/`
+- `SegmentedButton` — `src/components/SegmentedButton/`
+- `Stepper` — `src/components/Stepper/`
+- `Table` — `src/components/Table/`
+- `Tabs` — `src/components/Tabs/`
+- `Toast` — `src/components/Toast/`
+- `Toggle` — `src/components/Toggle/`
+- `Tooltip` — `src/components/Tooltip/`
 
 ### Status de Migração de Ícones
 
 | Componente | Status |
 |---|---|
+| AlertBar | ➖ Sem ícones |
+| AlertDialog | ➖ Sem ícones |
+| Avatar | ➖ Sem ícones |
+| Badge | ➖ Sem ícones |
+| Breadcrumb | ➖ Sem ícones |
 | Button | ➖ Sem ícones |
 | ButtonIcon | ➖ Sem ícones |
+| Calendar | ➖ Sem ícones |
 | Card | ➖ Sem ícones |
 | Checkbox | ➖ Sem ícones |
 | Chip | ➖ Sem ícones |
+| ContextSwitch | ➖ Sem ícones |
+| Drawer | ➖ Sem ícones |
+| Dropdown | ➖ Sem ícones |
 | Icon | ✅ Componente central |
+| InputDate | ➖ Sem ícones |
+| InputEmail | ➖ Sem ícones |
+| InputFile | ➖ Sem ícones |
+| InputParagraph | ➖ Sem ícones |
 | InputPassword | ➖ Sem ícones |
 | InputSearch | ➖ Sem ícones |
 | InputSelect | ➖ Sem ícones |
 | InputText | ➖ Sem ícones |
+| InputToken | ➖ Sem ícones |
 | ItensMenuGlobal | ➖ Sem ícones |
+| Link | ➖ Sem ícones |
+| List | ➖ Sem ícones |
 | Logo | ➖ Sem ícones |
 | MenuGlobal | ➖ Sem ícones |
+| Modal | ➖ Sem ícones |
 | NotificationCard | ➖ Sem ícones |
 | NotificationStack | ➖ Sem ícones |
+| Overlay | ➖ Sem ícones |
+| Pagination | ➖ Sem ícones |
+| ProductSwitch | ➖ Sem ícones |
 | ProdutosOlistIcons | ➖ Sem ícones |
+| RadioButton | ➖ Sem ícones |
+| Scrollbar | ➖ Sem ícones |
+| SegmentedButton | ➖ Sem ícones |
+| Stepper | ➖ Sem ícones |
+| Table | ➖ Sem ícones |
+| Tabs | ➖ Sem ícones |
+| Toast | ➖ Sem ícones |
+| Toggle | ➖ Sem ícones |
+| Tooltip | ➖ Sem ícones |
 
 ## Pipeline de Build e Release
 
@@ -139,11 +197,11 @@ npm run release
 
 ## Skill Claude
 
-### Versão: v3.25
+### Versão: v3.26
 
 **Localização:** `.claude/skills/olist-ds-specialist/`
 
-### Arquivos da Skill (28 total)
+### Arquivos da Skill (29 total)
 
 **Raiz (7):**
 - `CHANGELOG.md`
@@ -154,7 +212,7 @@ npm run release
 - `figma-config.json`
 - `globals.md`
 
-**Referências (21):**
+**Referências (22):**
 - `CHECKLIST_REVISAO.md`
 - `COMPONENTES.md`
 - `CORES.md`
@@ -169,6 +227,7 @@ npm run release
 - `METADATA_SCHEMA.md`
 - `ORGANISMOS.md`
 - `PADROES.md`
+- `PROTOTIPOS_INTERATIVOS.md`
 - `SDD_AVANCADO.md`
 - `SDD_PARA_TELA.md`
 - `TEMPLATES_PRODUTO.md`
@@ -181,7 +240,7 @@ npm run release
 
 **Auto-gerados** (por `npm run build`): COMPONENTES.md, MAPA_FONTES.md, VISAO_GERAL.md (parcial)
 
-**Manuais** (não são sobrescritos): CHECKLIST_REVISAO.md, CORES.md, ESPACAMENTO.md, FIGMA_CONFIG.md, GLOSSARIO_PAPEIS_TEXTO.md, GOVERNANCA_TOKENS.md, HARNEES_TELAS.md, ICONES_CATALOGO.md, ILUSTRACOES.md, METADATA_SCHEMA.md, ORGANISMOS.md, PADROES.md, SDD_AVANCADO.md, SDD_PARA_TELA.md, TEMPLATES_PRODUTO.md, TIPOGRAFIA.md, TOKEN_CATALOG.md, UX_WRITING.md, VISAO_GERAL.md
+**Manuais** (não são sobrescritos): CHECKLIST_REVISAO.md, CORES.md, ESPACAMENTO.md, FIGMA_CONFIG.md, GLOSSARIO_PAPEIS_TEXTO.md, GOVERNANCA_TOKENS.md, HARNEES_TELAS.md, ICONES_CATALOGO.md, ILUSTRACOES.md, METADATA_SCHEMA.md, ORGANISMOS.md, PADROES.md, PROTOTIPOS_INTERATIVOS.md, SDD_AVANCADO.md, SDD_PARA_TELA.md, TEMPLATES_PRODUTO.md, TIPOGRAFIA.md, TOKEN_CATALOG.md, UX_WRITING.md, VISAO_GERAL.md
 
 ### Como Usar — Slash Commands
 
@@ -215,7 +274,7 @@ Use $olist-ds-specialist para criar a tela deste SDD:
 2. Customize → Skills → Upload → selecionar pasta da skill
 3. Iniciar conversa e usar um dos slash commands acima
 
-### Regras Críticas v3.25
+### Regras Críticas v3.26
 
 _Seção Regras Críticas não encontrada no SKILL.md_
 
@@ -381,10 +440,27 @@ npm install --save-dev PACOTE --legacy-peer-deps
 
 1. `.claude/figma-config.json` existe?
 2. `searchPriority` tem os libraryKeys corretos?
-3. Skill v3.25 instalada?
+3. Skill v3.26 instalada?
 4. O prompt inclui instrução para ler `figma-config.json` antes do Figma MCP?
 
 ## Changelog
+
+## v3.26 (2026-12-08) — organismos em React, tipografia H6, governança de tokens e protótipos sem o repo
+
+#### Added
+
+- **Organismos em React (`src/organisms/`):** `NoticeBar`, `EmptyState`, `ContentCard` (com prop `padding`) e `FloatingActionBar`; Storybook em `Organisms/`. Documentados em `ORGANISMOS.md` v1.2.
+- **Lote 7 de componentes:** Modal, AlertBar, Calendar, Table e Scrollbar, mais ajustes em Chip, Stepper, Toggle, Toast, AlertDialog e SegmentedButton.
+- **Heading H6 (16/24):** novo estilo `text/H6` e tokens `text-heading-h6-*`; o H5 passou a 20/24 e os usos antigos de H5 migraram para H6.
+- **Governança de tokens:** `scripts/validate-tokens.mjs` com baseline no CI e regras em `GOVERNANCA_TOKENS.md` §1.1; novos tokens `color/shape/*` e `font/size/x2_5 (20px)`.
+- **Protótipos interativos sem o repo:** `references/PROTOTIPOS_INTERATIVOS.md`, `scripts/fetch-ds.mjs` (baixa componentes, organismos, dependências e tokens do GitHub), `templates/prototipo-vite/` e `references/variables.css` (snapshot dos tokens gerado no sync).
+- **Registry e metadata:** `component-registry.json` sincronizado com a library publicada (keys, variantes, propriedades, `text/H6`); `componentKey` preenchido nos `.metadata.json` de componentes e organismos.
+
+#### Changed
+
+- **`sync-skill.mjs`:** passou a ler `src/organisms/` (COMPONENTES, MAPA_FONTES e VISAO_GERAL) e a lista de componentes do VISAO_GERAL deixou de ficar parada.
+- **`TIPOGRAFIA.md`:** tabela da escala de headings H1–H6.
+- **`GLOSSARIO_PAPEIS_TEXTO.md` e `TIPOGRAFIA.md`:** Heading = H4, Section Title = H6 e Métrica = H3 por token semântico `--text-heading-*`, sem px fixo; o peso do Heading segue o token (600, antes documentado como 700).
 
 ## v3.25 (2026-10-23) — Content Card, ilustrações e intenção (danger)
 
@@ -803,4 +879,4 @@ O `SKILL.md` original (726 linhas, 53 KB) era carregado integralmente em toda in
 
 ---
 
-*Gerado automaticamente em 2026-12-07 por `generate-wiki.mjs`. Não edite manualmente.*
+*Gerado automaticamente em 2026-12-08 por `generate-wiki.mjs`. Não edite manualmente.*

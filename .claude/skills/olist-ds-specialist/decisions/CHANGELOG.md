@@ -3,6 +3,26 @@
 Histórico de atualizações sincronizado com a skill `olist-ds-specialist`.
 Atualizado automaticamente pelo `sync-skill-meta.mjs` a cada `npm run ship`.
 
+## v3.26 (2026-12-08)
+
+> Skill atualizada para v3.26. Referências sincronizadas automaticamente.
+
+ — organismos em React, tipografia H6, governança de tokens e protótipos sem o repo
+
+#### Added
+
+- **Organismos em React (`src/organisms/`):** `NoticeBar`, `EmptyState`, `ContentCard` (com prop `padding`) e `FloatingActionBar`; Storybook em `Organisms/`. Documentados em `ORGANISMOS.md` v1.2.
+- **Lote 7 de componentes:** Modal, AlertBar, Calendar, Table e Scrollbar, mais ajustes em Chip, Stepper, Toggle, Toast, AlertDialog e SegmentedButton.
+- **Heading H6 (16/24):** novo estilo `text/H6` e tokens `text-heading-h6-*`; o H5 passou a 20/24 e os usos antigos de H5 migraram para H6.
+- **Governança de tokens:** `scripts/validate-tokens.mjs` com baseline no CI e regras em `GOVERNANCA_TOKENS.md` §1.1; novos tokens `color/shape/*` e `font/size/x2_5 (20px)`.
+- **Protótipos interativos sem o repo:** `references/PROTOTIPOS_INTERATIVOS.md`, `scripts/fetch-ds.mjs` (baixa componentes, organismos, dependências e tokens do GitHub), `templates/prototipo-vite/` e `references/variables.css` (snapshot dos tokens gerado no sync).
+- **Registry e metadata:** `component-registry.json` sincronizado com a library publicada (keys, variantes, propriedades, `text/H6`); `componentKey` preenchido nos `.metadata.json` de componentes e organismos.
+
+#### Changed
+
+- **`sync-skill.mjs`:** passou a ler `src/organisms/` (COMPONENTES, MAPA_FONTES e VISAO_GERAL) e a lista de componentes do VISAO_GERAL deixou de ficar parada.
+- **`TIPOGRAFIA.md`:** tabela da escala de headings H1–H6.
+
 ## v3.25 (2026-10-23)
 
 > Skill atualizada para v3.25. Referências sincronizadas automaticamente.

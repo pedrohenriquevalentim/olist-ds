@@ -55,6 +55,23 @@ export const Playground: Story = {
   },
 };
 
+export const NaoControlado: Story = {
+  name: 'Não controlado',
+  args: {
+    label: 'Pesquisar pedido',
+    placeholder: 'Digite o número do pedido',
+    defaultValue: '',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Sem a prop `value`, o campo mantém o próprio estado. Escape limpa o texto e Enter ou o botão disparam `onSearch`.',
+      },
+    },
+  },
+};
+
 export const Estados: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '360px' }}>

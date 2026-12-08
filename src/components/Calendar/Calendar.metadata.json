@@ -1,0 +1,16 @@
+{
+  "name": "Calendar",
+  "purpose": "Grade mensal para escolher um dia, com navegação entre meses e destaque do dia selecionado.",
+  "useWhen": ["Seleção de uma data com visão do mês (agenda, filtro por data)", "Popover de data aberto a partir de um InputDate"],
+  "doNotUseWhen": ["Digitar uma data conhecida — usar InputDate", "Selecionar um intervalo — fora do escopo desta versão", "Escolher apenas mês ou ano — usar Dropdown"],
+  "pairsWith": ["InputDate", "ButtonIcon", "Overlay"],
+  "note": "Borda do container via shape-border-width-x1-1px. A legenda do cabeçalho usa --color-text-container-title (#10100f), não --text-caption-color. Navegação por teclado com setas entre dias; dias fora do mês ficam apagados e dias desabilitados não recebem foco.",
+  "variants": ["view: day | month", "context: inline | popover", "weekdayFormat: short | initial", "weekStartsOn: 0 (domingo) | 1 (segunda)"],
+  "states": ["enabled", "hover", "pressed", "selected", "disabled", "hoje", "com-evento"],
+  "slots": ["header", "weekdays", "days"],
+  "tokens": {
+    "new": [],
+    "existing": ["calendar-*", "color-text-container-title", "focus-border-color-default", "focus-border-width-default", "shape-border-width-x1-1px", "text-label-*"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "11584:1188", "componentKey": "770014e4c54af91f0809fea72ecff38650278a74" }
+}

@@ -333,6 +333,7 @@
   "font/size/x1_5 (12px)": "{base:font/size/12px}",
   "font/size/x1_75 (14px)": "{base:font/size/14px}",
   "font/size/x2 (16px)": "{base:font/size/16px}",
+  "font/size/x2_5 (20px)": "{base:font/size/20px}",
   "font/size/x3 (24px)": "{base:font/size/24px}",
   "font/size/x4 (32px)": "{base:font/size/32px}",
   "font/size/x5 (40px)": "{base:font/size/40px}",
@@ -596,5 +597,15 @@
   "effects/blur/medium (8px)": "{base:effects/blur/8px}",
   "effects/blur/strong (16px)": "{base:effects/blur/16px}",
   "effects/blur/harsh (32px)": "{base:effects/blur/32px}",
-  "effects/overlay/default": "{base:effects/overlay/70%}"
+  "effects/overlay/default": "{base:effects/overlay/70%}",
+  "color/shape/filled/neutral": "{base:color/gray/gray 0}",
+  "color/shape/enabled/on negative": "{base:color/red/red 0}",
+  "color/shape/hover/on negative": "{base:color/red/red 0}",
+  "color/shape/pressed/on negative": "{base:color/red/red 0}",
+  "color/shape/feedback/accent/colored": "{base:color/pink/pink 0}",
+  "color/shape/feedback/informative/colored": "{base:color/cyan/cyan 0}",
+  "color/shape/feedback/neutral/colored": "{base:color/gray/gray 0}",
+  "shape/size/x30 (240px)": "{base:shape/size/240px}",
+  "shape/size/x50 (400px)": "{base:shape/size/400px}",
+  "shape/size/x60 (480px)": "{base:shape/size/480px}"
 }

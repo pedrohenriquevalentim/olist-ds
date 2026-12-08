@@ -1,0 +1,68 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as SegmentedButtonStories from './SegmentedButton.stories';
+
+<Meta of={SegmentedButtonStories} />
+
+# SegmentedButton
+
+Grupo de botões lado a lado para escolher uma opção entre poucas e mutuamente exclusivas, com efeito imediato. Use para alternar a visão de um mesmo conteúdo (lista ou cards, mensal ou semanal).
+
+## Import
+
+```tsx
+import { SegmentedButton } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const [visao, setVisao] = useState('lista');
+
+<SegmentedButton
+  label="Visualização"
+  value={visao}
+  onChange={setVisao}
+  options={[
+    { value: 'lista', label: 'Lista' },
+    { value: 'cards', label: 'Cards' },
+  ]}
+/>
+```
+
+## Playground
+
+<Canvas of={SegmentedButtonStories.Playground} />
+<Controls of={SegmentedButtonStories.Playground} />
+
+## Dois e três segmentos
+
+Aceita de 2 a 4 opções curtas. Para mais opções ou textos longos, use InputSelect.
+
+<Canvas of={SegmentedButtonStories.DoisSegmentos} />
+<Canvas of={SegmentedButtonStories.Tres} />
+
+## Com ícones
+
+O ícone é um `ReactNode` por opção e herda a cor do texto (`currentColor`), inclusive em hover, ativo e desabilitado.
+
+<Canvas of={SegmentedButtonStories.ComIcones} />
+
+## Rótulo vertical
+
+Com `labelPosition="vertical"` o rótulo fica acima do controle. O slot `tooltip` recebe um ícone de ajuda ao lado do rótulo.
+
+<Canvas of={SegmentedButtonStories.RotuloVertical} />
+
+## Desabilitado
+
+<Canvas of={SegmentedButtonStories.Desabilitado} />
+
+## Acessibilidade
+
+- Raiz com `role="radiogroup"` e segmentos com `role="radio"` e `aria-checked`.
+- Setas movem foco e seleção (roving tabindex); Tab entra e sai do grupo; Space seleciona; Home e End vão à primeira e à última opção.
+- O segmento ativo tem fundo, texto azul e peso maior, não depende só da cor.
+
+## Props
+
+<ArgTypes of={SegmentedButtonStories} />

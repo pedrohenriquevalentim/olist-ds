@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ScrollbarStories from './Scrollbar.stories';
+
+<Meta of={ScrollbarStories} />
+
+# Scrollbar
+
+Contêiner de rolagem com barra estilizada nos tokens do DS, para áreas com conteúdo maior que o espaço disponível.
+
+## Import
+
+```tsx
+import { Scrollbar } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+Defina a altura (ou largura) da área e informe o `aria-label`.
+
+```tsx
+<Scrollbar aria-label="Pedidos recentes" style={{ height: '15rem' }}>
+  <MeuConteudo />
+</Scrollbar>
+```
+
+## Playground
+
+<Canvas of={ScrollbarStories.Vertical} />
+<Controls of={ScrollbarStories.Vertical} />
+
+## Horizontal
+
+<Canvas of={ScrollbarStories.Horizontal} />
+
+## Ambos os eixos
+
+<Canvas of={ScrollbarStories.AmbosOsEixos} />
+
+## Quando usar
+
+- Região com altura ou largura limitada e conteúdo que rola (listas, painéis, tabelas).
+- Rolagem vertical, horizontal ou nos dois eixos.
+
+## Quando não usar
+
+- Rolagem da página inteira: use a barra nativa do navegador.
+- Muitos registros: use Pagination.
+
+## Comportamento e acessibilidade
+
+- Wrapper sobre `overflow` nativo, sem biblioteca. A área tem `role="region"` e `tabIndex={0}`, então o teclado rola o conteúdo (setas, Page Up/Down).
+- `aria-label` é obrigatório e nomeia a região para leitores de tela.
+- Estados da barra: enabled, hover e pressed, via tokens `scrollbar-color-*`.
+- A estilização usa `::-webkit-scrollbar` e `scrollbar-color`. Em navegadores sem suporte, a barra nativa continua funcional.

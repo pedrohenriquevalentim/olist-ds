@@ -1,0 +1,305 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Container (único: borda x1; a sombra só existe no contexto popover)
+   ============================ */
+
+.calendar,
+.calendar * {
+  box-sizing: border-box;
+}
+
+.calendar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--calendar-control-spacing-gap);
+  width: var(--shape-size-x40-320px);
+  padding: var(--calendar-control-spacing-padding);
+  background-color: var(--calendar-control-color-default);
+  border: var(--shape-border-width-x1-1px) solid var(--calendar-control-border-color-default);
+  border-radius: var(--calendar-control-border-radius-default);
+  font-family: var(--font-family-base);
+  font-feature-settings: 'ss03' 1;
+}
+
+.popover {
+  box-shadow:
+    0 var(--shadow-distance-level-3) var(--shadow-blur-level-3) var(--shadow-color-level-3),
+    0 var(--shadow-distance-contact) var(--shadow-blur-contact) var(--shadow-color-contact);
+}
+
+/* ============================
+   Cabeçalho
+   ============================ */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--calendar-control-size-header-height);
+}
+
+.title {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-spacing-gap);
+  height: var(--button-size-height-medium);
+  margin: 0;
+  padding: var(--button-spacing-padding-medium);
+  background-color: var(--button-color-tertiary-enabled);
+  border: none;
+  border-radius: var(--button-border-radius-pill);
+  color: var(--button-font-font-color-tertiary-enabled);
+  font-family: var(--font-family-base);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: var(--button-font-line-height);
+  font-feature-settings: 'ss03' 1;
+  cursor: pointer;
+}
+
+.title:hover:not(:disabled) {
+  background-color: var(--button-color-tertiary-hover);
+  color: var(--button-font-font-color-tertiary-hover);
+}
+
+.title:active:not(:disabled) {
+  background-color: var(--button-color-tertiary-pressed);
+  color: var(--button-font-font-color-tertiary-pressed);
+}
+
+.title:disabled {
+  background-color: var(--button-color-tertiary-disabled);
+  color: var(--button-font-font-color-tertiary-disabled);
+  cursor: not-allowed;
+}
+
+.titleIcon {
+  display: flex;
+  width: var(--icon-size-small);
+  height: var(--icon-size-small);
+}
+
+.titleIcon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.title:focus-visible,
+.day:focus-visible,
+.monthItem:focus-visible {
+  outline: var(--focus-border-width-default) solid var(--focus-border-color-default);
+}
+
+.day:focus-visible,
+.monthItem:focus-visible {
+  outline-offset: calc(-1 * var(--shape-spacing-x05-4px));
+}
+
+/* ============================
+   Corpo (mesma altura nas duas visões: cabeçalho de dias + 5 semanas)
+   ============================ */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(
+    var(--calendar-control-size-weekday-height) + var(--calendar-control-spacing-days-gap) +
+      5 * var(--calendar-day-size-height) + 4 * var(--calendar-control-spacing-days-gap)
+  );
+}
+
+/* ============================
+   Grade de dias
+   ============================ */
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calendar-control-spacing-days-gap);
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+}
+
+.weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--calendar-day-size-height);
+  height: var(--calendar-control-size-weekday-height);
+  color: var(--calendar-control-font-color-weekday);
+  font-size: var(--globals-font-size-label);
+  font-weight: var(--globals-font-weight-label);
+  line-height: var(--globals-font-line-height-label);
+  font-feature-settings: 'ss03' 1;
+}
+
+.calendar[aria-disabled='true'] .weekday {
+  color: var(--calendar-weekday-font-color-disabled);
+}
+
+.empty {
+  width: var(--calendar-day-size-height);
+  height: var(--calendar-day-size-height);
+}
+
+.day {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--calendar-day-spacing-gap);
+  width: var(--calendar-day-size-height);
+  height: var(--calendar-day-size-height);
+  margin: 0;
+  padding: var(--calendar-day-spacing-padding);
+  background-color: var(--calendar-day-color-enabled);
+  border: none;
+  border-radius: var(--calendar-day-border-radius-default);
+  color: var(--calendar-day-font-color-enabled);
+  font-family: var(--font-family-base);
+  font-size: var(--calendar-day-font-size-day);
+  font-weight: var(--calendar-day-font-weight);
+  line-height: var(--calendar-day-font-line-height);
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+  cursor: pointer;
+}
+
+.day:hover:not(:disabled) {
+  background-color: var(--calendar-day-color-hover);
+  color: var(--calendar-day-font-color-hover);
+}
+
+.day:active:not(:disabled) {
+  background-color: var(--calendar-day-color-pressed);
+  color: var(--calendar-day-font-color-pressed);
+}
+
+.day.selected,
+.day.selected:hover,
+.day.selected:active {
+  background-color: var(--calendar-day-color-selected);
+  color: var(--calendar-day-font-color-selected);
+}
+
+.day:disabled {
+  background-color: var(--calendar-day-color-disabled);
+  color: var(--calendar-day-font-color-disabled);
+  cursor: not-allowed;
+}
+
+.todayLabel {
+  font-size: var(--calendar-day-font-size-caption);
+  font-weight: var(--calendar-day-font-weight);
+  line-height: var(--calendar-day-font-line-height);
+}
+
+.eventDot,
+.legendDot {
+  flex-shrink: 0;
+  border-radius: var(--globals-border-radius-pill);
+  background-color: var(--badges-tag-color-brand);
+}
+
+.eventDot {
+  width: calc(var(--shape-size-x1-8px) * 0.75);
+  height: calc(var(--shape-size-x1-8px) * 0.75);
+}
+
+/* ============================
+   Legenda
+   ============================ */
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--shape-spacing-x1-8px);
+  height: var(--shape-size-x2-16px);
+}
+
+.legendDot {
+  width: var(--badges-notification-size-dot);
+  height: var(--badges-notification-size-dot);
+}
+
+.legendText {
+  color: var(--color-text-container-title);
+  font-size: var(--globals-font-size-caption);
+  font-weight: var(--globals-font-weight-caption);
+  line-height: var(--globals-font-line-height-caption);
+}
+
+.calendar[aria-disabled='true'] .legendText {
+  color: var(--calendar-header-font-color-disabled);
+}
+
+.calendar[aria-disabled='true'] .legendDot {
+  opacity: 0.4;
+}
+
+/* ============================
+   Grade de meses
+   ============================ */
+
+.months {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calendar-control-spacing-days-gap);
+}
+
+.monthsRow {
+  display: flex;
+  gap: var(--calendar-control-spacing-days-gap);
+}
+
+.monthItem {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: var(--calendar-month-size-height);
+  margin: 0;
+  padding: var(--calendar-month-spacing-padding);
+  background-color: var(--calendar-month-color-enabled);
+  border: none;
+  border-radius: var(--calendar-month-border-radius-default);
+  color: var(--calendar-month-font-color-enabled);
+  font-family: var(--font-family-base);
+  font-size: var(--calendar-month-font-size);
+  font-weight: var(--calendar-month-font-weight);
+  line-height: var(--calendar-month-font-line-height);
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+  cursor: pointer;
+}
+
+.monthItem:hover:not(:disabled) {
+  background-color: var(--calendar-month-color-hover);
+  color: var(--calendar-month-font-color-hover);
+}
+
+.monthItem:active:not(:disabled) {
+  background-color: var(--calendar-month-color-pressed);
+  color: var(--calendar-month-font-color-pressed);
+}
+
+.monthItem.selected,
+.monthItem.selected:hover,
+.monthItem.selected:active {
+  background-color: var(--calendar-month-color-selected);
+  color: var(--calendar-month-font-color-selected);
+}
+
+.monthItem:disabled {
+  background-color: var(--calendar-month-color-disabled);
+  color: var(--calendar-month-font-color-disabled);
+  cursor: not-allowed;
+}

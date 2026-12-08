@@ -1,0 +1,26 @@
+{
+  "name": "InputParagraph",
+  "purpose": "Campo de texto de várias linhas para observações, descrições e mensagens, com altura definida pela quantidade de linhas (2 a 5) e contador de caracteres opcional.",
+  "useWhen": ["Descrições, observações, mensagens e comentários", "Conteúdo com limite de caracteres, usando o contador"],
+  "doNotUseWhen": ["Informação de uma linha — usar InputText", "Edição de texto formatado (negrito, listas) — usar um editor de texto rico"],
+  "pairsWith": ["Button", "Tooltip", "InputText"],
+  "note": "rows (2, 3, 4 ou 5) define a altura pelos tokens input-paragraph-N-lines-height (64/80/96/108). O contador mostra usado/limite e exige maxLength; passar do limite coloca o campo em erro, sem bloquear a colagem. O contador é anunciado com aria-live=\"polite\" e some quando o campo está desabilitado. Estende os atributos nativos de textarea.",
+  "variants": ["2 linhas", "3 linhas", "4 linhas", "5 linhas"],
+  "states": ["enabled", "hover", "pressed", "focused", "filled", "success", "error", "disabled"],
+  "slots": ["tooltip"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "input-base-*",
+      "input-paragraph-2-lines-height",
+      "input-paragraph-3-lines-height",
+      "input-paragraph-4-lines-height",
+      "input-paragraph-5-lines-height",
+      "text-label-*",
+      "text-placeholder-text-*",
+      "text-support-text-*",
+      "font-family-jakarta"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "4754:2737", "componentKey": "1fb4cdce8cbc0d94ba60777e26fa54b1d06234b0" }
+}

@@ -1,0 +1,43 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as FloatingActionBarStories from './FloatingActionBar.stories';
+
+<Meta of={FloatingActionBarStories} />
+
+# FloatingActionBar
+
+Barra flutuante que reúne as ações de um contexto ativo: ações em massa sobre itens selecionados ou salvar/descartar alterações pendentes.
+
+## Import
+
+```tsx
+import { FloatingActionBar } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Modo seleção
+
+Mostra o contador, as ações em massa (`actions`), ações extras (`moreActions`) e o botão de limpar seleção quando `onClear` é informado.
+
+<Canvas of={FloatingActionBarStories.Selecao} />
+<Canvas of={FloatingActionBarStories.UmSelecionado} />
+
+## Modo alterações
+
+<Canvas of={FloatingActionBarStories.Alteracoes} />
+
+## Posicionamento
+
+O componente não se posiciona. Renderize-o só enquanto houver seleção ou alteração pendente e fixe-o no rodapé:
+
+```tsx
+<div style={{ position: 'fixed', bottom: 'var(--shape-spacing-x3-24px)', left: '50%', transform: 'translateX(-50%)' }}>
+  <FloatingActionBar mode="alteracoes" onSave={salvar} onDiscard={descartar} />
+</div>
+```
+
+## Props
+
+<Controls />
+
+## Quando usar
+
+Só com seleção ou edição em andamento. Máximo de uma barra por tela. O modo wizard (Voltar/Avançar) ainda não existe.

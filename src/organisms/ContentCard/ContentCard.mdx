@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ContentCardStories from './ContentCard.stories';
+
+<Meta of={ContentCardStories} />
+
+# ContentCard
+
+Superfície que agrupa título, descrição, mídia, corpo e rodapé de um conteúdo. O card é a moldura: o conteúdo vem de componentes do DS nos slots.
+
+## Import
+
+```tsx
+import { ContentCard } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+<Canvas of={ContentCardStories.Padrao} />
+
+## Mídia, rodapé e divisor
+
+<Canvas of={ContentCardStories.ComMidiaERodape} />
+
+## Layouts
+
+Na horizontal a mídia tem 96px fixos; use só objetos pequenos 1:1.
+
+<Canvas of={ContentCardStories.Horizontal} />
+<Canvas of={ContentCardStories.HorizontalInvertido} />
+
+## Superfícies
+
+<Canvas of={ContentCardStories.Sutil} />
+<Canvas of={ContentCardStories.Destaque} />
+
+## Padding
+
+`none`, `compact` (12px), `default` (16px) e `comfortable` (24px).
+
+<Canvas of={ContentCardStories.Paddings} />
+
+## Interação
+
+Clicável vira um único botão. Selecionável usa `role="radio"` ou `"checkbox"` com `aria-checked`. Desabilitado usa `aria-disabled` e sai da ordem de foco.
+
+<Canvas of={ContentCardStories.Clicavel} />
+<Canvas of={ContentCardStories.Selecionavel} />
+<Canvas of={ContentCardStories.Desabilitado} />
+
+## Props
+
+<Controls />
+
+## Quando usar
+
+Não coloque card dentro de card (use divisor). Para uma métrica sozinha use KPI Strip; para gráfico com período use Chart Card.

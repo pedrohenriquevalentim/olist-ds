@@ -1,0 +1,43 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as NoticeBarStories from './NoticeBar.stories';
+
+<Meta of={NoticeBarStories} />
+
+# NoticeBar
+
+Faixa de aviso de largura total para comunicar um estado da página ou do fluxo, com ação opcional e opção de dispensar. Compõe o `AlertBar`.
+
+## Import
+
+```tsx
+import { NoticeBar } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+<Canvas of={NoticeBarStories.Padrao} />
+
+## Ação
+
+Passe um `Link` ou um `Button` (size small) em `action`.
+
+<Canvas of={NoticeBarStories.ComLink} />
+<Canvas of={NoticeBarStories.ComBotao} />
+
+## Dispensar
+
+O botão de fechar aparece quando `onDismiss` é informado.
+
+<Canvas of={NoticeBarStories.Dispensavel} />
+
+## Intenções
+
+<Canvas of={NoticeBarStories.Intencoes} />
+
+## Props
+
+<Controls />
+
+## Quando usar
+
+Avisos da página ou de uma seção que precisam continuar visíveis. Para feedback pontual use `Toast`; para confirmações que bloqueiam o fluxo use `AlertDialog`. No máximo uma `NoticeBar` por slot.

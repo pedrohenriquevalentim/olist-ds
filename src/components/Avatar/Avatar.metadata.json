@@ -1,0 +1,28 @@
+{
+  "name": "Avatar",
+  "purpose": "Representa uma pessoa ou conta com imagem ou iniciais, e opcionalmente o nome ao lado.",
+  "useWhen": ["Identificar a pessoa logada ou o autor de uma ação", "Listas de pessoas, equipes, comentários e menus"],
+  "doNotUseWhen": ["Logotipo de empresa ou produto — usar Logo", "Ícone de ação — usar ButtonIcon"],
+  "pairsWith": ["MenuGlobal", "Card", "Badge"],
+  "note": "Tamanho único de 32px. name é obrigatório: gera as iniciais quando não há src e o texto alternativo da imagem (alt vazio se showName estiver ativo, porque o nome já está visível). Não é interativo; para clique, envolva em um Button com aria-label.",
+  "variants": ["com-imagem", "com-iniciais"],
+  "states": [],
+  "slots": [],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "avatar-size-height",
+      "avatar-spacing-gap",
+      "avatar-spacing-padding",
+      "avatar-border-radius-pill",
+      "avatar-font-color-name",
+      "avatar-color-bg",
+      "avatar-font-color-in-circle",
+      "globals-font-size-label",
+      "globals-font-weight-label",
+      "globals-font-line-height-label",
+      "font-family-jakarta"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "56:2400", "componentKey": "a8dff04fe9f4403ace175b38b0e4b0e41956f176" }
+}

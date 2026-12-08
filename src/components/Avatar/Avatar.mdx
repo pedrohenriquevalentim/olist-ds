@@ -1,0 +1,60 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as AvatarStories from './Avatar.stories';
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+Representa uma pessoa ou conta com imagem ou iniciais, e opcionalmente o nome ao lado. Tem tamanho único (32px) e não é interativo.
+
+## Import
+
+```tsx
+import { Avatar } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Avatar name="Maria Silva" src="/fotos/maria.png" />
+
+{/* Sem src: exibe as iniciais "JS" */}
+<Avatar name="João Pedro Souza" />
+
+{/* Com o nome visível ao lado */}
+<Avatar name="Maria Silva" src="/fotos/maria.png" showName />
+```
+
+## Playground
+
+<Canvas of={AvatarStories.Playground} />
+<Controls of={AvatarStories.Playground} />
+
+## Com imagem
+
+<Canvas of={AvatarStories.ComImagem} />
+
+## Com iniciais
+
+As iniciais usam a primeira letra do primeiro e do último nome (máximo de 2, em maiúsculas). Também aparecem quando a imagem falha ao carregar. Use `initials` para sobrescrever.
+
+<Canvas of={AvatarStories.ComIniciais} />
+
+## Com nome
+
+<Canvas of={AvatarStories.ComNome} />
+
+## Lista de pessoas
+
+<Canvas of={AvatarStories.ListaDePessoas} />
+
+## Acessibilidade
+
+- Com imagem, o `alt` é o `name`; com `showName`, o `alt` fica vazio porque o nome já está visível.
+- Sem imagem, as iniciais ficam `aria-hidden` e o círculo ganha `role="img"` com `aria-label={name}` (quando `showName` é falso).
+- Não é focável. Para torná-lo clicável, envolva em um `Button` com `aria-label`.
+- Contraste das iniciais sobre o fundo de marca acima de 4,5:1.
+
+## Props
+
+<ArgTypes of={AvatarStories} />

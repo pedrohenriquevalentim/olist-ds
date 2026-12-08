@@ -1,0 +1,73 @@
+@import '../../generated/variables.css';
+
+/* O Overlay cobre a tela (fixed inset 0, z-index 1000); aqui só centralizamos a janela
+   e garantimos respiro nas bordas em telas pequenas. */
+.overlay {
+  padding: var(--modal-spacing-gap);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--modal-spacing-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: min(var(--modal-size-min-width), 100%);
+  max-width: calc(var(--shape-size-x20-160px) * 3);
+  max-height: 100%;
+  padding: var(--modal-spacing-padding);
+  overflow: hidden;
+  border-radius: var(--modal-border-radius-default);
+  background-color: var(--card-color-default);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-feature-settings: 'ss03' 1;
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--modal-spacing-gap);
+}
+
+.title {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding-top: var(--modal-spacing-title-gap);
+  color: var(--text-heading-color);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-size: var(--text-heading-h3-font-size);
+  font-weight: var(--text-heading-font-weight);
+  line-height: var(--text-heading-h3-line-height);
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+}
+
+.close {
+  display: inline-flex;
+  flex: none;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  color: var(--text-paragraph-color);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-size: var(--text-paragraph-font-size);
+  font-weight: var(--text-paragraph-font-weight);
+  line-height: var(--text-paragraph-line-height);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--modal-spacing-action-gap);
+}

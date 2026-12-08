@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from './Overlay.stories';
+
+<Meta of={OverlayStories} />
+
+# Overlay
+
+Camada translúcida que cobre a tela atrás de um conteúdo modal, escurecendo o fundo e isolando a interação.
+
+## Import
+
+```tsx
+import { Overlay } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Overlay onClick={onClose}>
+  <MeuPainel />
+</Overlay>
+```
+
+## Playground
+
+<Canvas of={OverlayStories.Sozinho} />
+<Controls of={OverlayStories.Sozinho} />
+
+## Com painel centralizado
+
+Os filhos são centralizados por padrão. Use `className` para ajustar o alinhamento (por exemplo, painel encostado à direita).
+
+<Canvas of={OverlayStories.ComPainelCentralizado} />
+
+## Quando usar
+
+- Atrás de Drawer, Modal ou AlertDialog, para destacar o conteúdo em primeiro plano.
+- Para bloquear a interação com a página enquanto uma decisão ou tarefa está aberta.
+
+## Quando não usar
+
+- Conteúdo que não bloqueia a página (tooltip, popover, menu).
+- Para esmaecer um item desabilitado: use o estado `disabled` do próprio componente.
+
+## Comportamento e acessibilidade
+
+- É apenas a camada visual: não gerencia foco, scroll nem `Escape`, que ficam com o componente modal que a usa.
+- A camada de fundo é decorativa e tem `aria-hidden="true"`; os filhos ficam fora dela e continuam acessíveis.
+- `onClick` dispara só ao clicar no fundo, nunca nos filhos. O AlertDialog não deve usar isso, pois exige uma decisão.
+- Usa o token `overlay-color-default` e `z-index` 1000 (não há token de camada).

@@ -50,4 +50,4 @@ Exemplo:
 
 ---
 
-**Última atualização:** 2026-12-07 — skill v3.25
+**Última atualização:** 2026-12-08 — skill v3.26

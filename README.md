@@ -194,7 +194,7 @@ olist-ds/
 │   ├── generated/                       # Cópia do dist/ de packages/design-tokens/ (não editar)
 │   │   ├── variables.css
 │   │   └── tokens.js
-│   ├── components/                      # <!-- AUTO:component-count -->16<!-- /AUTO:component-count --> componentes
+│   ├── components/                      # <!-- AUTO:component-count -->45<!-- /AUTO:component-count --> componentes
 │   │   └── [ComponentName]/
 │   │       ├── ComponentName.tsx
 │   │       ├── ComponentName.module.css
@@ -222,7 +222,7 @@ olist-ds/
 ### Componentes disponíveis
 
 <!-- AUTO:component-list-start -->
-Button, ButtonIcon, Card, Checkbox, Chip, Icon, InputPassword, InputSearch, InputSelect, InputText, ItensMenuGlobal, Logo, MenuGlobal, NotificationCard, NotificationStack, ProdutosOlistIcons
+AlertBar, AlertDialog, Avatar, Badge, Breadcrumb, Button, ButtonIcon, Calendar, Card, Checkbox, Chip, ContextSwitch, Drawer, Dropdown, Icon, InputDate, InputEmail, InputFile, InputParagraph, InputPassword, InputSearch, InputSelect, InputText, InputToken, ItensMenuGlobal, Link, List, Logo, MenuGlobal, Modal, NotificationCard, NotificationStack, Overlay, Pagination, ProductSwitch, ProdutosOlistIcons, RadioButton, Scrollbar, SegmentedButton, Stepper, Table, Tabs, Toast, Toggle, Tooltip
 <!-- AUTO:component-list-end -->
 
 ---
@@ -353,7 +353,7 @@ Preciso que você:
 
 ## Skill Corporativa
 
-A skill `olist-ds-specialist` (<!-- AUTO:skill-version-start -->v3.25<!-- AUTO:skill-version-end -->) permite que qualquer pessoa da empresa crie telas a partir de SDDs, implemente componentes React do DS e gere documentação no Figma — com precisão consistente.
+A skill `olist-ds-specialist` (<!-- AUTO:skill-version-start -->v3.26<!-- AUTO:skill-version-end -->) permite que qualquer pessoa da empresa crie telas a partir de SDDs, implemente componentes React do DS e gere documentação no Figma — com precisão consistente.
 
 ### Capacidades
 

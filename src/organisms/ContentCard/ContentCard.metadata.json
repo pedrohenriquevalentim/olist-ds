@@ -1,0 +1,29 @@
+{
+  "name": "ContentCard",
+  "purpose": "Superfície que agrupa título, descrição, mídia, corpo e rodapé de um conteúdo, em layout vertical ou horizontal.",
+  "useWhen": ["Agrupar informações relacionadas de um item ou de uma seção", "Listar itens com mídia, título e descrição em grade", "Oferecer um cartão clicável ou selecionável (estados hover, focused, selected)"],
+  "doNotUseWhen": ["Card dentro de card — use divisores ou espaçamento", "Só um valor ou métrica — use KPI Strip", "Linha de uma tabela — use Table", "Gráfico com período e legenda — use Chart Card"],
+  "pairsWith": ["Button", "ButtonIcon", "Badge", "RadioButton", "Checkbox"],
+  "note": "A mídia horizontal tem 96px fixos. Os slots (media, action, children, footer) aceitam ReactNode. O padding é a prop `padding` (none | compact | default | comfortable), mapeada nos tokens `content-card-spacing-padding-*`; no Figma é override de instância, não variante. Clicável vira um único elemento interativo (role button); selecionável usa role radio/checkbox com aria-checked; desabilitado usa aria-disabled e sai da ordem de foco.",
+  "variants": ["surface: padrão | sutil | destaque", "layout: vertical | horizontal | horizontal-invertido", "padding: none | compact | default | comfortable"],
+  "states": ["enabled", "hover", "focused", "selected", "disabled"],
+  "slots": ["media", "action", "children (corpo)", "footer"],
+  "allowedZones": ["C-F"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "content-card/color/default | subtle | disabled | gradient soft start/end",
+      "content-card/border color/default | selected | divider",
+      "content-card/border radius/default",
+      "content-card/border width/default | selected",
+      "content-card/size/min width | media width | media height",
+      "content-card/spacing/padding none | compact | default | comfortable",
+      "content-card/spacing/gap | gap compact | title gap | action gap",
+      "content-card/font color/title | text | disabled",
+      "focus/border color/default",
+      "focus/border width/default",
+      "shadow/level 1 e level 2"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "12151:1832", "componentKey": "10e329f752fa7c913e8a41efb0b3e9e2f9df5332" }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Scrollbar",
+  "purpose": "Contêiner de rolagem com barra estilizada nos tokens do DS, para áreas com conteúdo maior que o espaço disponível.",
+  "useWhen": ["Região com altura ou largura limitada e conteúdo que rola (listas, painéis, tabelas)", "Rolagem vertical, horizontal ou nos dois eixos"],
+  "doNotUseWhen": ["Rolagem da página inteira — usar a barra nativa do navegador", "Paginação de muitos registros — usar Pagination"],
+  "pairsWith": ["List", "Table", "Drawer", "Dropdown"],
+  "note": "Wrapper sobre overflow nativo, sem biblioteca. Usa role=\"region\", tabIndex=0 e aria-label para o teclado rolar a área. A estilização depende do suporte a ::-webkit-scrollbar e scrollbar-color; em navegadores sem suporte, a barra nativa continua funcional.",
+  "variants": ["vertical", "horizontal"],
+  "states": ["enabled", "hover", "pressed"],
+  "slots": ["children"],
+  "tokens": {
+    "new": [],
+    "existing": ["scrollbar-*"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "4983:222", "componentKey": "d338fbbda9c47e77b361e0c1799ffeb041310678" }
+}

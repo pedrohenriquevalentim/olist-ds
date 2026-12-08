@@ -1,0 +1,22 @@
+{
+  "name": "EmptyState",
+  "purpose": "Bloco centralizado que explica por que uma área está vazia ou indisponível e indica o próximo passo, por tipo de situação.",
+  "useWhen": [
+    "Lista, tabela ou seção sem registros (vazio, primeiro uso)",
+    "Busca ou filtro sem resultado",
+    "Erro de carregamento ou falta de permissão que impede ver o conteúdo",
+    "Conclusão com sucesso quando não sobra nada a fazer (educativo / sucesso)"
+  ],
+  "doNotUseWhen": ["Carregamento em andamento — use skeleton ou indicador de carregamento", "Aviso sobre uma página que tem conteúdo — use NoticeBar", "Mais de uma ação principal — mantenha só uma ação primária"],
+  "pairsWith": ["Button", "Illustration", "Icon"],
+  "note": "O tipo define o layout e o ícone padrão, mas título e descrição são sempre props. `primeiro-uso` é alinhado à esquerda, com `media` e `eyebrow`; `educativo` recebe os cards de apoio em `children`. No máximo uma ação primária, com uma secundária opcional.",
+  "variants": ["tipo: vazio | sem-resultado | erro | sem-permissao | sucesso | primeiro-uso | educativo"],
+  "states": ["enabled"],
+  "slots": ["icon", "media", "actions", "children"],
+  "allowedZones": ["C-F"],
+  "tokens": {
+    "new": [],
+    "existing": ["shape/spacing/x3 (padding 24px)", "shape/spacing/x2 (gap 16px)", "color/background/selected/neutral brand", "tokens semânticos de texto (title, neutral, caption)"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "11926:4149", "componentKey": "93cfc128201d0ff2ffc489e895e4203d38616f44" }
+}

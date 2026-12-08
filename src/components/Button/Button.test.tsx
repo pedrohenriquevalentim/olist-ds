@@ -88,6 +88,40 @@ describe('Button', () => {
     });
   });
 
+  describe('Intent', () => {
+    it('não aplica a classe "danger" por padrão', () => {
+      render(<Button label="Salvar" />);
+      expect(screen.getByRole('button').classList.contains('danger')).toBe(false);
+    });
+
+    it('aplica a classe "danger" quando intent="danger"', () => {
+      render(<Button label="Excluir" intent="danger" />);
+      expect(screen.getByRole('button').classList.contains('danger')).toBe(true);
+    });
+
+    it('combina intent="danger" com cada variante', () => {
+      (['primary', 'secondary', 'tertiary'] as const).forEach((variant) => {
+        const { unmount } = render(<Button label="Excluir" intent="danger" variant={variant} />);
+        const btn = screen.getByRole('button');
+        expect(btn.classList.contains(variant)).toBe(true);
+        expect(btn.classList.contains('danger')).toBe(true);
+        unmount();
+      });
+    });
+  });
+
+  describe('Tipo do botão', () => {
+    it('usa type="button" por padrão para evitar submit acidental', () => {
+      render(<Button label="Botão" />);
+      expect(screen.getByRole('button').getAttribute('type')).toBe('button');
+    });
+
+    it('permite sobrescrever com type="submit"', () => {
+      render(<Button label="Enviar" type="submit" />);
+      expect(screen.getByRole('button').getAttribute('type')).toBe('submit');
+    });
+  });
+
   describe('Estado desabilitado', () => {
     it('renderiza com atributo disabled quando disabled=true', () => {
       render(<Button label="Desabilitado" disabled />);

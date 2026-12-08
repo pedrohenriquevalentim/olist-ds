@@ -1,0 +1,24 @@
+{
+  "name": "SegmentedButton",
+  "purpose": "Grupo de botões lado a lado para escolher uma opção entre poucas e mutuamente exclusivas, com efeito imediato.",
+  "useWhen": ["Alternar a visão de um mesmo conteúdo: lista ou cards, mensal ou semanal", "Escolher entre 2 e 4 opções curtas que se aplicam na hora"],
+  "doNotUseWhen": ["Navegação entre páginas — usar Tabs", "Mais de 4 opções ou textos longos — usar InputSelect", "Escolha que precisa de confirmação — usar RadioButton com um botão de ação"],
+  "pairsWith": ["Icon", "Tooltip", "Card"],
+  "note": "Renderiza role=\"radiogroup\" com role=\"radio\" e aria-checked nos segmentos; setas movem a seleção (roving tabindex) e Tab entra e sai do grupo. O segmento ativo não depende só da cor: tem fundo e texto destacados. label do grupo fica acima do controle com labelPosition=\"vertical\". A cor do ícone herda a do texto por currentColor.",
+  "variants": ["horizontal", "vertical"],
+  "states": ["enabled", "hover", "pressed", "active", "disabled", "focused"],
+  "slots": ["icon (por opção)", "label", "tooltip"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "segmented-button-control-*",
+      "segmented-button-segment-*",
+      "segmented-button-segmented-button-spacing-*",
+      "text-label-*",
+      "focus-border-color-default",
+      "focus-border-width-default",
+      "font-family-jakarta"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "542:54", "componentKey": "218c86353f7cb84c5b129ae8bbcf23b28908b43b" }
+}

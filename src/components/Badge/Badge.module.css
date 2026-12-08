@@ -1,0 +1,100 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Base
+   ============================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--badges-base-spacing-gap);
+  height: var(--badges-base-size-height);
+  padding-block: 0;
+  padding-inline: var(--badges-base-spacing-icon-padding) var(--badges-base-spacing-padding);
+  border-radius: var(--badges-base-border-radius-pill);
+  font-family: var(--font-family-jakarta), sans-serif;
+  font-size: var(--badges-base-font-size);
+  font-weight: var(--badges-base-font-weight);
+  line-height: var(--badges-base-font-line-height);
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.icon svg {
+  color: inherit;
+}
+
+.label {
+  font-family: inherit;
+  font-size: var(--badges-base-font-size);
+  font-weight: var(--badges-base-font-weight);
+  line-height: var(--badges-base-font-line-height);
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+/* ============================
+   Tag (fundo sólido)
+   ============================ */
+
+.tag.brand {
+  background-color: var(--badges-tag-color-brand);
+  color: var(--badges-tag-font-color-brand);
+}
+
+.tag.accent {
+  background-color: var(--badges-tag-color-accent);
+  color: var(--badges-tag-font-color-accent);
+}
+
+.tag.informative {
+  background-color: var(--badges-tag-color-informative);
+  color: var(--badges-tag-font-color-informative);
+}
+
+.tag.neutral {
+  background-color: var(--badges-tag-color-neutral);
+  color: var(--badges-tag-font-color-neutral);
+}
+
+/* ============================
+   Status (fundo suave)
+   ============================ */
+
+.status.brand {
+  background-color: var(--badges-status-color-brand);
+  color: var(--badges-status-font-color-brand);
+}
+
+.status.informative {
+  background-color: var(--badges-status-color-informative);
+  color: var(--badges-status-font-color-informative);
+}
+
+.status.neutral {
+  background-color: var(--badges-status-color-neutral);
+  color: var(--badges-status-font-color-neutral);
+}
+
+.status.success {
+  background-color: var(--badges-status-color-success);
+  color: var(--badges-status-font-color-success);
+}
+
+.status.error {
+  background-color: var(--badges-status-color-error);
+  color: var(--badges-status-font-color-error);
+}
+
+.status.warning {
+  background-color: var(--badges-status-color-warning);
+  color: var(--badges-status-font-color-warning);
+}

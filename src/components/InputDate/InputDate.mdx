@@ -1,0 +1,66 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as InputDateStories from './InputDate.stories';
+
+<Meta of={InputDateStories} />
+
+# InputDate
+
+Campo de data que aceita digitação no formato DD/MM/AAAA e, opcionalmente, abre um calendário como seletor. Use para informar uma data específica: vencimento, emissão, nascimento.
+
+## Import
+
+```tsx
+import { InputDate } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const [data, setData] = useState('');
+
+<InputDate
+  label="Vencimento"
+  value={data}
+  onChange={(valor, date) => {
+    setData(valor);
+    // date só vem preenchido quando a data completa é válida
+  }}
+  hasSupport
+/>
+```
+
+## Playground
+
+<Canvas of={InputDateStories.Playground} />
+<Controls of={InputDateStories.Playground} />
+
+## Com valor
+
+<Canvas of={InputDateStories.ComValor} />
+
+## Com erro
+
+O componente não força o erro: valide `date === null` (ou o intervalo `min`/`max`) e passe `isError`.
+
+<Canvas of={InputDateStories.ComErro} />
+
+## Desabilitado
+
+<Canvas of={InputDateStories.Desabilitado} />
+
+## Com calendário
+
+O slot `calendar` recebe o Calendar em um popover abaixo do campo, aberto no foco e fechado com Escape ou clique fora. Use `open` e `onOpenChange` para controlar.
+
+<Canvas of={InputDateStories.ComCalendario} />
+
+## Acessibilidade
+
+- Label associado ao campo; `aria-describedby` aponta para o texto de apoio.
+- `aria-invalid` e `role="alert"` no apoio quando `isError`.
+- Com `calendar`: `role="combobox"`, `aria-haspopup="dialog"` e `aria-expanded`; o popover é um `role="dialog"` com nome "Escolher data".
+- O ícone de calendário é decorativo (`aria-hidden`).
+
+## Props
+
+<ArgTypes of={InputDateStories} />

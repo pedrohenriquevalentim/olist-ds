@@ -1,0 +1,31 @@
+{
+  "name": "Tooltip",
+  "purpose": "Dica curta que aparece ao passar o mouse ou focar um elemento, explicando um ícone ou termo. A seta aponta para o elemento de origem.",
+  "useWhen": ["Explicar um ícone sem rótulo ou um termo técnico", "Mostrar o nome completo de um texto truncado"],
+  "doNotUseWhen": ["Informação essencial ou longa — mostrar na tela", "Conteúdo interativo ou formatado — usar um popover", "Mensagem de erro de campo — usar o texto de apoio do campo"],
+  "pairsWith": ["ButtonIcon", "InputText", "Icon", "SegmentedButton"],
+  "note": "placement define de que lado do gatilho o balão aparece (top, bottom, left ou right); a seta fica no lado voltado para o gatilho. Aparece no hover e no foco por teclado e fecha com Escape. O balão tem role=\"tooltip\" e o gatilho recebe aria-describedby (id estável por useId). Em touch não depende só de hover. Os tooltips locais do InputText e do MenuGlobal continuam como estão e serão unificados depois.",
+  "variants": ["top", "bottom", "left", "right"],
+  "states": ["hidden", "visible"],
+  "slots": ["content", "children"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "tooltip-size-height",
+      "tooltip-size-arrow-1",
+      "tooltip-size-arrow-2",
+      "tooltip-color-bg",
+      "tooltip-spacing-gap",
+      "tooltip-spacing-padding",
+      "tooltip-border-radius-default",
+      "tooltip-font-color",
+      "tooltip-font-size",
+      "tooltip-font-weight",
+      "tooltip-font-line-height",
+      "shadow-*-level-3",
+      "shadow-*-contact",
+      "font-family-jakarta"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "148:5228", "componentKey": "90fd1f88654fb8501bdba141445c7ba9ab86a836" }
+}

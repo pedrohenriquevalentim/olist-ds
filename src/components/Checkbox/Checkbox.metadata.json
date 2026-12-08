@@ -1,22 +1,16 @@
 {
   "name": "Checkbox",
-  "purpose": "Controle de seleção binária ou indeterminada — marca/desmarca uma opção de forma independente das demais.",
-  "useWhen": [
-    "Selecionar uma opção independente (não mutuamente exclusiva)",
-    "Padrão 'selecionar todos' com estado indeterminado sobre uma lista parcialmente selecionada"
-  ],
-  "doNotUseWhen": [
-    "Seleção mutuamente exclusiva entre opções — usar Radio",
-    "Ação de filtro visualmente destacada — usar Chip"
-  ],
-  "pairsWith": [],
-  "note": "isIndeterminate é aplicado via useEffect diretamente na propriedade DOM indeterminate — não existe atributo HTML nativo para isso.",
-  "variants": [],
-  "states": ["enabled-unchecked", "enabled-checked", "enabled-indeterminate", "hover-unchecked", "hover-checked", "hover-indeterminate", "pressed-unchecked", "pressed-checked", "pressed-indeterminate", "disabled-unchecked", "disabled-checked", "disabled-indeterminate"],
+  "purpose": "Controle de seleção binária ou indeterminada — marca ou desmarca uma opção de forma independente das demais.",
+  "useWhen": ["Selecionar uma opção independente (não mutuamente exclusiva)", "Padrão 'selecionar todos' com estado indeterminado sobre uma lista parcialmente selecionada"],
+  "doNotUseWhen": ["Seleção mutuamente exclusiva entre opções — usar Radio Button", "Ligar ou desligar algo com efeito imediato — usar Toggle", "Ação de filtro visualmente destacada — usar Chip"],
+  "pairsWith": ["Table", "List"],
+  "note": "isIndeterminate é aplicado por useEffect na propriedade DOM indeterminate (não existe atributo HTML para isso). size controla a altura da área clicável: small 32px, medium 36px, big 40px; a caixa continua com 16px.",
+  "variants": ["small", "medium", "big"],
+  "states": ["enabled", "hover", "pressed", "disabled"],
   "slots": ["label"],
   "tokens": {
-    "new": ["checkbox-color-*", "checkbox-border-*", "checkbox-shape-color-*", "checkbox-size-*", "checkbox-spacing-gap"],
-    "existing": ["focus-border-color-default", "focus-border-width-default", "font-family-jakarta", "text-label-*"]
+    "new": [],
+    "existing": ["checkbox-color-*", "checkbox-border-*", "checkbox-shape-color-*", "checkbox-size-height", "checkbox-size-height-medium", "checkbox-size-height-big", "checkbox-spacing-gap", "checkbox-font-font-weight", "focus-border-color-default", "focus-border-width-default", "font-family-jakarta", "text-label-*"]
   },
   "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "5168:341", "componentKey": "6ae014154ba2196c2fe582d7be8affe07b6ac6c5" }
 }

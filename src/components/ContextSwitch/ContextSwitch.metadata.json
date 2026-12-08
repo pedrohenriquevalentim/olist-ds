@@ -1,0 +1,21 @@
+{
+  "name": "ContextSwitch",
+  "purpose": "Seletor compacto que mostra o contexto atual (empresa, loja, conta ou ambiente) e permite alternar entre os contextos disponíveis. Exibe só o nome do contexto atual; a descrição de cada opção (ex.: CNPJ) aparece apenas na lista que ele abre.",
+  "useWhen": ["Alternar entre empresas, lojas, contas ou ambientes dentro do mesmo produto", "Mostrar claramente em qual contexto o usuário está trabalhando"],
+  "doNotUseWhen": [
+    "Filtros de listagem — usar Dropdown",
+    "Navegação entre páginas — usar MenuGlobal ou Tabs",
+    "Seleção em formulário com rótulo e validação — usar InputSelect",
+    "Trocar de produto — usar Product Switch"
+  ],
+  "pairsWith": ["List", "Icon", "MenuGlobal", "Avatar"],
+  "note": "O gatilho mostra só o nome do contexto atual; a descrição existe apenas na List aberta (a mesma de Dropdown e InputSelect). Sem label visível, o nome acessível vem de aria-label (\"Contexto: <nome>\"). O valor é sempre único. O estado focused do Figma aparece com a lista aberta. A cor do ícone segue o texto via currentColor (o Figma só define shape color para enabled e focused).",
+  "variants": [],
+  "states": ["enabled", "hover", "pressed", "focused", "filled", "disabled"],
+  "slots": ["leadingIcon", "chevronIcon", "options"],
+  "tokens": {
+    "new": [],
+    "existing": ["context-switch-*", "list-*", "list-list-item-*", "shadow-*-level-3", "shadow-*-contact", "focus-border-color-default", "focus-border-width-default", "font-family-jakarta"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "8749:12166", "componentKey": "1ea4fd52a3de7a2668dd9954b9070455360fd9c1" }
+}

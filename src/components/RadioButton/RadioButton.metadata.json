@@ -1,0 +1,33 @@
+{
+  "name": "RadioButton",
+  "purpose": "Seleção de uma única opção entre 2 e 5 opções visíveis e mutuamente exclusivas.",
+  "useWhen": ["A pessoa escolhe exatamente uma opção e todas precisam estar visíveis", "Entre 2 e 5 opções"],
+  "doNotUseWhen": ["Múltiplas escolhas independentes — usar Checkbox", "Mais de 5 opções — usar InputSelect", "Ligar ou desligar algo — usar Toggle"],
+  "pairsWith": ["Checkbox", "InputText"],
+  "note": "Exportar também RadioGroup, que renderiza role=\"radiogroup\" com legenda e faz as setas moverem a seleção; os inputs compartilham o mesmo name. O ponto interno e a borda de selecionado reaproveitam checkbox-shape-color-selected e checkbox-border-width-selected, porque o Figma usa esses tokens.",
+  "variants": ["small", "medium", "big"],
+  "states": ["enabled", "hover", "pressed", "disabled", "focused"],
+  "slots": ["label"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "radio-button-color-*",
+      "radio-button-border-color-*",
+      "radio-button-size-height",
+      "radio-button-size-height-medium",
+      "radio-button-size-height-big",
+      "radio-button-box-height",
+      "radio-button-border-radius-box",
+      "radio-button-border-radius-area",
+      "radio-button-spacing-gap",
+      "radio-button-font-font-weight",
+      "checkbox-shape-color-selected",
+      "checkbox-border-width-selected",
+      "focus-border-color-default",
+      "focus-border-width-default",
+      "font-family-jakarta",
+      "text-label-*"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "5168:347", "componentKey": "db5515c33452f4b8d09aebcc3fde23a87b086c94" }
+}

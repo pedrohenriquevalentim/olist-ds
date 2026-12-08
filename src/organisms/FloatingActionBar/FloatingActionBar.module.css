@@ -1,0 +1,27 @@
+@import '../../generated/variables.css';
+
+.bar {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--floating-action-bar-spacing-gap);
+  padding: var(--floating-action-bar-spacing-padding-y) var(--floating-action-bar-spacing-padding-x);
+  border: var(--floating-action-bar-border-width) solid var(--floating-action-bar-border-color);
+  border-radius: var(--floating-action-bar-border-radius);
+  background-color: var(--floating-action-bar-container-color);
+  box-shadow:
+    var(--shadow-distance-x) var(--shadow-distance-contact) var(--shadow-blur-contact) var(--shadow-color-contact),
+    var(--shadow-distance-x) var(--shadow-distance-level-3) var(--shadow-blur-level-3) var(--shadow-color-level-3);
+  font-family: var(--text-font-family-default);
+}
+
+.text {
+  margin-right: var(--floating-action-bar-spacing-gap);
+  color: var(--floating-action-bar-text-color);
+  font-family: var(--text-font-family-default);
+  font-size: var(--text-paragraph-font-size);
+  font-weight: var(--text-paragraph-font-weight);
+  line-height: var(--text-paragraph-line-height);
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+  white-space: nowrap;
+}

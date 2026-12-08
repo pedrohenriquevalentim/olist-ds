@@ -1,0 +1,16 @@
+{
+  "name": "Dropdown",
+  "purpose": "Gatilho compacto em formato pill que abre uma lista de opções, para filtros e ações de toolbar. Não tem label visível.",
+  "useWhen": ["Filtrar ou ordenar uma listagem a partir de uma barra de ferramentas", "Escolher uma opção (single) ou várias (multi) em contexto compacto, como paginação ou cabeçalho de tabela"],
+  "doNotUseWhen": ["Campo de formulário com rótulo e validação — usar InputSelect", "Poucas opções sempre visíveis e exclusivas — usar RadioButton", "Ação que dispara uma operação — usar Button"],
+  "pairsWith": ["InputSearch", "Chip", "Table", "List"],
+  "note": "variant define single ou multi; em multi cada item tem Checkbox e o valor é um array, então value e onChange são um discriminated union. Sem label visível, aria-label é obrigatório. Implementa combobox + listbox + option com setas, Enter, Space, Escape e fechamento ao clicar fora, reaproveitando a lógica de lista do InputSelect.",
+  "variants": ["single", "multi"],
+  "states": ["enabled", "hover", "pressed", "focused", "filled", "disabled"],
+  "slots": ["chevronIcon", "checkIcon"],
+  "tokens": {
+    "new": [],
+    "existing": ["dropdown-*", "list-*", "checkbox-*", "text-label-*", "focus-border-color-default", "focus-border-width-default", "font-family-jakarta"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "6974:7448", "componentKey": "a2fcb2da539547fece1e9f732b54aef08f1a4d1f" }
+}

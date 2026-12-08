@@ -1,0 +1,60 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as InputEmailStories from './InputEmail.stories';
+
+<Meta of={InputEmailStories} />
+
+# InputEmail
+
+Campo de e-mail de linha única, com teclado e preenchimento automático apropriados e validação opcional de formato. É um wrapper fino de `InputText`.
+
+## Import
+
+```tsx
+import { InputEmail } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const [email, setEmail] = useState('');
+
+<InputEmail
+  label="E-mail"
+  value={email}
+  onChange={setEmail}
+  validateOnBlur
+/>
+```
+
+Por padrão, o campo usa `type="email"`, `autoComplete="email"`, `inputMode="email"` e o placeholder `nome@email.com`. O placeholder não substitui o label.
+
+## Playground
+
+<Canvas of={InputEmailStories.Playground} />
+<Controls of={InputEmailStories.Playground} />
+
+## Validação
+
+Com `validateOnBlur`, ao sair do campo com um valor de formato inválido o campo entra em erro e exibe o texto de apoio `Informe um e-mail válido` (personalizável em `invalidMessage`). O erro some ao digitar novamente. Campo vazio não é considerado inválido.
+
+<Canvas of={InputEmailStories.ComValidacao} />
+
+## Erro do consumidor
+
+Erros informados via `isError`, `hasSupport` e `supportText` (por exemplo, retorno do servidor) têm prioridade sobre a validação interna e não são apagados ao digitar.
+
+<Canvas of={InputEmailStories.ComErro} />
+
+## Sucesso
+
+<Canvas of={InputEmailStories.Sucesso} />
+
+## Desabilitado
+
+<Canvas of={InputEmailStories.Desabilitado} />
+
+## Props
+
+Além das props abaixo, aceita todas as props de `InputText`.
+
+<ArgTypes of={InputEmailStories} />

@@ -1,10 +1,21 @@
-# Olist Design System — Especialista (v3.25 · atualizado em 2026-12-07)
+# Olist Design System — Especialista (v3.26 · atualizado em 2026-12-08)
 
 Skill corporativa para criação de telas, componentes e protótipos a partir de SDDs/PRDs usando o design system da Olist.
 
 ## 📌 Library de referência (decisão permanente desde 2026-07-03)
 
 A [`design system (base)`](https://www.figma.com/design/HeyN4w209HWh8rfpTDiwyf/design-system) é a **única library de referência** para construção de telas, em `figma-config.json`/`searchPriority`. A hierarquia anterior (AI Components, ERP components, ERP recursos, ERP style guide, [design system] components web) foi descontinuada e está em `blockedLibraries` com os dados preservados. Histórico completo da decisão, incluindo checagem de cobertura contra o harness, em `decisions/ux-design/FLUXO_PRD_FIGMA.md`.
+
+## Novidades v3.26 (2026-12-08)
+
+- **Organismos em React (`src/organisms/`):** `NoticeBar`, `EmptyState`, `ContentCard` (com prop `padding`) e `FloatingActionBar`; Storybook em `Organisms/`. Documentados em `ORGANISMOS.md` v1.2.
+- **Lote 7 de componentes:** Modal, AlertBar, Calendar, Table e Scrollbar, mais ajustes em Chip, Stepper, Toggle, Toast, AlertDialog e SegmentedButton.
+- **Heading H6 (16/24):** novo estilo `text/H6` e tokens `text-heading-h6-*`; o H5 passou a 20/24 e os usos antigos de H5 migraram para H6.
+- **Governança de tokens:** `scripts/validate-tokens.mjs` com baseline no CI e regras em `GOVERNANCA_TOKENS.md` §1.1; novos tokens `color/shape/*` e `font/size/x2_5 (20px)`.
+- **Protótipos interativos sem o repo:** `references/PROTOTIPOS_INTERATIVOS.md`, `scripts/fetch-ds.mjs` (baixa componentes, organismos, dependências e tokens do GitHub), `templates/prototipo-vite/` e `references/variables.css` (snapshot dos tokens gerado no sync).
+- **Registry e metadata:** `component-registry.json` sincronizado com a library publicada (keys, variantes, propriedades, `text/H6`); `componentKey` preenchido nos `.metadata.json` de componentes e organismos.
+- **`sync-skill.mjs`:** passou a ler `src/organisms/` (COMPONENTES, MAPA_FONTES e VISAO_GERAL) e a lista de componentes do VISAO_GERAL deixou de ficar parada.
+- **`TIPOGRAFIA.md`:** tabela da escala de headings H1–H6.
 
 ## Novidades v3.25 (2026-10-23)
 
@@ -180,6 +191,7 @@ olist-ds-specialist/
     ├── METADATA_SCHEMA.md              # Schema do metadata.json de componente (Caso 7)
     ├── ORGANISMOS.md                   # Catálogo de organismos (Page Header, Dataset, Content Card…) e regras por zona
     ├── PADROES.md                      # 5 padrões de página (Tabela, Form, Dashboard, Detalhe, Config)
+    ├── PROTOTIPOS_INTERATIVOS.md
     ├── SDD_AVANCADO.md                 # RNFs, DACI, Métricas, Rollout, Observabilidade → UI
     ├── SDD_PARA_TELA.md                # 10 passos para traduzir SDD/PRD em decisões de UI
     ├── TEMPLATES_PRODUTO.md            # Zonas de layout por produto (ERP, Envios, Hub, CD)
@@ -189,7 +201,7 @@ olist-ds-specialist/
     └── VISAO_GERAL.md                  # Mapa de navegação — leia sempre primeiro
 ```
 
-> **Raiz:** 7 arquivo(s) · **Decisions:** 15 arquivo(s) · **Referências:** 21 arquivo(s) · **Total:** 43 arquivo(s) — atualizado em 2026-12-07 pelo `sync-skill-meta.mjs`
+> **Raiz:** 7 arquivo(s) · **Decisions:** 15 arquivo(s) · **Referências:** 22 arquivo(s) · **Total:** 44 arquivo(s) — atualizado em 2026-12-08 pelo `sync-skill-meta.mjs`
 ## Libraries do Figma (ordem de prioridade)
 
 | # | Library | Conteúdo |
@@ -236,6 +248,21 @@ Use $olist-ds-specialist para criar UI no Figma:
 ```
 
 ## Changelog
+
+### v3.26 (2026-12-08)
+#### Added
+
+- **Organismos em React (`src/organisms/`):** `NoticeBar`, `EmptyState`, `ContentCard` (com prop `padding`) e `FloatingActionBar`; Storybook em `Organisms/`. Documentados em `ORGANISMOS.md` v1.2.
+- **Lote 7 de componentes:** Modal, AlertBar, Calendar, Table e Scrollbar, mais ajustes em Chip, Stepper, Toggle, Toast, AlertDialog e SegmentedButton.
+- **Heading H6 (16/24):** novo estilo `text/H6` e tokens `text-heading-h6-*`; o H5 passou a 20/24 e os usos antigos de H5 migraram para H6.
+- **Governança de tokens:** `scripts/validate-tokens.mjs` com baseline no CI e regras em `GOVERNANCA_TOKENS.md` §1.1; novos tokens `color/shape/*` e `font/size/x2_5 (20px)`.
+- **Protótipos interativos sem o repo:** `references/PROTOTIPOS_INTERATIVOS.md`, `scripts/fetch-ds.mjs` (baixa componentes, organismos, dependências e tokens do GitHub), `templates/prototipo-vite/` e `references/variables.css` (snapshot dos tokens gerado no sync).
+- **Registry e metadata:** `component-registry.json` sincronizado com a library publicada (keys, variantes, propriedades, `text/H6`); `componentKey` preenchido nos `.metadata.json` de componentes e organismos.
+
+#### Changed
+
+- **`sync-skill.mjs`:** passou a ler `src/organisms/` (COMPONENTES, MAPA_FONTES e VISAO_GERAL) e a lista de componentes do VISAO_GERAL deixou de ficar parada.
+- **`TIPOGRAFIA.md`:** tabela da escala de headings H1–H6.
 
 ### v3.25 (2026-10-23)
 ### component-registry.json + referências + decisões + scripts

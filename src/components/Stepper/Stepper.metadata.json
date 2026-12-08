@@ -1,0 +1,16 @@
+{
+  "name": "Stepper",
+  "purpose": "Indica o progresso em um fluxo de várias etapas, mostrando a etapa atual, as concluídas e as seguintes. Pode ser horizontal ou vertical.",
+  "useWhen": ["Cadastros e fluxos com 3 ou mais etapas sequenciais (wizards, checkout)", "Mostrar ao usuário em que ponto do fluxo ele está e quanto falta para concluir"],
+  "doNotUseWhen": ["Seções que o usuário alterna livremente — usar Tabs", "Conteúdo que se expande e recolhe — usar Accordion", "Progresso de carregamento ou de uma tarefa contínua — usar Progress Bar"],
+  "pairsWith": ["Button", "Card"],
+  "note": "A etapa atual recebe aria-current=\"step\" e a lista é uma ol. Cada etapa precisa de texto (título), nunca só número ou cor; etapas concluídas trocam o número por ícone de check. O estado de cada etapa (complete/active/upcoming) é derivado do índice da etapa atual. Se for navegável, as etapas viram botões com rótulo, por exemplo \"Ir para a etapa 2: Endereço\". O ícone de check da etapa concluída usa currentColor com a cor de --stepper-counter-font-color-active/título; o Figma não define token de shape color para ele.",
+  "variants": ["horizontal", "vertical"],
+  "states": ["upcoming", "active", "complete"],
+  "slots": ["title", "description", "icon"],
+  "tokens": {
+    "new": [],
+    "existing": ["stepper-counter-color-*", "stepper-counter-border-color-*", "stepper-counter-font-color-*", "stepper-counter-size", "stepper-counter-border-radius", "stepper-counter-border-width", "stepper-font-color-title-*", "stepper-font-color-description", "stepper-connector-color", "stepper-connector-size", "stepper-spacing-*", "text-label-*", "text-heading-h6-*", "text-description-*", "font-family-jakarta"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "11577:136", "componentKey": "6f23a3d906e75906831619c35681e583aa34e828" }
+}

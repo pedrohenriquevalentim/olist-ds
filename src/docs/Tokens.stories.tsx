@@ -75,11 +75,12 @@ function TokenTable({ rows }: { rows: TokenRow[] }) {
 // ─── Dados ──────────────────────────────────────────────────────────────────
 
 const textTokens: TokenRow[] = [
-  { token: '--text-heading-h1-font-size',  resolves: '--font-size-x7-56px',   description: 'H1 — display de página' },
-  { token: '--text-heading-h2-font-size',  resolves: '--font-size-x6-48px',   description: 'H2' },
-  { token: '--text-heading-h3-font-size',  resolves: '--font-size-x5-40px',   description: 'H3' },
-  { token: '--text-heading-h4-font-size',  resolves: '--font-size-x4-32px',   description: 'H4' },
-  { token: '--text-heading-h5-font-size',  resolves: '--font-size-x3-24px',   description: 'H5 — título de card / modal' },
+  { token: '--text-heading-h1-font-size',  resolves: '--font-size-x6-48px',   description: 'H1 — display de página' },
+  { token: '--text-heading-h2-font-size',  resolves: '--font-size-x5-40px',   description: 'H2' },
+  { token: '--text-heading-h3-font-size',  resolves: '--font-size-x4-32px',   description: 'H3' },
+  { token: '--text-heading-h4-font-size',  resolves: '--font-size-x3-24px',   description: 'H4' },
+  { token: '--text-heading-h5-font-size',  resolves: '--font-size-x25-20px',  description: 'H5 — título de seção / modal' },
+  { token: '--text-heading-h6-font-size',  resolves: '--font-size-x2-16px',   description: 'H6 — título de card / passo' },
   { token: '--text-paragraph-font-size',   resolves: '--font-size-x2-16px',   description: 'Corpo de texto padrão' },
   { token: '--text-description-size',      resolves: '--font-size-x175-14px', description: 'Células de tabela, inputs' },
   { token: '--text-caption-font-size',     resolves: '--font-size-x15-12px',  description: 'Captions, helper text, badges' },

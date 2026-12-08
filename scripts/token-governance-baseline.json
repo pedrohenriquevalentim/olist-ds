@@ -1,0 +1,27 @@
+{
+  "comment": "Dívida conhecida de governança de tokens. Só pode diminuir.",
+  "allowed": [
+    "literal-color:src/components/InputSelect/InputSelect.module.css",
+    "literal-color:src/components/MenuGlobal/MenuGlobal.module.css",
+    "literal-px:src/components/InputParagraph/InputParagraph.module.css",
+    "literal-px:src/components/InputPassword/InputPassword.module.css",
+    "literal-px:src/components/InputSearch/InputSearch.module.css",
+    "literal-px:src/components/InputSelect/InputSelect.module.css",
+    "literal-px:src/components/InputText/InputText.module.css",
+    "literal-px:src/components/NotificationCard/NotificationCard.module.css",
+    "literal-px:src/components/NotificationStack/NotificationStack.module.css",
+    "primitive:src/components/Button/Button.module.css:--shape-size-12px",
+    "primitive:src/components/InputPassword/InputPassword.module.css:--shape-border-radius-4px",
+    "primitive:src/components/ItensMenuGlobal/ItensMenuGlobal.module.css:--shape-spacing-80px",
+    "primitive:src/components/Link/Link.module.css:--shape-size-12px",
+    "primitive:src/components/MenuGlobal/MenuGlobal.module.css:--color-blue-blue-500",
+    "primitive:src/components/MenuGlobal/MenuGlobal.module.css:--color-cyan-cyan-200",
+    "primitive:src/components/MenuGlobal/MenuGlobal.module.css:--color-gray-gray-0",
+    "primitive:src/components/MenuGlobal/MenuGlobal.module.css:--color-red-red-300",
+    "primitive:src/components/NotificationStack/NotificationStack.module.css:--shape-border-radius-2px",
+    "primitive:src/components/ProdutosOlistIcons/ProdutosOlistIcons.module.css:--color-blue-blue-500",
+    "primitive:src/components/ProdutosOlistIcons/ProdutosOlistIcons.module.css:--color-cyan-cyan-200",
+    "undefined-token:src/components/ProdutosOlistIcons/ProdutosOlistIcons.module.css:--shape-spacing-x075-6px",
+    "undefined-token:src/components/ProdutosOlistIcons/ProdutosOlistIcons.module.css:--shape-spacing-x125-10px"
+  ]
+}

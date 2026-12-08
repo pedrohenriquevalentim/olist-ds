@@ -1,6 +1,6 @@
 # TOKEN_CATALOG — Catálogo Completo de Tokens
 
-> Auto-gerado por `node scripts/generate-token-catalog.mjs` (chamado por `npm run sync:skill`) a partir de `src/generated/variables.css`. Última geração: 2026-12-07.
+> Auto-gerado por `node scripts/generate-token-catalog.mjs` (chamado por `npm run sync:skill`) a partir de `src/generated/variables.css`. Última geração: 2026-12-08.
 > **ATENÇÃO:** Nomes primitivos têm segmento duplicado (ex: `--color-gray-gray-0`). Tokens semânticos são os corretos para uso em componentes.
 > Valores resolvidos no tema claro; a coluna "escuro" aparece quando o valor muda em `prefers-color-scheme: dark`.
 
@@ -387,6 +387,13 @@ Base das cores por produto (`erp`, `hub`, `pdv`, `conta`, `envios`, `ia`, `ecom`
 | `--color-shape-feedback-brand-subtle` | `#002d8f` | `#d6dff5` |
 | `--color-shape-feedback-neutral-subtle` | `#403f3b` | `#e7e4da` |
 | `--color-shape-disabled-default` | `#cecbc0` | `#615f56` |
+| `--color-shape-filled-neutral` | `#10100f` | `#fcfbf8` |
+| `--color-shape-enabled-on-negative` | `#fef7f5` | — |
+| `--color-shape-hover-on-negative` | `#fef7f5` | — |
+| `--color-shape-pressed-on-negative` | `#fef7f5` | — |
+| `--color-shape-feedback-accent-colored` | `#fef6fb` | — |
+| `--color-shape-feedback-informative-colored` | `#f6fefe` | — |
+| `--color-shape-feedback-neutral-colored` | `#fcfbf8` | — |
 
 ### color-logo-*
 
@@ -605,6 +612,9 @@ Base das cores por produto (`erp`, `hub`, `pdv`, `conta`, `envios`, `ia`, `ecom`
 | `--shape-size-x45-36px` | `2.25rem` |
 | `--shape-size-x45-360px` | `22.5rem` |
 | `--shape-size-x65-52px` | `3.25rem` |
+| `--shape-size-x30-240px` | `undefined` |
+| `--shape-size-x50-400px` | `undefined` |
+| `--shape-size-x60-480px` | `undefined` |
 
 ### Opacidade
 
@@ -645,6 +655,7 @@ Base das cores por produto (`erp`, `hub`, `pdv`, `conta`, `envios`, `ia`, `ecom`
 | `--font-size-x15-12px` | `0.75rem` |
 | `--font-size-x175-14px` | `0.875rem` |
 | `--font-size-x2-16px` | `1rem` |
+| `--font-size-x25-20px` | `1.25rem` |
 | `--font-size-x3-24px` | `1.5rem` |
 | `--font-size-x4-32px` | `2rem` |
 | `--font-size-x5-40px` | `2.5rem` |
@@ -702,11 +713,13 @@ Base das cores por produto (`erp`, `hub`, `pdv`, `conta`, `envios`, `ia`, `ecom`
 | `--text-font-family-default` | `Plus Jakarta Sans` | — |
 | `--text-heading-color` | `#10100f` | `#fcfbf8` |
 | `--text-heading-font-weight` | `600` | — |
-| `--text-heading-h5-font-size` | `1rem` | — |
+| `--text-heading-h6-font-size` | `1rem` | — |
+| `--text-heading-h5-font-size` | `1.25rem` | — |
 | `--text-heading-h4-font-size` | `1.5rem` | — |
 | `--text-heading-h3-font-size` | `2rem` | — |
 | `--text-heading-h2-font-size` | `2.5rem` | — |
 | `--text-heading-h1-font-size` | `3rem` | — |
+| `--text-heading-h6-line-height` | `1.5rem` | — |
 | `--text-heading-h5-line-height` | `1.5rem` | — |
 | `--text-heading-h4-line-height` | `2rem` | — |
 | `--text-heading-h3-line-height` | `2.5rem` | — |
@@ -1427,9 +1440,13 @@ Tokens específicos de cada componente. Prefira tokens semânticos de cor (Seç�
 | `--chip-border-color-selected-hover` | `#2766ec` | `#0a4ee4` |
 | `--chip-border-color-selected-pressed` | `#043fbe` | `#6791ea` |
 | `--chip-border-color-disabled` | `#e7e4da` | `#403f3b` |
+| `--chip-shape-color-enabled` | `#615f56` | `#afada2` |
+| `--chip-shape-color-hover` | `#10100f` | `#fcfbf8` |
+| `--chip-shape-color-pressed` | `#10100f` | `#fcfbf8` |
 | `--chip-shape-color-selected` | `#043fbe` | `#6791ea` |
 | `--chip-shape-color-selected-hover` | `#002d8f` | `#a1b9ed` |
 | `--chip-shape-color-selected-pressed` | `#000614` | `#f8f9fc` |
+| `--chip-shape-color-disabled` | `#cecbc0` | `#615f56` |
 
 ### breadcrumb
 
@@ -1526,7 +1543,7 @@ Tokens específicos de cada componente. Prefira tokens semânticos de cor (Seç�
 
 | Token | Valor (claro) | Valor (escuro) |
 |---|---|---|
-| `--drawer-size-min-width` | `25rem` | — |
+| `--drawer-size-min-width` | `undefined` | — |
 | `--drawer-color-default` | `#fcfbf8` | `#10100f` |
 | `--drawer-border-radius-default` | `1.5rem` | — |
 | `--drawer-spacing-padding` | `2rem` | — |
@@ -1915,9 +1932,9 @@ Tokens específicos de cada componente. Prefira tokens semânticos de cor (Seç�
 |---|---|---|
 | `--illustration-size-xs` | `6rem` | — |
 | `--illustration-size-sm` | `10rem` | — |
-| `--illustration-size-md` | `15rem` | — |
+| `--illustration-size-md` | `undefined` | — |
 | `--illustration-size-lg` | `22.5rem` | — |
-| `--illustration-size-xl` | `30rem` | — |
+| `--illustration-size-xl` | `undefined` | — |
 | `--illustration-size-2xs` | `4rem` | — |
 | `--illustration-spacing-padding-small` | `0.5rem` | — |
 | `--illustration-spacing-padding-default` | `1rem` | — |

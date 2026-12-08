@@ -1,0 +1,16 @@
+{
+  "name": "List",
+  "purpose": "Lista de opções em popover, base de seleção do InputSelect, do Dropdown e do Context Switch. Suporta seleção única, múltipla e autocomplete, com ícone e descrição por item.",
+  "useWhen": ["Oferecer opções dentro de um Select, Dropdown ou Context Switch", "Listas de até 10 itens visíveis, com rolagem para o restante"],
+  "doNotUseWhen": ["Menu de navegação — usar MenuGlobal", "Muitos itens sem busca — combinar com autocomplete"],
+  "pairsWith": ["InputSelect", "Dropdown", "Checkbox", "Icon"],
+  "note": "A abertura, o foco e o fechamento são do componente pai; List só renderiza role=\"listbox\" (aria-multiselectable no modo multiple) e itens role=\"option\" com aria-selected. Itens têm 40px e, com descrição, 48px. Em multiple cada item traz o Checkbox. Dropdown e InputSelect continuam com a lista interna deles por enquanto.",
+  "variants": ["single", "multiple", "autocomplete"],
+  "states": ["enabled", "hover", "pressed", "selected", "disabled"],
+  "slots": ["icon (por item)", "description (por item)"],
+  "tokens": {
+    "new": [],
+    "existing": ["list-*", "list-list-item-*", "scrollbar-*", "shadow-*-level-3", "shadow-*-contact", "checkbox-*", "focus-border-color-default", "focus-border-width-default", "font-family-jakarta"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "8749:12552", "componentKey": "b78a60eff6363da00b1e5f16ebe291f2c32fc2ba" }
+}

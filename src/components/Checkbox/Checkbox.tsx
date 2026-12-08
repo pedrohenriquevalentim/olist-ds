@@ -1,14 +1,17 @@
 import React, { useId, useRef, useEffect } from 'react';
 import styles from './Checkbox.module.css';
 
-export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
+export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
   label?: string;
   isIndeterminate?: boolean;
+  /** Altura da área clicável: small 32px, medium 36px, big 40px. A caixa continua com 16px. */
+  size?: 'small' | 'medium' | 'big';
 }
 
 export const Checkbox = ({
   label,
   isIndeterminate = false,
+  size = 'small',
   checked,
   disabled = false,
   className,
@@ -30,6 +33,8 @@ export const Checkbox = ({
     <label
       className={[
         styles.wrapper,
+        size === 'medium' ? styles.sizeMedium : undefined,
+        size === 'big' ? styles.sizeBig : undefined,
         disabled ? styles.wrapperDisabled : undefined,
         className,
       ]

@@ -1,0 +1,16 @@
+{
+  "name": "Modal",
+  "purpose": "Janela centralizada que interrompe o fluxo para uma tarefa curta ou formulário, escurecendo o resto da tela.",
+  "useWhen": ["Tarefa curta e focada que precisa de decisão ou preenchimento antes de continuar", "Formulário pequeno que não justifica uma nova página", "Conteúdo de apoio que exige atenção total da pessoa"],
+  "doNotUseWhen": ["Confirmação de ação destrutiva — usar AlertDialog", "Conteúdo longo ou que precisa da página visível ao fundo — usar Drawer", "Aviso passageiro — usar Toast ou Alert Bar"],
+  "pairsWith": ["Overlay", "Button", "ButtonIcon", "Card"],
+  "note": "Usa a superfície de card-color-default sobre o Overlay, com role=\"dialog\", aria-modal, foco preso e Escape para fechar. Largura mínima de 280px (modal-size-min-width); título, conteúdo e ações são slots.",
+  "variants": [],
+  "states": [],
+  "slots": ["title", "body", "actions", "closeButton"],
+  "tokens": {
+    "new": [],
+    "existing": ["modal-*", "card-color-default", "overlay-color-default", "text-heading-*", "text-paragraph-*", "focus-border-*"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "9644:23", "componentKey": "f3f3939322d751b3306181789e7953d85d7cfee7" }
+}

@@ -1,0 +1,60 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as BadgeStories from './Badge.stories';
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+Etiqueta compacta que comunica o status ou a categoria de um item. Não é interativa: para filtros use Chip e para ações use Button.
+
+## Import
+
+```tsx
+import { Badge } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Badge type="tag" intent="brand">Novidade</Badge>
+
+<Badge type="status" intent="success">Pedido aprovado</Badge>
+
+{/* Ícone personalizado (ReactNode com currentColor) */}
+<Badge type="status" intent="warning" icon={<Icon name="alert-circle" size={16} color="currentColor" />}>
+  Pagamento pendente
+</Badge>
+```
+
+## Playground
+
+<Canvas of={BadgeStories.Playground} />
+<Controls of={BadgeStories.Playground} />
+
+## Tags
+
+Fundo sólido, usadas para classificar por categoria. Aceitam os intents `brand`, `accent`, `informative` e `neutral`.
+
+<Canvas of={BadgeStories.Tags} />
+
+## Status
+
+Fundo suave, usados para indicar a situação de um item. Aceitam `success`, `error`, `warning`, `brand`, `informative` e `neutral`.
+
+<Canvas of={BadgeStories.Status} />
+
+## Ícone personalizado
+
+Sem a prop `icon`, cada intent usa um ícone padrão. O ícone herda a cor do texto por `currentColor` e fica oculto para leitores de tela.
+
+<Canvas of={BadgeStories.ComIconePersonalizado} />
+
+## Acessibilidade
+
+- O texto é obrigatório: o significado nunca depende só da cor.
+- O ícone é decorativo (`aria-hidden`).
+- Não recebe foco nem tem `role` especial.
+
+## Props
+
+<ArgTypes of={BadgeStories} />
