@@ -38,6 +38,9 @@ jobs:
       - name: Gerar tokens CSS
         run: npm run build:tokens
 
+      - name: Governança de tokens
+        run: npm run validate:tokens
+
       - name: Lint
         run: npm run lint
 

@@ -9,6 +9,7 @@
         "x1_5 (12px)": "{base:font/size/12px}",
         "x1_75 (14px)": "{base:font/size/14px}",
         "x2 (16px)": "{base:font/size/16px}",
+        "x2_5 (20px)": "{base:font/size/20px}",
         "x3 (24px)": "{base:font/size/24px}",
         "x4 (32px)": "{base:font/size/32px}",
         "x5 (40px)": "{base:font/size/40px}",
@@ -289,17 +290,20 @@
           "neutral": "{base:color/gray/gray 600}",
           "on brand": "{base:color/blue/blue 0}",
           "brand": "{base:color/blue/blue 600}",
-          "negative": "{base:color/red/red 600}"
+          "negative": "{base:color/red/red 600}",
+          "on negative": "{base:color/red/red 0}"
         },
         "hover": {
           "neutral": "{base:color/gray/gray 900}",
           "brand": "{base:color/blue/blue 700}",
-          "negative": "{base:color/red/red 700}"
+          "negative": "{base:color/red/red 700}",
+          "on negative": "{base:color/red/red 0}"
         },
         "pressed": {
           "neutral": "{base:color/gray/gray 900}",
           "brand": "{base:color/blue/blue 950}",
-          "negative": "{base:color/red/red 800}"
+          "negative": "{base:color/red/red 800}",
+          "on negative": "{base:color/red/red 0}"
         },
         "focused": {
           "neutral": "{base:color/gray/gray 900}"
@@ -319,18 +323,26 @@
             "subtle": "{base:color/yellow/yellow 700}"
           },
           "informative": {
-            "subtle": "{base:color/cyan/cyan 700}"
+            "subtle": "{base:color/cyan/cyan 700}",
+            "colored": "{base:color/cyan/cyan 0}"
           },
           "brand": {
             "colored": "{base:color/blue/blue 0}",
             "subtle": "{base:color/blue/blue 700}"
           },
           "neutral": {
-            "subtle": "{base:color/gray/gray 700}"
+            "subtle": "{base:color/gray/gray 700}",
+            "colored": "{base:color/gray/gray 0}"
+          },
+          "accent": {
+            "colored": "{base:color/pink/pink 0}"
           }
         },
         "disabled": {
           "default": "{base:color/gray/gray 200}"
+        },
+        "filled": {
+          "neutral": "{base:color/gray/gray 900}"
         }
       },
       "logo": {
@@ -391,7 +403,10 @@
         "x40 (320px)": "{base:shape/size/320px}",
         "x4_5 (36px)": "{base:shape/size/36px}",
         "x45 (360px)": "{base:shape/size/360px}",
-        "x6_5 (52px)": "{base:shape/size/52px}"
+        "x6_5 (52px)": "{base:shape/size/52px}",
+        "x30 (240px)": "{base:shape/size/240px}",
+        "x50 (400px)": "{base:shape/size/400px}",
+        "x60 (480px)": "{base:shape/size/480px}"
       },
       "border width": {
         "x1 (1px)": "{base:shape/border width/1px}",
@@ -448,6 +463,7 @@
         "x1_5 (12px)": "{base:font/size/12px}",
         "x1_75 (14px)": "{base:font/size/14px}",
         "x2 (16px)": "{base:font/size/16px}",
+        "x2_5 (20px)": "{base:font/size/20px}",
         "x3 (24px)": "{base:font/size/24px}",
         "x4 (32px)": "{base:font/size/32px}",
         "x5 (40px)": "{base:font/size/40px}",
@@ -728,17 +744,20 @@
           "neutral": "{base:color/gray/gray 300}",
           "on brand": "{base:color/blue/blue 0}",
           "brand": "{base:color/blue/blue 300}",
-          "negative": "{base:color/red/red 500}"
+          "negative": "{base:color/red/red 500}",
+          "on negative": "{base:color/red/red 0}"
         },
         "hover": {
           "neutral": "{base:color/gray/gray 0}",
           "brand": "{base:color/blue/blue 200}",
-          "negative": "{base:color/red/red 400}"
+          "negative": "{base:color/red/red 400}",
+          "on negative": "{base:color/red/red 0}"
         },
         "pressed": {
           "neutral": "{base:color/gray/gray 0}",
           "brand": "{base:color/blue/blue 0}",
-          "negative": "{base:color/red/red 300}"
+          "negative": "{base:color/red/red 300}",
+          "on negative": "{base:color/red/red 0}"
         },
         "focused": {
           "neutral": "{base:color/gray/gray 0}"
@@ -758,18 +777,26 @@
             "subtle": "{base:color/yellow/yellow 100}"
           },
           "informative": {
-            "subtle": "{base:color/cyan/cyan 100}"
+            "subtle": "{base:color/cyan/cyan 100}",
+            "colored": "{base:color/cyan/cyan 0}"
           },
           "brand": {
             "colored": "{base:color/blue/blue 0}",
             "subtle": "{base:color/blue/blue 100}"
           },
           "neutral": {
-            "subtle": "{base:color/gray/gray 100}"
+            "subtle": "{base:color/gray/gray 100}",
+            "colored": "{base:color/gray/gray 0}"
+          },
+          "accent": {
+            "colored": "{base:color/pink/pink 0}"
           }
         },
         "disabled": {
           "default": "{base:color/gray/gray 600}"
+        },
+        "filled": {
+          "neutral": "{base:color/gray/gray 0}"
         }
       },
       "logo": {
@@ -830,7 +857,10 @@
         "x40 (320px)": "{base:shape/size/320px}",
         "x4_5 (36px)": "{base:shape/size/36px}",
         "x45 (360px)": "{base:shape/size/360px}",
-        "x6_5 (52px)": "{base:shape/size/52px}"
+        "x6_5 (52px)": "{base:shape/size/52px}",
+        "x30 (240px)": "{base:shape/size/240px}",
+        "x50 (400px)": "{base:shape/size/400px}",
+        "x60 (480px)": "{base:shape/size/480px}"
       },
       "border width": {
         "x1 (1px)": "{base:shape/border width/1px}",
