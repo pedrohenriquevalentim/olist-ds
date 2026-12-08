@@ -1,23 +1,25 @@
 {
   "name": "Button",
-  "purpose": "Ação primária de interação — dispara uma operação com efeito colateral (salvar, confirmar, navegar com ação associada, excluir).",
+  "purpose": "Ação de interação — dispara uma operação com efeito colateral (salvar, confirmar, navegar com ação associada, excluir).",
   "useWhen": [
-    "Disparar uma operação que muda estado (salvar, confirmar, enviar, deletar)",
-    "Ação principal, secundária ou terciária dentro de formulário, modal ou toolbar"
+    "Disparar uma operação que muda estado (salvar, confirmar, enviar)",
+    "Ação principal, secundária ou terciária dentro de formulário, modal ou toolbar",
+    "Ação destrutiva (excluir, remover) — usar intent=\"danger\""
   ],
   "doNotUseWhen": [
-    "Navegação pura sem efeito colateral — usar link/Anchor semântico",
-    "Seleção entre opções mutuamente exclusivas — usar Segmented Buttons ou Radio",
-    "Alternância de estado binário persistente — usar Checkbox ou Chip"
+    "Navegação pura sem efeito colateral — usar Link",
+    "Seleção entre opções mutuamente exclusivas — usar Segmented Button ou Radio Button",
+    "Alternância de estado binário persistente — usar Checkbox, Toggle ou Chip",
+    "Ação cujo ícone basta para ser compreendida — usar ButtonIcon"
   ],
-  "pairsWith": ["Icon"],
-  "note": "leadIcon e actionIcon aceitam qualquer ReactNode, mas devem receber o Icon com color=\"currentColor\" para herdar a cor em todos os estados.",
+  "pairsWith": ["Icon", "ButtonIcon", "Link"],
+  "note": "variant define a hierarquia (primary, secondary, tertiary) e intent define o significado (default, danger). Ação destrutiva usa intent=\"danger\", nunca uma variant própria. Tamanhos: big 40px, medium 36px, small 32px. leadIcon e actionIcon aceitam qualquer ReactNode e herdam a cor por currentColor.",
   "variants": ["primary", "secondary", "tertiary"],
-  "states": ["enabled", "hover", "pressed", "disabled"],
+  "states": ["enabled", "hover", "pressed", "disabled", "focused"],
   "slots": ["leadIcon", "actionIcon", "label", "children"],
   "tokens": {
-    "new": ["button-color-primary-*", "button-color-secondary-*", "button-color-tertiary-*", "button-font-font-color-*", "button-border-*", "button-size-height", "button-spacing-*"],
-    "existing": ["focus-border-color-default", "focus-border-width-default", "font-family-jakarta", "shape-size-x2-16px", "effects-distance-2px"]
+    "new": ["button-color-*-danger-*", "button-font-font-color-*-danger-*", "button-border-color-secondary-danger-*"],
+    "existing": ["button-color-primary-*", "button-color-secondary-*", "button-color-tertiary-*", "button-font-font-color-*", "button-border-*", "button-size-height", "button-size-height-medium", "button-size-height-small", "button-spacing-*", "button-border-radius-pill", "focus-border-color-default", "focus-border-width-default", "font-family-jakarta"]
   },
   "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "470:12997", "componentKey": "7eeea8fba59887a3a224468fe8059d490733579e" }
 }

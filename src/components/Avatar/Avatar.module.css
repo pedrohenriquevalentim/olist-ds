@@ -1,0 +1,50 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Base
+   ============================ */
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--avatar-spacing-gap);
+  padding: var(--avatar-spacing-padding);
+  font-family: var(--font-family-jakarta);
+  font-feature-settings: 'ss03' 1;
+}
+
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--avatar-size-height);
+  height: var(--avatar-size-height);
+  overflow: hidden;
+  border-radius: var(--avatar-border-radius-pill);
+  background-color: var(--avatar-color-bg);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initials {
+  font-family: var(--font-family-jakarta);
+  font-size: var(--globals-font-size-label);
+  font-weight: var(--globals-font-weight-label);
+  line-height: var(--globals-font-line-height-label);
+  color: var(--avatar-font-color-in-circle);
+  user-select: none;
+}
+
+.name {
+  font-family: var(--font-family-jakarta);
+  font-size: var(--globals-font-size-label);
+  font-weight: var(--globals-font-weight-label);
+  line-height: var(--globals-font-line-height-label);
+  color: var(--avatar-font-color-name);
+}

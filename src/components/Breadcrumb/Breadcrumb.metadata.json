@@ -1,0 +1,21 @@
+{
+  "name": "Breadcrumb",
+  "purpose": "Trilha de navegação que mostra onde o usuário está na hierarquia do produto e permite voltar a qualquer nível anterior. A última entrada é a página atual.",
+  "useWhen": ["Páginas aninhadas dentro de uma hierarquia, no cabeçalho da página", "Ajudar o usuário a se localizar e a voltar a níveis anteriores sem depender do botão voltar do navegador"],
+  "doNotUseWhen": [
+    "Fluxos lineares com etapas — usar Stepper",
+    "Navegação principal do produto — usar MenuGlobal",
+    "Páginas de primeiro nível sem hierarquia — não exibir breadcrumb",
+    "Link isolado de 'voltar' ou navegação inline em texto — usar Link"
+  ],
+  "pairsWith": ["Link", "ButtonIcon", "MenuGlobal"],
+  "note": "A página atual não é clicável e vem com aria-current=\"page\". Os separadores (chevron) são decorativos e ficam com aria-hidden. O item inicial é um ButtonIcon (home) tertiary/big. O token breadcrumb-shape-color-current colore o chevron separador, apesar do nome. Os níveis anteriores reaproveitam a cor do Link (enabled/hover/pressed).",
+  "variants": ["level=1", "level=2", "level=3", "level=4", "level=5"],
+  "states": ["enabled", "hover", "pressed", "focus"],
+  "slots": ["homeIcon", "items"],
+  "tokens": {
+    "new": [],
+    "existing": ["breadcrumb-*", "focus-border-color-default", "focus-border-width-default", "font-family-jakarta"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "7990:9127", "componentKey": "6549e468d12c266059eee2b1bc52eb8602b7d20c" }
+}

@@ -58,6 +58,44 @@ describe('ButtonIcon', () => {
     });
   });
 
+  describe('Intent', () => {
+    it('não aplica a classe "danger" por padrão', () => {
+      render(<ButtonIcon icon={IconMock} aria-label="Excluir" />);
+      expect(screen.getByRole('button').classList.contains('danger')).toBe(false);
+    });
+
+    it('aplica a classe "danger" quando intent="danger"', () => {
+      render(<ButtonIcon icon={IconMock} aria-label="Excluir" intent="danger" />);
+      expect(screen.getByRole('button').classList.contains('danger')).toBe(true);
+    });
+  });
+
+  describe('Tamanhos', () => {
+    it('usa o tamanho big por padrão (sem classe de tamanho adicional)', () => {
+      render(<ButtonIcon icon={IconMock} aria-label="Ação" />);
+      const btn = screen.getByRole('button');
+      expect(btn.classList.contains('medium')).toBe(false);
+      expect(btn.classList.contains('small')).toBe(false);
+    });
+
+    it('aplica a classe "medium" quando size="medium"', () => {
+      render(<ButtonIcon icon={IconMock} aria-label="Ação" size="medium" />);
+      expect(screen.getByRole('button').classList.contains('medium')).toBe(true);
+    });
+
+    it('aplica a classe "small" quando size="small"', () => {
+      render(<ButtonIcon icon={IconMock} aria-label="Ação" size="small" />);
+      expect(screen.getByRole('button').classList.contains('small')).toBe(true);
+    });
+  });
+
+  describe('Tipo do botão', () => {
+    it('usa type="button" por padrão para evitar submit acidental', () => {
+      render(<ButtonIcon icon={IconMock} aria-label="Ação" />);
+      expect(screen.getByRole('button').getAttribute('type')).toBe('button');
+    });
+  });
+
   describe('Estado desabilitado', () => {
     it('renderiza com atributo disabled quando disabled=true', () => {
       render(<ButtonIcon icon={IconMock} aria-label="Desabilitado" disabled />);

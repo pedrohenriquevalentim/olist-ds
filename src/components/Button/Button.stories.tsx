@@ -30,6 +30,14 @@ const meta: Meta<typeof Button> = {
         defaultValue: { summary: 'primary' },
       },
     },
+    intent: {
+      control: 'select',
+      options: ['default', 'danger'],
+      description: 'Define o significado da ação. Use `danger` para ações destrutivas (excluir, remover).',
+      table: {
+        defaultValue: { summary: 'default' },
+      },
+    },
     size: {
       control: 'select',
       options: ['big', 'medium', 'small'],
@@ -101,7 +109,28 @@ export const Tamanhos: Story = {
   ),
   parameters: {
     layout: 'padded',
-    docs: { description: { story: 'Comparação dos três tamanhos (big 48px, medium 40px, small 32px) nas variantes primary, secondary e tertiary.' } },
+    docs: { description: { story: 'Comparação dos três tamanhos (big 40px, medium 36px, small 32px) nas variantes primary, secondary e tertiary.' } },
+  },
+};
+
+export const Intent: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+      {(['primary', 'secondary', 'tertiary'] as const).map((variant) => (
+        <div key={variant} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ fontSize: '12px', color: '#8f8d85', width: '72px', fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+            {variant}
+          </span>
+          <Button variant={variant} intent="danger" label="Excluir" leadIcon={<Icon name="cancel" size={16} color="currentColor" />} />
+          <Button variant={variant} intent="danger" label="Excluir" />
+          <Button variant={variant} intent="danger" label="Excluir" disabled />
+        </div>
+      ))}
+    </div>
+  ),
+  parameters: {
+    layout: 'padded',
+    docs: { description: { story: 'Intent `danger` para ações destrutivas, em cada variante, nos estados habilitado, com ícone e desabilitado. A hierarquia continua definida por `variant`.' } },
   },
 };
 
@@ -159,7 +188,7 @@ const TOKENS = [
   { n: 1, category: 'background', token: '--button-color-primary-enabled',           value: '--color-background-enabled-full-brand' },
   { n: 2, category: 'text',       token: '--button-font-font-color-primary-enabled',  value: '--color-text-enabled-on-brand'         },
   { n: 3, category: 'shape',      token: '--button-border-radius-pill',               value: '--shape-border-radius-pill-9999px'     },
-  { n: 4, category: 'spacing',    token: '--button-size-height',                      value: '--shape-size-x6-48px'                  },
+  { n: 4, category: 'spacing',    token: '--button-size-height',                      value: '--shape-size-x5-40px'                  },
   { n: 5, category: 'spacing',    token: '--button-spacing-padding',                  value: '--shape-spacing-x2-16px'               },
   { n: 6, category: 'spacing',    token: '--button-spacing-gap',                      value: '--shape-spacing-x1-8px'                },
   { n: 7, category: 'typography', token: '--button-font-size',                        value: '--font-size-x175-14px'                 },

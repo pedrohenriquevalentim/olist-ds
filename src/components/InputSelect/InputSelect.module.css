@@ -168,6 +168,7 @@
 }
 
 .chip {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: var(--chip-spacing-gap);
@@ -191,6 +192,7 @@
 }
 
 .chipRemove {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -283,6 +285,7 @@
 /* ── Listbox ─────────────────────────────────────────────────────────────── */
 
 .listbox {
+  box-sizing: border-box;
   list-style: none;
   margin: 0;
   padding: var(--list-spacing-padding);
@@ -296,6 +299,7 @@
 /* ── Item da lista ───────────────────────────────────────────────────────── */
 
 .listItem {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;

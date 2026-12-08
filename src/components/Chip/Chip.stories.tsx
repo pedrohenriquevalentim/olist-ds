@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import React, { useState } from 'react';
 import { Chip } from './Chip';
+import { Icon } from '../Icon';
 
 const meta: Meta<typeof Chip> = {
   title: 'Components/Display & Feedback/Chip',
@@ -24,6 +25,23 @@ const meta: Meta<typeof Chip> = {
     isDisabled: {
       control: 'boolean',
       description: 'Desabilita o chip, impedindo interações.',
+      table: {
+        defaultValue: { summary: 'false' },
+      },
+    },
+    icon: {
+      control: false,
+      description:
+        'Ícone (ReactNode) exibido quando o chip NÃO está selecionado, por exemplo o ícone de filtro. Opcional.',
+    },
+    selectedIcon: {
+      control: false,
+      description: 'Ícone (ReactNode) exibido quando o chip está selecionado. Padrão: check. Opcional.',
+    },
+    reserveIconSpace: {
+      control: 'boolean',
+      description:
+        'Reserva o espaço do ícone mesmo quando desmarcado, para que alternar a seleção não mude a largura do chip nem desloque o texto.',
       table: {
         defaultValue: { summary: 'false' },
       },
@@ -93,6 +111,51 @@ export const GrupoDeFiltros: Story = {
     docs: {
       description: {
         story: 'Caso de uso típico: grupo de chips para seleção múltipla de filtros.',
+      },
+    },
+  },
+};
+
+export const FiltroComIcone: Story = {
+  name: 'Filtro com ícone quando desmarcado',
+  render: () => {
+    const [selecionado, setSelecionado] = useState(false);
+    return (
+      <Chip
+        label="Filtros"
+        icon={<Icon name="filter" size={16} />}
+        isSelected={selecionado}
+        onChange={setSelecionado}
+      />
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'O ícone de filtro aparece desmarcado e é trocado pelo check ao selecionar (ou por `selectedIcon`). A largura do chip não muda.',
+      },
+    },
+  },
+};
+
+export const EspacoReservado: Story = {
+  name: 'Espaço do ícone reservado',
+  render: () => {
+    const [selecionado, setSelecionado] = useState(false);
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', alignItems: 'flex-start' }}>
+        <Chip label="Com reserva" reserveIconSpace isSelected={selecionado} onChange={setSelecionado} />
+        <Chip label="Sem reserva (a largura muda)" isSelected={selecionado} onChange={setSelecionado} />
+      </div>
+    );
+  },
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        story:
+          'Com `reserveIconSpace` o slot do ícone fica reservado ao desmarcar: largura e posição do texto permanecem iguais.',
       },
     },
   },

@@ -1,0 +1,78 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as StepperStories from './Stepper.stories';
+
+<Meta of={StepperStories} />
+
+# Stepper
+
+Indica o progresso em um fluxo de várias etapas, mostrando a etapa atual, as concluídas e as seguintes. Use em cadastros e fluxos sequenciais com 3 ou mais etapas.
+
+## Import
+
+```tsx
+import { Stepper } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Stepper
+  aria-label="Progresso do cadastro"
+  currentStep={1}
+  steps={[
+    { title: 'Dados da loja' },
+    { title: 'Endereço' },
+    { title: 'Pagamento' },
+  ]}
+/>
+```
+
+## Playground
+
+<Canvas of={StepperStories.Default} />
+<Controls of={StepperStories.Default} />
+
+## Orientação
+
+Horizontal por padrão. Use `orientation="vertical"` em telas estreitas ou quando as etapas têm descrição longa.
+
+<Canvas of={StepperStories.Vertical} />
+
+## Com descrição
+
+<Canvas of={StepperStories.ComDescricao} />
+<Canvas of={StepperStories.VerticalComDescricao} />
+
+## Com ícone
+
+Cada etapa aceita `icon` (ReactNode, 16px) à esquerda do título; a cor vem do token de ícone padrão. O check das etapas concluídas usa o glifo `check` do componente Icon.
+
+<Canvas of={StepperStories.ComIcone} />
+
+## Navegável
+
+Com `onStepClick`, apenas as etapas concluídas viram botões, com o rótulo "Ir para a etapa N: título". Etapas atual e próximas não são clicáveis.
+
+<Canvas of={StepperStories.Navegavel} />
+
+## Estados
+
+O estado de cada etapa é derivado de `currentStep`: índices menores são concluídos (ícone de check), o igual é a etapa atual e os maiores são próximos.
+
+## Quando não usar
+
+- Seções que o usuário alterna livremente: use Tabs.
+- Conteúdo que expande e recolhe: use Accordion.
+- Progresso de carregamento ou tarefa contínua: use Progress Bar.
+
+## Acessibilidade
+
+- Renderizado como `ol` com `li` por etapa; informe `aria-label` na lista.
+- A etapa atual recebe `aria-current="step"`.
+- Texto visualmente oculto "concluída" e "atual" complementa o estado, que nunca depende só de cor ou número.
+- Com `onStepClick`, as etapas concluídas são `button` acionados por `Enter` e `Space`, com foco visível.
+- Se o título não for texto simples, o rótulo do botão fica apenas "Ir para a etapa N".
+
+## Props
+
+<ArgTypes of={StepperStories} />

@@ -1,0 +1,217 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Wrapper
+   ============================ */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--shape-spacing-x1-8px);
+  width: 100%;
+  min-width: var(--input-base-size-min-width);
+}
+
+/* ============================
+   Linha do label
+   ============================ */
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--text-label-gap);
+  height: var(--text-label-height);
+}
+
+.label {
+  display: block;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  color: var(--text-label-color-enabled);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-feature-settings: 'ss03' 1;
+}
+
+.wrapper[data-state='disabled'] .label {
+  color: var(--text-label-color-disabled);
+}
+
+.tooltipWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--shape-size-x2-16px);
+  height: var(--shape-size-x2-16px);
+  flex-shrink: 0;
+  color: var(--input-base-shape-color-enabled);
+  cursor: default;
+}
+
+.wrapper[data-state='disabled'] .tooltipWrapper {
+  color: var(--input-base-shape-color-disabled);
+}
+
+/* ============================
+   Campo (dropzone + remover)
+   ============================ */
+
+.field {
+  position: relative;
+  width: 100%;
+}
+
+.dropzone {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--input-base-spacing-gap);
+  width: 100%;
+  height: var(--input-file-height);
+  padding: var(--input-base-spacing-padding);
+  border-radius: var(--input-base-border-radius-default);
+  border: var(--input-base-border-width-enabled) dashed var(--input-base-border-color-enabled);
+  background-color: var(--input-base-color-enabled);
+  color: var(--input-base-font-color-enabled);
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.dropzone:hover {
+  border-color: var(--input-base-border-color-hover);
+  background-color: var(--input-base-color-hover);
+  color: var(--input-base-font-color-hover);
+}
+
+.dropzone:active,
+.dropzone[data-dragging] {
+  box-shadow: inset 0 0 0 calc(var(--input-base-border-width-pressed) - var(--input-base-border-width-enabled)) var(--input-base-border-color-pressed);
+  border-color: var(--input-base-border-color-pressed);
+  background-color: var(--input-base-color-pressed);
+  color: var(--input-base-font-color-pressed);
+}
+
+.dropzone:focus-visible {
+  box-shadow: inset 0 0 0 calc(var(--input-base-border-width-focused) - var(--input-base-border-width-enabled)) var(--input-base-border-color-focused);
+  border-color: var(--input-base-border-color-focused);
+  background-color: var(--input-base-color-focused);
+  color: var(--input-base-font-color-focused);
+}
+
+/* Filled */
+.wrapper[data-state='filled'] .dropzone:not(:hover):not(:active):not(:focus-visible):not([data-dragging]) {
+  border-color: var(--input-base-border-color-filled);
+  background-color: var(--input-base-color-filled);
+  color: var(--input-base-font-color-filled);
+}
+
+/* Error */
+.wrapper[data-state='error'] .dropzone {
+  border-color: var(--input-base-border-color-error);
+  background-color: var(--input-base-color-error);
+  color: var(--input-base-font-color-error);
+}
+
+/* Disabled */
+.wrapper[data-state='disabled'] .dropzone {
+  border-color: var(--input-base-border-color-disabled);
+  background-color: var(--input-base-color-disabled);
+  color: var(--input-base-font-color-disabled);
+  cursor: not-allowed;
+}
+
+/* ============================
+   Ícone e texto (cor via currentColor)
+   ============================ */
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--shape-size-x2-16px);
+  height: var(--shape-size-x2-16px);
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.text {
+  min-width: 0;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-placeholder-text-font-size);
+  /* Fallback 400 por bug de referência circular em --font-weight-regular no gerador de tokens */
+  font-weight: var(--text-placeholder-text-font-weight, 400);
+  line-height: var(--text-placeholder-text-line-height);
+  color: currentColor;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+}
+
+/* ============================
+   Botão de remover
+   ============================ */
+
+.remove {
+  position: absolute;
+  top: 50%;
+  right: var(--input-base-spacing-button-padding);
+  transform: translateY(-50%);
+  display: inline-flex;
+}
+
+/* ============================
+   Input nativo oculto
+   ============================ */
+
+.nativeInput,
+.visuallyHidden {
+  box-sizing: border-box;
+  position: absolute;
+  width: var(--shape-border-width-x1-1px);
+  height: var(--shape-border-width-x1-1px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================
+   Texto de apoio
+   ============================ */
+
+.supportText {
+  margin: 0;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-support-text-font-size);
+  /* Fallback 400 por bug de referência circular em --font-weight-regular no gerador de tokens */
+  font-weight: var(--text-support-text-font-weight, 400);
+  line-height: var(--text-support-text-line-height);
+  color: var(--text-support-text-color-enabled);
+  font-feature-settings: 'ss03' 1;
+}
+
+.wrapper[data-state='error'] .supportText {
+  color: var(--text-support-text-color-error);
+}
+
+.wrapper[data-state='disabled'] .supportText {
+  color: var(--text-support-text-color-disabled);
+}

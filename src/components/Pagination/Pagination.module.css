@@ -1,0 +1,116 @@
+@import '../../generated/variables.css';
+
+.pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--shape-spacing-x1-8px);
+  font-family: var(--font-family-jakarta), sans-serif;
+}
+
+/* ── Indicador ───────────────────────────────────────────────────────────── */
+
+.indicator {
+  color: var(--paginator-page-item-font-color-enabled);
+  font-size: var(--paginator-page-item-font-size);
+  font-weight: var(--paginator-page-item-font-weight);
+  line-height: var(--paginator-page-item-font-line-height);
+  white-space: nowrap;
+}
+
+/* ── Controle (anterior, números, próximo) ───────────────────────────────── */
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--paginator-control-size-height);
+  padding: var(--paginator-control-spacing-padding);
+  border: var(--shape-border-width-x1-1px) solid var(--color-border-enabled-neutral);
+  border-radius: var(--paginator-control-border-radius-default);
+}
+
+/* ── Item (botão de página, anterior, próximo, reticências) ──────────────── */
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--paginator-page-item-size-height);
+  height: var(--paginator-page-item-size-height);
+  margin: 0;
+  padding-inline: var(--shape-spacing-x05-4px);
+  border: 0;
+  border-radius: var(--paginator-page-item-border-radius-default);
+  background-color: var(--paginator-page-item-color-enabled);
+  color: var(--paginator-page-item-font-color-enabled);
+  font-family: inherit;
+  font-size: var(--paginator-page-item-font-size);
+  font-weight: var(--paginator-page-item-font-weight);
+  line-height: var(--paginator-page-item-font-line-height);
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+  cursor: pointer;
+  outline: none;
+}
+
+.item:hover:not(:disabled):not(.dots) {
+  background-color: var(--paginator-page-item-color-hover);
+  color: var(--paginator-page-item-font-color-hover);
+}
+
+.item:active:not(:disabled):not(.dots) {
+  background-color: var(--paginator-page-item-color-pressed);
+  color: var(--paginator-page-item-font-color-pressed);
+}
+
+.itemSelected,
+.itemSelected:hover:not(:disabled),
+.itemSelected:active:not(:disabled) {
+  background-color: var(--paginator-page-item-color-selected);
+  color: var(--paginator-page-item-font-color-selected);
+}
+
+.item:focus-visible {
+  outline: var(--focus-border-width-default) solid var(--focus-border-color-default);
+}
+
+.item:disabled {
+  background-color: var(--paginator-page-item-color-disabled);
+  color: var(--paginator-page-item-font-color-disabled);
+  cursor: not-allowed;
+}
+
+.dots {
+  cursor: default;
+  user-select: none;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--shape-size-x2-16px);
+  height: var(--shape-size-x2-16px);
+  color: currentColor;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Seletor "Escolher página" ───────────────────────────────────────────── */
+
+.select {
+  width: var(--paginator-select-size-width);
+}
+
+.select > div {
+  display: block;
+}
+
+.select button[role='combobox'] {
+  width: 100%;
+}

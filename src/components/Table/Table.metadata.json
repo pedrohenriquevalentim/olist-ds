@@ -1,0 +1,16 @@
+{
+  "name": "Table",
+  "purpose": "Tabela de dados com cabeçalho, linhas e células, ordenação por coluna, seleção controlada e barra de ações em lote.",
+  "useWhen": ["Listar registros comparáveis em colunas (pedidos, produtos, clientes)", "Ordenar e selecionar várias linhas para agir em lote"],
+  "doNotUseWhen": ["Poucos itens simples sem colunas — usar List", "Dados de resumo ou comparação visual — usar Chart ou KPI Strip", "Layout de formulário — usar os inputs diretamente"],
+  "pairsWith": ["Checkbox", "Pagination", "Button", "Badge", "InputSearch"],
+  "note": "Primeira versão cobre table, row, cell e head, com ordenação, seleção controlada, barra de ações em lote e tamanhos de linha 32/36/40 (small, medium, big). Ficam de fora toolbar, status pill, gerenciador de colunas e estado de carregamento. Usa <table> semântico, aria-sort no cabeçalho e aria-selected na linha.",
+  "variants": ["small", "medium", "big"],
+  "states": ["enabled", "hover", "selected", "sorted"],
+  "slots": ["head", "rows", "cell", "bulkActions"],
+  "tokens": {
+    "new": [],
+    "existing": ["table-*", "checkbox-*", "text-paragraph-*"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "11949:5837", "componentKey": "12ba612d280690ef4136a91d3396da8decc1c42f" }
+}

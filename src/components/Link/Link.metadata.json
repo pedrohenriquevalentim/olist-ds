@@ -1,0 +1,31 @@
+{
+  "name": "Link",
+  "purpose": "Navegação para outra página ou âncora, sem efeito colateral. Renderiza um <a> com href.",
+  "useWhen": [
+    "Levar a pessoa para outra tela, seção ou recurso externo",
+    "Referência inline dentro de parágrafo ou texto de apoio (variant=\"paragraph\" ou \"description\")",
+    "Navegação perigosa ou irreversível — usar intent=\"danger\""
+  ],
+  "doNotUseWhen": ["Disparar uma operação que muda estado — usar Button", "Ação de destaque visual na tela — usar Button tertiary"],
+  "pairsWith": ["Icon", "Button", "Breadcrumb"],
+  "note": "variant define o tamanho do texto: paragraph 16/24 e description 14/24. Estado disabled usa aria-disabled e remove o href, porque <a> não tem disabled nativo. Não usar a prop type, que é atributo nativo de <a>.",
+  "variants": ["paragraph", "description"],
+  "states": ["enabled", "hover", "pressed", "disabled", "focused"],
+  "slots": ["children", "leadIcon", "actionIcon"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "link-font-font-color-*",
+      "link-font-font-size-paragraph",
+      "link-font-font-size-description",
+      "link-font-weight",
+      "link-font-line-height",
+      "link-spacing-gap",
+      "link-shape-color-*",
+      "focus-border-color-default",
+      "focus-border-width-default",
+      "font-family-jakarta"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "6819:7742", "componentKey": "3923b840597be703e95d1b0cf7075b2cb087177f" }
+}

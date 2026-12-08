@@ -140,4 +140,55 @@ describe('Chip', () => {
       expect(screen.getByRole('checkbox')).toBeDisabled();
     });
   });
+
+  describe('Ícones opcionais e espaço reservado', () => {
+    it('exibe o ícone personalizado quando não selecionado', () => {
+      render(<Chip label="Filtro" icon={<svg data-testid="icone-filtro" />} />);
+      expect(screen.getByTestId('icone-filtro')).toBeInTheDocument();
+    });
+
+    it('troca para o ícone de seleção padrão (check) ao selecionar, ocultando o ícone de filtro', () => {
+      const { container } = render(
+        <Chip label="Filtro" isSelected icon={<svg data-testid="icone-filtro" />} />
+      );
+      expect(screen.queryByTestId('icone-filtro')).not.toBeInTheDocument();
+      expect(container.querySelector('svg')).toBeInTheDocument();
+    });
+
+    it('usa selectedIcon quando selecionado', () => {
+      render(<Chip label="Filtro" isSelected selectedIcon={<svg data-testid="icone-sel" />} />);
+      expect(screen.getByTestId('icone-sel')).toBeInTheDocument();
+    });
+
+    it('não exibe selectedIcon quando não selecionado', () => {
+      render(<Chip label="Filtro" selectedIcon={<svg data-testid="icone-sel" />} />);
+      expect(screen.queryByTestId('icone-sel')).not.toBeInTheDocument();
+    });
+
+    it('reserveIconSpace renderiza o slot vazio quando desmarcado', () => {
+      const { container } = render(<Chip label="Filtro" reserveIconSpace />);
+      expect(container.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
+      expect(container.querySelector('svg')).not.toBeInTheDocument();
+      expect(screen.getByRole('checkbox')).toHaveAttribute('data-has-icon', 'true');
+    });
+
+    it('sem ícone nem reserva, o slot não existe quando desmarcado', () => {
+      const { container } = render(<Chip label="Filtro" />);
+      expect(container.querySelector('[aria-hidden="true"]')).not.toBeInTheDocument();
+      expect(screen.getByRole('checkbox')).not.toHaveAttribute('data-has-icon');
+    });
+
+    it('mantém o mesmo número de elementos ao alternar com reserveIconSpace', () => {
+      const { rerender } = render(<Chip label="Filtro" reserveIconSpace />);
+      const antes = screen.getByRole('checkbox').children.length;
+      rerender(<Chip label="Filtro" reserveIconSpace isSelected />);
+      expect(screen.getByRole('checkbox').children.length).toBe(antes);
+    });
+
+    it('renderiza o ícone mesmo quando desabilitado e selecionado', () => {
+      const { container } = render(<Chip label="Filtro" isSelected isDisabled />);
+      expect(container.querySelector('svg')).toBeInTheDocument();
+      expect(screen.getByRole('checkbox')).toBeDisabled();
+    });
+  });
 });

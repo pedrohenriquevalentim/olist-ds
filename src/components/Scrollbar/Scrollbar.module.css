@@ -1,0 +1,49 @@
+@import '../../generated/variables.css';
+
+/* Fallback (Firefox): scrollbar-width não aceita tokens de medida, então usa o valor thin. */
+.scrollbar {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-color-enabled) var(--scrollbar-color-background);
+}
+
+.vertical {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.both {
+  overflow: auto;
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: var(--scrollbar-size-width);
+  height: var(--scrollbar-size-width);
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background-color: var(--scrollbar-color-background);
+  border-radius: var(--scrollbar-border-radius-default);
+}
+
+.scrollbar::-webkit-scrollbar-corner {
+  background-color: var(--scrollbar-color-background);
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-color-enabled);
+  border-radius: var(--scrollbar-border-radius-default);
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-color-hover);
+}
+
+.scrollbar::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-color-pressed);
+}

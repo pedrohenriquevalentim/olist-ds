@@ -1,0 +1,86 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as ListStories from './List.stories';
+
+<Meta of={ListStories} />
+
+# List
+
+Lista de opções em popover, base de seleção do InputSelect, do Dropdown e do Context Switch. Suporta seleção única, múltipla e autocomplete, com ícone e descrição por item.
+
+A abertura, o foco e o fechamento são do componente pai. `List` renderiza `role="listbox"` e itens `role="option"` com `aria-selected`.
+
+## Import
+
+```tsx
+import { List, ListItem } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const [valor, setValor] = useState('produtos');
+
+<List
+  aria-label="Módulos"
+  items={[
+    { value: 'pedidos', label: 'Pedidos' },
+    { value: 'produtos', label: 'Produtos', description: 'Catálogo' },
+  ]}
+  value={valor}
+  onChange={setValor}
+/>
+
+{/* Múltipla: value e onChange passam a usar string[] */}
+<List aria-label="Módulos" multiple items={itens} value={lista} onChange={setLista} />
+```
+
+## Playground
+
+<Canvas of={ListStories.Playground} />
+<Controls of={ListStories.Playground} />
+
+## Seleção única
+
+<Canvas of={ListStories.Simples} />
+
+## Com ícone
+
+Ícones são `ReactNode`; a cor vem do texto do item via `currentColor`.
+
+<Canvas of={ListStories.ComIcone} />
+
+## Com descrição
+
+Itens com descrição passam de 40px para 48px.
+
+<Canvas of={ListStories.ComDescricao} />
+
+## Seleção múltipla
+
+Cada item exibe o Checkbox do DS (fora do tab order, sem foco duplo).
+
+<Canvas of={ListStories.Multipla} />
+
+## Autocomplete
+
+O pai filtra os `items`; a lista não faz busca. Mantenha o foco no campo e passe `activeIndex` para destacar o item ativo.
+
+<Canvas of={ListStories.Autocomplete} />
+
+## Rolagem
+
+Use `maxVisibleItems` para definir quantos itens aparecem antes da rolagem (padrão 10).
+
+<Canvas of={ListStories.Rolagem} />
+
+## Desabilitado
+
+<Canvas of={ListStories.Desabilitado} />
+
+## Teclado
+
+Sem `activeIndex`, a lista recebe foco: `ArrowUp`/`ArrowDown` navegam (pulando desabilitados), `Home`/`End` vão às pontas e `Enter` seleciona. `Escape` e `Space` ficam com o gatilho do pai.
+
+## Props
+
+<ArgTypes of={ListStories} />

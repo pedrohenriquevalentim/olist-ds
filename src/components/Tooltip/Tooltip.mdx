@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as TooltipStories from './Tooltip.stories';
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+Dica curta que aparece ao passar o mouse ou focar um elemento, explicando um ícone ou termo. A seta aponta para o elemento de origem.
+
+## Import
+
+```tsx
+import { Tooltip } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Tooltip content="Excluir item" placement="top">
+  <ButtonIcon aria-label="Excluir" icon={<Icon name="trash" />} />
+</Tooltip>
+```
+
+## Playground
+
+<Canvas of={TooltipStories.Playground} />
+<Controls of={TooltipStories.Playground} />
+
+## Posições
+
+`placement` define de que lado do gatilho o balão aparece (`top`, `bottom`, `left` ou `right`). A seta fica na borda do balão voltada ao gatilho.
+
+<Canvas of={TooltipStories.Posicoes} />
+
+## Com ícone de ajuda
+
+<Canvas of={TooltipStories.ComIconeDeAjuda} />
+
+## Controlado
+
+Use `open` e `onOpenChange` para controlar a visibilidade. Sem `open`, o componente é não controlado (`defaultOpen` define o início).
+
+<Canvas of={TooltipStories.Controlado} />
+
+## Acessibilidade
+
+- O balão tem `role="tooltip"` e `id` (por `useId`, ou a prop `id`).
+- Quando o filho é um elemento React, ele é clonado e recebe `aria-describedby` (mesclado com o existente) enquanto o balão está aberto. Para texto, o wrapper vira focável (`tabIndex=0`).
+- Abre no hover e no foco; fecha ao sair, no blur e com `Escape`. No touch, abre ao focar/tocar.
+- O balão tem `pointer-events: none`: não use conteúdo interativo (use um popover).
+
+## Props
+
+<ArgTypes of={TooltipStories} />

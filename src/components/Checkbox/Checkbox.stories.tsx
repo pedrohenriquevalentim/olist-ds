@@ -29,6 +29,13 @@ const meta: Meta<typeof Checkbox> = {
         'Estado indeterminado (parcialmente selecionado). Define `input.indeterminate = true` e `aria-checked="mixed"` para leitores de tela.',
       table: { defaultValue: { summary: 'false' } },
     },
+    size: {
+      control: 'select',
+      options: ['small', 'medium', 'big'],
+      description:
+        'Altura da área clicável: small 32px, medium 36px, big 40px. A caixa visual continua com 16px.',
+      table: { defaultValue: { summary: 'small' } },
+    },
     disabled: {
       control: 'boolean',
       description: 'Desabilita o checkbox, bloqueando interações e alterando a aparência visual.',
@@ -74,6 +81,17 @@ export const Estados: Story = {
       </div>
     );
   },
+  parameters: { layout: 'padded' },
+};
+
+export const Tamanhos: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+      <Checkbox size="small" label="Small — 32px" />
+      <Checkbox size="medium" label="Medium — 36px" />
+      <Checkbox size="big" label="Big — 40px" />
+    </div>
+  ),
   parameters: { layout: 'padded' },
 };
 

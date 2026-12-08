@@ -1,0 +1,29 @@
+{
+  "name": "ProductSwitch",
+  "purpose": "Seletor de produto do menu global. Mostra o produto Olist em uso e, ao ser acionado, abre o Product Launcher para trocar de produto ou conhecer os que ainda não foram ativados.",
+  "useWhen": ["Topo do menu global do ecossistema, para mostrar o produto em uso e trocar de produto", "Quando o usuário precisa descobrir produtos Olist ainda não contratados sem sair do menu"],
+  "doNotUseWhen": ["Trocar de empresa, loja ou conta — usar o Context Switch", "Navegar dentro de um produto — usar ItensMenuGlobal ou Tabs", "Escolher uma opção em formulário — usar InputSelect ou Dropdown"],
+  "pairsWith": ["MenuGlobal", "ItensMenuGlobal", "Badge", "Button"],
+  "note": "O launcher (painel de 360px com hero, tiles e linhas) e suas partes são bases do Figma, implementadas como sub-componentes internos. Modo compacto (40px, só o ícone) abre o launcher à direita; o expandido (232x52) abre abaixo. O hero (produto em uso) não é clicável; o tile troca de produto; \"Conhecer\" abre a página do produto em nova aba e mantém o launcher aberto. Todos os tokens product-switch-* e product-launcher-* já existem em variables.css.",
+  "variants": ["modo=expandido|compacto", "produto=erp|hub|pdv|conta|envios|ia|ecom|credito", "mostrarLegenda=true|false"],
+  "states": ["enabled", "hover", "pressed", "focused"],
+  "slots": ["produto (ícone)", "nome", "legenda"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "product-switch-*",
+      "product-launcher-*",
+      "color-background-*-product-*",
+      "color-border-*-product-*",
+      "color-text-selected-product-*",
+      "shadow-*-level-3",
+      "shadow-*-contact",
+      "focus-border-*",
+      "button-* (small, secondary)",
+      "text-label-*",
+      "text-caption-*",
+      "font-family-jakarta"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "12014:47391", "componentKey": "fa8572014d38eb2e6998c300f0069e7bc8f55c61" }
+}

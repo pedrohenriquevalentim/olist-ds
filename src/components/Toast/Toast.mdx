@@ -1,0 +1,72 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ToastStories from './Toast.stories';
+
+<Meta of={ToastStories} />
+
+# Toast
+
+Mensagem temporária que confirma o resultado de uma ação sem interromper o trabalho, como salvar, enviar ou falhar. Some sozinha ou pode ser fechada.
+
+## Import
+
+```tsx
+import { Toast } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Toast
+  intent="success"
+  title="Pedido salvo"
+  description="As alterações foram aplicadas."
+  duration={5000}
+  onClose={() => setAberto(false)}
+/>
+```
+
+<Canvas of={ToastStories.Sucesso} />
+
+## Intenções
+
+`neutral`, `informative`, `success`, `warning`, `error` e `loading`. Cada intenção tem ícone padrão próprio; `loading` usa um spinner circular que respeita `prefers-reduced-motion`.
+
+<Canvas of={ToastStories.Intencoes} />
+
+## Com ação
+
+Use `action={{ label, onClick }}` para uma ação rápida, como Desfazer. Também aceita um ReactNode.
+
+<Canvas of={ToastStories.ComAcao} />
+
+## Fechamento
+
+- O botão fechar só aparece se `onClose` for informado.
+- `duration` (ms, mínimo 5000) fecha o Toast chamando `onClose`. O tempo pausa no hover e no foco.
+- `loading` nunca fecha sozinho: substitua-o pelo resultado quando a ação terminar.
+- `Escape` com o foco dentro do Toast também chama `onClose`.
+
+## Quando usar
+
+- Confirmar que uma ação foi concluída ("Pedido salvo").
+- Avisar de falhas que não bloqueiam o fluxo.
+- Indicar uma ação em andamento (`loading`) e depois substituí-la pelo resultado.
+
+## Quando não usar
+
+- Erro de campo de formulário: use o texto de apoio do campo.
+- Decisão ou confirmação que exige resposta: use Alert Dialog.
+- Aviso persistente da tela: use Alert Bar.
+- Evento da central de notificações: use NotificationCard.
+
+## Acessibilidade
+
+- `role="status"` e `aria-live="polite"` nas intenções neutral, informative, success, warning e loading.
+- `role="alert"` e `aria-live="assertive"` em `error`.
+- O ícone é decorativo (`aria-hidden`).
+- O botão fechar tem `aria-label="Fechar notificação"` (personalizável em `closeLabel`).
+- Cor, borda e ícone vêm dos tokens `--toast-font-color-*` via `currentColor`.
+
+## Propriedades
+
+<Controls of={ToastStories.Neutro} />

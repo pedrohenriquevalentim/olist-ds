@@ -59,8 +59,8 @@ describe('Card', () => {
 
     it('não exibe caption quando captionText ausente mesmo com caption=true', () => {
       render(<Card caption captionText={undefined} />);
-      // Apenas título e subtítulo devem existir — sem elemento de caption
-      expect(screen.queryAllByRole('paragraph')).toHaveLength(2);
+      // Título agora é um heading; só o subtítulo permanece como parágrafo — sem elemento de caption
+      expect(screen.queryAllByRole('paragraph')).toHaveLength(1);
     });
   });
 
@@ -91,11 +91,12 @@ describe('Card', () => {
       expect(screen.getByAltText('Imagem do card')).toBeInTheDocument();
     });
 
-    it('marca área de mídia como aria-hidden', () => {
+    it('não marca a área de mídia como aria-hidden (alt é responsabilidade de quem passa a mídia)', () => {
       const { container } = render(
-        <Card media={<img src="test.jpg" alt="" />} />
+        <Card media={<img src="test.jpg" alt="Imagem do card" />} />
       );
-      expect(container.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
+      expect(container.querySelector('[aria-hidden="true"]')).not.toBeInTheDocument();
+      expect(screen.getByRole('img', { name: 'Imagem do card' })).toBeInTheDocument();
     });
   });
 
@@ -145,11 +146,23 @@ describe('Card', () => {
   });
 
   describe('Acessibilidade', () => {
-    it('área de mídia tem aria-hidden="true"', () => {
-      const { container } = render(
-        <Card media={<img src="x.jpg" alt="" />} />
-      );
-      expect(container.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
+    it('renderiza o título como h3 por padrão', () => {
+      render(<Card titleText="Título" />);
+      expect(screen.getByRole('heading', { level: 3, name: 'Título' })).toBeInTheDocument();
+    });
+
+    it.each([
+      ['h2', 2],
+      ['h3', 3],
+      ['h4', 4],
+    ] as const)('renderiza o título como %s quando titleAs="%s"', (tag, level) => {
+      render(<Card titleText="Título" titleAs={tag} />);
+      expect(screen.getByRole('heading', { level, name: 'Título' })).toBeInTheDocument();
+    });
+
+    it('mantém a classe de título independente do nível', () => {
+      render(<Card titleText="Título" titleAs="h2" />);
+      expect(screen.getByRole('heading', { name: 'Título' }).className).toMatch(/title/);
     });
 
     it('injeta ReactNode como media corretamente', () => {

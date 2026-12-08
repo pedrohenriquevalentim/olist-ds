@@ -1,0 +1,168 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Wrapper
+   ============================ */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--shape-spacing-x1-8px);
+  width: fit-content;
+}
+
+/* ============================
+   Linha do label
+   ============================ */
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--text-label-gap);
+  height: var(--text-label-height);
+}
+
+.label {
+  display: block;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  color: var(--text-label-color-enabled);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-feature-settings: 'ss03' 1;
+}
+
+.wrapper[data-state='disabled'] .label {
+  color: var(--text-label-color-disabled);
+}
+
+.tooltipWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--shape-size-x2-16px);
+  height: var(--shape-size-x2-16px);
+  flex-shrink: 0;
+  color: var(--input-base-shape-color-enabled);
+  cursor: default;
+}
+
+.wrapper[data-state='disabled'] .tooltipWrapper {
+  color: var(--input-base-shape-color-disabled);
+}
+
+/* ============================
+   Linha de caixas
+   ============================ */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--input-token-gap);
+}
+
+/* ============================
+   Caixa (um caractere)
+   ============================ */
+
+.box {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: var(--input-token-width);
+  height: var(--input-base-size-input-height);
+  margin: 0;
+  padding-block: var(--input-base-spacing-padding-y);
+  padding-inline: 0;
+  border-radius: var(--input-base-border-radius-default);
+  border: var(--input-base-border-width-enabled) solid var(--input-base-border-color-enabled);
+  background-color: var(--input-base-color-enabled);
+  outline: none;
+  text-align: center;
+  caret-color: transparent;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-placeholder-text-font-size);
+  /* Fallback 400 por bug de referência circular em --font-weight-regular no gerador de tokens */
+  font-weight: var(--text-placeholder-text-font-weight, 400);
+  line-height: var(--text-placeholder-text-line-height);
+  color: var(--input-base-font-color-filled);
+  font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.box:hover:not(:disabled) {
+  border-color: var(--input-base-border-color-hover);
+  background-color: var(--input-base-color-hover);
+}
+
+.box:active:not(:disabled) {
+  box-shadow: inset 0 0 0 calc(var(--input-base-border-width-pressed) - var(--input-base-border-width-enabled)) var(--input-base-border-color-pressed);
+  border-color: var(--input-base-border-color-pressed);
+  background-color: var(--input-base-color-pressed);
+}
+
+.box:focus:not(:disabled) {
+  box-shadow: inset 0 0 0 calc(var(--input-base-border-width-focused) - var(--input-base-border-width-enabled)) var(--input-base-border-color-focused);
+  border-color: var(--input-base-border-color-focused);
+  background-color: var(--input-base-color-focused);
+  color: var(--input-base-font-color-focused);
+}
+
+/* Filled — caixa com caractere */
+.box[data-filled='true']:not(:focus):not(:hover):not(:disabled) {
+  border-color: var(--input-base-border-color-filled);
+  background-color: var(--input-base-color-filled);
+}
+
+/* Success */
+.wrapper[data-state='success'] .box {
+  border-color: var(--input-base-border-color-success);
+  background-color: var(--input-base-color-success);
+  color: var(--input-base-font-color-success);
+}
+
+/* Error */
+.wrapper[data-state='error'] .box {
+  border-color: var(--input-base-border-color-error);
+  background-color: var(--input-base-color-error);
+  color: var(--input-base-font-color-error);
+}
+
+/* Disabled */
+.box:disabled {
+  border-color: var(--input-base-border-color-disabled);
+  background-color: var(--input-base-color-disabled);
+  color: var(--input-base-font-color-disabled);
+  cursor: not-allowed;
+}
+
+/* ============================
+   Texto de apoio
+   ============================ */
+
+.supportText {
+  margin: 0;
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-support-text-font-size);
+  /* Fallback 400 por bug de referência circular em --font-weight-regular no gerador de tokens */
+  font-weight: var(--text-support-text-font-weight, 400);
+  line-height: var(--text-support-text-line-height);
+  color: var(--text-support-text-color-enabled);
+  font-feature-settings: 'ss03' 1;
+}
+
+.wrapper[data-state='success'] .supportText {
+  color: var(--text-support-text-color-confirmed);
+}
+
+.wrapper[data-state='error'] .supportText {
+  color: var(--text-support-text-color-error);
+}
+
+.wrapper[data-state='disabled'] .supportText {
+  color: var(--text-support-text-color-disabled);
+}

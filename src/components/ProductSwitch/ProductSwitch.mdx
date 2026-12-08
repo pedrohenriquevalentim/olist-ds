@@ -1,0 +1,74 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ProductSwitchStories from './ProductSwitch.stories';
+
+<Meta of={ProductSwitchStories} />
+
+# ProductSwitch
+
+Seletor de produto do menu global. Mostra o produto Olist em uso e, ao ser acionado, abre o Product Launcher para trocar de produto ou conhecer os que ainda não foram ativados.
+
+Para trocar de empresa, loja ou conta use o Context Switch. Para navegar dentro de um produto use ItensMenuGlobal ou Tabs.
+
+## Import
+
+```tsx
+import { ProductSwitch } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<ProductSwitch
+  produtoAtual="erp"
+  produtosContratados={['erp', 'hub', 'pdv']}
+  produtosNaoAtivados={[{ id: 'credito', href: 'https://exemplo.com/credito' }]}
+  onSelecionarProduto={(id) => navegarPara(id)}
+/>
+```
+
+## Playground
+
+<Canvas of={ProductSwitchStories.Expandido} />
+
+<Controls of={ProductSwitchStories.Expandido} />
+
+## Modos
+
+- **Expandido** (232x52): ícone, legenda "Produtos Olist" e nome. O launcher abre abaixo.
+- **Compacto** (40px): só o ícone. O launcher abre à direita.
+- **Sem legenda**: com `mostrarLegenda={false}` o nome fica centralizado.
+
+<Canvas of={ProductSwitchStories.Compacto} />
+
+<Canvas of={ProductSwitchStories.SemLegenda} />
+
+## Launcher
+
+O painel de 360px tem três partes:
+
+1. **Hero**: produto em uso, não clicável, com o selo "Em uso" e `aria-current="true"`.
+2. **Tiles**: produtos contratados. Clicar troca de produto (`onSelecionarProduto`) e fecha o launcher.
+3. **Linhas**: produtos não ativados. O botão "Conhecer" abre o `href` em nova aba (`noopener noreferrer`) e mantém o launcher aberto.
+
+<Canvas of={ProductSwitchStories.Aberto} />
+
+## Produto atual por produto
+
+<Canvas of={ProductSwitchStories.ProdutoAtualPorProduto} />
+
+## Controlado ou não controlado
+
+Sem `open`, o componente gerencia a abertura sozinho (`defaultOpen` define o estado inicial). Com `open` e `onOpenChange` a abertura fica sob controle de quem usa.
+
+```tsx
+const [aberto, setAberto] = useState(false);
+<ProductSwitch {...props} open={aberto} onOpenChange={setAberto} />
+```
+
+## Acessibilidade
+
+- Gatilho com `aria-haspopup="dialog"`, `aria-expanded` e nome `Produtos Olist, {produto}`.
+- Painel com `role="dialog"` e `aria-label="Produtos Olist"`.
+- Ao abrir, o foco vai para o primeiro tile (ou o primeiro botão "Conhecer", se não houver tiles). Ao fechar, volta ao gatilho.
+- `Enter` e `Espaço` abrem; setas, `Home` e `End` navegam entre tiles e linhas; `Tab` percorre os itens; `Escape` fecha; clique fora fecha.
+- Botões "Conhecer" têm `aria-label` com "(abre em nova aba)".

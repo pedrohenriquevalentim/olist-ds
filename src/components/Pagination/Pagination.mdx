@@ -1,0 +1,62 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as PaginationStories from './Pagination.stories';
+
+<Meta of={PaginationStories} />
+
+# Pagination
+
+Navegação entre páginas de uma listagem: indicador "Página X de Y", números com reticências, botões anterior e próximo e um seletor para pular direto para uma página. Use no rodapé de tabelas e listas com muitos registros.
+
+## Import
+
+```tsx
+import { Pagination } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+O componente é controlado: `page` começa em 1 e o estado fica com quem usa.
+
+```tsx
+const [page, setPage] = useState(1);
+
+<Pagination page={page} pageCount={20} onPageChange={setPage} />
+```
+
+## Playground
+
+<Canvas of={PaginationStories.Default} />
+<Controls of={PaginationStories.Default} />
+
+## Poucas páginas
+
+Até `2 * siblingCount + 5` páginas, todos os números aparecem, sem reticências.
+
+<Canvas of={PaginationStories.PoucasPaginas} />
+
+## Muitas páginas
+
+A primeira e a última página ficam sempre visíveis. As reticências aparecem à esquerda, à direita ou nos dois lados conforme a página atual.
+
+<Canvas of={PaginationStories.MuitasPaginas} />
+<Canvas of={PaginationStories.NoMeio} />
+
+## Sem seletor e sem indicador
+
+<Canvas of={PaginationStories.SemSeletor} />
+<Canvas of={PaginationStories.SemIndicador} />
+
+## Acessibilidade
+
+- O componente é um `nav` com `aria-label="Paginação"` (personalizável).
+- A página atual recebe `aria-current="page"`; cada número tem `aria-label="Página N"`.
+- Os botões "Página anterior" e "Próxima página" ficam desabilitados nas pontas.
+- As reticências são decorativas (`aria-hidden`) e não recebem foco.
+- O seletor "Escolher página" tem navegação por teclado (setas, Enter e Escape).
+
+## Quando não usar
+
+- Poucos registros: mostre tudo, sem paginar.
+- Rolagem contínua: use carregamento progressivo.
+- Etapas de um fluxo: use Stepper.
+- Alternar visões do mesmo conteúdo: use SegmentedButton ou Tabs.

@@ -25,6 +25,26 @@ const meta: Meta<typeof ButtonIcon> = {
         defaultValue: { summary: 'primary' },
       },
     },
+    intent: {
+      control: 'select',
+      options: ['default', 'danger'],
+      description: 'Define o significado da ação. Use `danger` para ações destrutivas (excluir, remover).',
+      table: {
+        defaultValue: { summary: 'default' },
+      },
+    },
+    size: {
+      control: 'select',
+      options: ['big', 'medium', 'small'],
+      description: 'Define o tamanho do botão: big 40px, medium 36px, small 32px.',
+      table: {
+        defaultValue: { summary: 'big' },
+      },
+    },
+    'aria-label': {
+      control: 'text',
+      description: 'Obrigatório. Nome acessível do botão, já que não há texto visível.',
+    },
     icon: {
       control: { type: 'select' },
       options: Object.keys(iconOptions),
@@ -84,6 +104,38 @@ export const Variantes: Story = {
         story: 'Todas as variantes (primary, secondary, tertiary) nos estados habilitado e desabilitado.',
       },
     },
+  },
+};
+
+export const Intent: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', fontFamily: '"Plus Jakarta Sans", sans-serif' }}>
+      {(['primary', 'secondary', 'tertiary'] as const).map((variant) => (
+        <div key={variant} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ fontSize: '12px', color: '#8f8d85', width: '72px' }}>{variant}</span>
+          <ButtonIcon variant={variant} intent="danger" icon={<Icon name="cancel" size={16} color="currentColor" />} aria-label="Excluir" />
+          <ButtonIcon variant={variant} intent="danger" icon={<Icon name="cancel" size={16} color="currentColor" />} aria-label="Excluir (desabilitado)" disabled />
+        </div>
+      ))}
+    </div>
+  ),
+  parameters: {
+    layout: 'padded',
+    docs: { description: { story: 'Intent `danger` para ações destrutivas por ícone, em cada variante, nos estados habilitado e desabilitado.' } },
+  },
+};
+
+export const Tamanhos: Story = {
+  render: () => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      {(['big', 'medium', 'small'] as const).map((size) => (
+        <ButtonIcon key={size} size={size} icon={<Icon name="add" size={size === 'small' ? 12 : 16} color="currentColor" />} aria-label={`Adicionar (${size})`} />
+      ))}
+    </div>
+  ),
+  parameters: {
+    layout: 'padded',
+    docs: { description: { story: 'Tamanhos disponíveis: big 40px, medium 36px e small 32px.' } },
   },
 };
 

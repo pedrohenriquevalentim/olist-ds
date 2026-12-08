@@ -1,0 +1,60 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as ToggleStories from './Toggle.stories';
+
+<Meta of={ToggleStories} />
+
+# Toggle
+
+Liga ou desliga uma configuração, com efeito imediato. Use para preferências de estado binário que se aplicam na hora, sem botão de salvar.
+
+## Import
+
+```tsx
+import { Toggle } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const [ativo, setAtivo] = useState(false);
+
+<Toggle
+  label="Receber notificações"
+  checked={ativo}
+  onChange={(e) => setAtivo(e.target.checked)}
+/>
+
+{/* Sem label visível: informe aria-label */}
+<Toggle aria-label="Modo escuro" />
+```
+
+## Playground
+
+<Canvas of={ToggleStories.Playground} />
+<Controls of={ToggleStories.Playground} />
+
+## Estados
+
+Desligado, ligado e desabilitado (desligado e ligado). Hover, pressed e foco por teclado são aplicados automaticamente.
+
+<Canvas of={ToggleStories.Estados} />
+
+## Com label
+
+<Canvas of={ToggleStories.ComLabel} />
+
+## Desabilitado
+
+Quando desabilitado e ligado, o componente mantém o azul esmaecido com os tokens de disabled.
+
+<Canvas of={ToggleStories.Desabilitado} />
+
+## Acessibilidade
+
+- Renderiza `input type="checkbox"` com `role="switch"` e `aria-checked`.
+- `Space` e `Enter` alternam o estado.
+- Precisa de nome acessível: passe `label` ou `aria-label`.
+
+## Props
+
+<ArgTypes of={ToggleStories} />

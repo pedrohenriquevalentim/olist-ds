@@ -1,0 +1,16 @@
+{
+  "name": "InputEmail",
+  "purpose": "Campo de e-mail de linha única, com teclado e preenchimento automático apropriados e validação opcional de formato.",
+  "useWhen": ["Capturar o e-mail de acesso, contato ou notificação", "Cadastro e recuperação de conta, em que o formato precisa ser validado"],
+  "doNotUseWhen": ["Texto livre — usar InputText", "Senha — usar InputPassword, que oculta o valor", "Vários e-mails de uma vez — usar um campo de tags"],
+  "pairsWith": ["InputPassword", "Button", "Tooltip"],
+  "note": "Wrapper de InputText: type=\"email\", autoComplete=\"email\", inputMode=\"email\" e placeholder de e-mail por padrão. Com validateOnBlur, formato inválido ativa isError e o texto de apoio \"Informe um e-mail válido\" (sobrescrevível). O sufixo \"@email.com\" do Figma é tratado como ilustração do placeholder e não é implementado. O placeholder não substitui o label.",
+  "variants": [],
+  "states": ["enabled", "hover", "pressed", "focused", "filled", "success", "error", "disabled"],
+  "slots": ["leadIcon", "tooltip"],
+  "tokens": {
+    "new": [],
+    "existing": ["input-base-*", "text-label-*", "text-placeholder-text-*", "text-support-text-*", "font-family-jakarta"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "4776:135", "componentKey": "113a8732adea820838eaa24fbd982791e5ba0a60" }
+}

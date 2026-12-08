@@ -1,0 +1,25 @@
+{
+  "name": "Pagination",
+  "purpose": "Navegação entre páginas de uma listagem: mostra o indicador \"Página X de Y\", os números das páginas com reticências, botões anterior/próximo e um seletor para pular para uma página específica.",
+  "useWhen": [
+    "Listas e tabelas com muitos registros em que o usuário precisa voltar a um ponto específico",
+    "Rodapé de Table, List ou Dataset com conjunto de dados paginado",
+    "Quando o usuário precisa saber a posição atual e o total de páginas"
+  ],
+  "doNotUseWhen": [
+    "Poucos registros — mostrar tudo sem paginar",
+    "Feeds de rolagem contínua — usar carregamento progressivo",
+    "Navegação entre etapas de um fluxo — usar Stepper",
+    "Troca entre seções ou visões do mesmo conteúdo — usar SegmentedButton ou Tabs"
+  ],
+  "pairsWith": ["Table", "List", "Dropdown"],
+  "note": "Componente controlado: page é 1-based e o estado fica com o consumidor. Reticências calculadas por siblingCount (padrão 1), mantendo sempre primeira e última página. O seletor \"escolher página\" lista 1..pageCount e serve para pular de página, não para itens por página. Previous e next ficam disabled na primeira e na última página. Com pageCount <= 1 o componente não renderiza.",
+  "variants": ["com seletor de página", "sem seletor de página"],
+  "states": ["enabled", "hover", "pressed", "selected", "disabled", "focus"],
+  "slots": ["previousIcon", "nextIcon", "chevronIcon"],
+  "tokens": {
+    "new": [],
+    "existing": ["paginator-*", "focus-border-color-default", "focus-border-width-default", "font-family-jakarta", "input-base-*", "list-*"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "8437:11565", "componentKey": "2939593d5921fc8ceded785f7c81032fcb2c5b09" }
+}

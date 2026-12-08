@@ -34,6 +34,17 @@ const [selecionado, setSelecionado] = useState(false);
 
 <Canvas of={ChipStories.Estados} />
 
+## Ícones e espaço reservado
+
+- `icon`: ícone mostrado quando o chip está desmarcado (por exemplo, o de filtro). Opcional.
+- `selectedIcon`: ícone mostrado quando selecionado. Padrão: check. Opcional.
+- `reserveIconSpace`: mantém o espaço do ícone ao desmarcar, para a largura e o texto não se moverem.
+
+Desabilitado e selecionado usa a cor desabilitada no ícone, igual ao texto.
+
+<Canvas of={ChipStories.FiltroComIcone} />
+<Canvas of={ChipStories.EspacoReservado} />
+
 ## Caso de uso — Grupo de filtros
 
 <Canvas of={ChipStories.GrupoDeFiltros} />

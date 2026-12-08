@@ -1,0 +1,21 @@
+{
+  "name": "Tabs",
+  "purpose": "Abas em linha para alternar entre visões irmãs de um mesmo contexto na mesma página. A aba ativa se destaca com cor e sublinhado.",
+  "useWhen": ["Dividir uma página em seções irmãs entre as quais o usuário alterna com frequência", "Apresentar visões de um mesmo registro, como dados, histórico e anexos"],
+  "doNotUseWhen": [
+    "Filtros que afetam uma listagem — usar Segmented Button ou Chip",
+    "Passos sequenciais de um fluxo — usar Stepper",
+    "Navegação global do produto — usar Menu",
+    "Mais de 5 abas — usar Select ou reorganizar a página"
+  ],
+  "pairsWith": ["Badge", "Card", "List"],
+  "note": "Recomendado de 2 a 5 abas. Cada aba pode exibir um Badge de notificação com contagem. A linha base abaixo das abas usa tabs-border-*-enabled; a aba selecionada sobrepõe um sublinhado de 2px. Diferente do Segmented Button, que filtra dados, Tabs troca o conteúdo exibido (tabpanel).",
+  "variants": ["2", "3", "4", "5"],
+  "states": ["enabled", "hover", "pressed", "selected", "disabled", "focus"],
+  "slots": ["label", "badge", "content"],
+  "tokens": {
+    "new": [],
+    "existing": ["tabs-*", "badges-notification-*", "badges-status-color-neutral", "badges-status-color-brand", "focus-border-color-default", "focus-border-width-default", "font-family-jakarta"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "8983:9578", "componentKey": "f0c6d6f3695edcc13e25a2a2436f6f1e52429da3" }
+}

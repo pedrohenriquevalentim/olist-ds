@@ -1,0 +1,63 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as InputTokenStories from './InputToken.stories';
+
+<Meta of={InputTokenStories} />
+
+# InputToken
+
+Campo de código com uma caixa por caractere. Use para confirmar códigos de uso único enviados por SMS, e-mail ou aplicativo autenticador.
+
+## Import
+
+```tsx
+import { InputToken } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const [codigo, setCodigo] = useState('');
+
+<InputToken
+  label="Código de verificação"
+  value={codigo}
+  onChange={setCodigo}
+  onComplete={(valor) => verificar(valor)}
+  hasSupport
+  supportText="Enviamos um código para o seu celular."
+/>
+```
+
+## Playground
+
+<Canvas of={InputTokenStories.Playground} />
+<Controls of={InputTokenStories.Playground} />
+
+## Quantidade de caixas
+
+A prop `length` define o número de caixas (padrão 6).
+
+<Canvas of={InputTokenStories.QuatroDigitos} />
+
+## Caracteres aceitos
+
+Por padrão só dígitos (`characters="numeric"`). Use `characters="alphanumeric"` para liberar letras.
+
+<Canvas of={InputTokenStories.Alfanumerico} />
+
+## Estados
+
+<Canvas of={InputTokenStories.Erro} />
+<Canvas of={InputTokenStories.Sucesso} />
+<Canvas of={InputTokenStories.Desabilitado} />
+
+## Teclado
+
+- Digitar um caractere válido avança para a próxima caixa.
+- `Backspace` apaga e volta; em caixa vazia, volta e apaga a anterior.
+- `ArrowLeft` / `ArrowRight` movem entre as caixas; `Home` / `End` vão à primeira e à última.
+- Colar o código completo distribui os caracteres nas caixas.
+
+## Props
+
+<ArgTypes of={InputTokenStories} />

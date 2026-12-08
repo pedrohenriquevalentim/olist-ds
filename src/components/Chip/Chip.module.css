@@ -16,8 +16,9 @@
   background-image: none;
   font-family: var(--font-family-jakarta), sans-serif;
   font-size: var(--chip-font-size);
-  /* Fallback 500 por bug de referência circular em --font-weight-medium no gerador de tokens */
-  font-weight: var(--chip-font-weight, 500);
+  font-weight: var(--chip-font-weight);
+  font-feature-settings: 'ss03' 1;
+  box-sizing: border-box;
   line-height: var(--chip-font-line-height);
   color: var(--chip-font-color-enabled);
   white-space: nowrap;
@@ -62,13 +63,20 @@
 }
 
 /* ============================
+   Slot de ícone (selecionado, ícone opcional ou espaço reservado)
+   ============================ */
+
+.chip[data-has-icon='true'] {
+  gap: var(--chip-spacing-gap);
+  padding: var(--chip-spacing-padding) var(--chip-spacing-padding) var(--chip-spacing-padding)
+    var(--chip-spacing-icon-padding);
+}
+
+/* ============================
    Estado: selected
    ============================ */
 
 .chip[data-selected='true'] {
-  gap: var(--chip-spacing-gap);
-  padding: var(--chip-spacing-padding) var(--chip-spacing-padding) var(--chip-spacing-padding)
-    var(--chip-spacing-icon-padding);
   background-color: var(--chip-color-selected);
   background-image: none;
   border-color: var(--chip-border-color-selected);
@@ -115,25 +123,43 @@
 }
 
 /* ============================
-   Ícone de check
+   Ícone (slot fixo: não altera a largura entre estados)
    ============================ */
 
-.checkIcon {
+.iconSlot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   width: var(--shape-size-x2-16px);
   height: var(--shape-size-x2-16px);
   flex-shrink: 0;
+  color: var(--chip-shape-color-enabled);
+}
+
+.chip:hover:not(:disabled):not([data-selected='true']) .iconSlot {
+  color: var(--chip-shape-color-hover);
+}
+
+.chip:active:not(:disabled):not([data-selected='true']) .iconSlot {
+  color: var(--chip-shape-color-pressed);
+}
+
+.chip[data-selected='true'] .iconSlot {
   color: var(--chip-shape-color-selected);
 }
 
-.chip[data-selected='true']:hover:not(:disabled) .checkIcon {
+.chip[data-selected='true']:hover:not(:disabled) .iconSlot {
   color: var(--chip-shape-color-selected-hover);
 }
 
-.chip[data-selected='true']:active:not(:disabled) .checkIcon {
+.chip[data-selected='true']:active:not(:disabled) .iconSlot {
   color: var(--chip-shape-color-selected-pressed);
+}
+
+/* Desabilitado vence selecionado: o ícone acompanha o texto apagado */
+.chip:disabled .iconSlot {
+  color: var(--chip-shape-color-disabled);
 }
 
 /* ============================

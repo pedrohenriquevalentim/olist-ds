@@ -1,0 +1,123 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Base
+   ============================ */
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--link-spacing-gap);
+  font-family: var(--font-family-jakarta);
+  font-weight: var(--link-font-weight);
+  line-height: var(--link-font-line-height);
+  font-feature-settings: 'ss03' 1;
+  color: var(--link-font-font-color-enabled);
+  text-decoration-line: underline;
+  text-decoration-color: var(--link-shape-color-enabled);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+.link:hover {
+  color: var(--link-font-font-color-hover);
+  text-decoration-color: var(--link-shape-color-hover);
+}
+
+.link:active {
+  color: var(--link-font-font-color-pressed);
+  text-decoration-color: var(--link-shape-color-pressed);
+}
+
+.link:focus-visible {
+  outline: var(--focus-border-width-default) solid var(--focus-border-color-default);
+  outline-offset: var(--effects-distance-2px);
+}
+
+/* ============================
+   Variantes (tamanho do texto)
+   ============================ */
+
+.paragraph {
+  font-size: var(--link-font-font-size-paragraph);
+}
+
+.description {
+  font-size: var(--link-font-font-size-description);
+}
+
+/* ============================
+   Intent: danger
+   ============================ */
+
+.danger {
+  color: var(--link-font-font-color-danger-enabled);
+  text-decoration-color: var(--link-shape-color-danger-enabled);
+}
+
+.danger:hover {
+  color: var(--link-font-font-color-danger-hover);
+  text-decoration-color: var(--link-shape-color-danger-hover);
+}
+
+.danger:active {
+  color: var(--link-font-font-color-danger-pressed);
+  text-decoration-color: var(--link-shape-color-danger-pressed);
+}
+
+/* ============================
+   Desabilitado
+   ============================ */
+
+.link.disabled,
+.link.disabled:hover,
+.link.disabled:active {
+  color: var(--link-font-font-color-disabled);
+  text-decoration-color: var(--link-shape-color-disabled);
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.link.danger.disabled,
+.link.danger.disabled:hover,
+.link.danger.disabled:active {
+  color: var(--link-font-font-color-danger-disabled);
+  text-decoration-color: var(--link-shape-color-danger-disabled);
+}
+
+/* ============================
+   Ícone
+   ============================ */
+
+.iconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--shape-size-x2-16px);
+  height: var(--shape-size-x2-16px);
+  flex-shrink: 0;
+  color: currentColor;
+  text-decoration: none;
+}
+
+.iconWrapper svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.description .iconWrapper {
+  width: var(--shape-size-12px);
+  height: var(--shape-size-12px);
+}
+
+/* ============================
+   Rótulo
+   ============================ */
+
+.label {
+  display: inline-block;
+  text-decoration: inherit;
+}

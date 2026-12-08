@@ -1,0 +1,16 @@
+{
+  "name": "Badge",
+  "purpose": "Etiqueta compacta que comunica o status ou a categoria de um item, em dois tipos: tag e status.",
+  "useWhen": ["Mostrar o status de um pedido, anúncio ou integração", "Classificar itens por categoria em listas e tabelas"],
+  "doNotUseWhen": ["Filtro que o usuário alterna — usar Chip", "Contagem de notificações — usar o indicador do MenuGlobal", "Ação — usar Button"],
+  "pairsWith": ["Card", "Table", "Avatar", "Icon"],
+  "note": "type=\"tag\" tem fundo sólido e aceita intent brand, accent, informative ou neutral; type=\"status\" tem fundo suave com ícone e aceita success, error, warning, brand, informative ou neutral (união discriminada: combinações inválidas não compilam). O texto é obrigatório e o significado nunca depende só da cor. Não é interativo. O ícone herda a cor do texto por currentColor, então os tokens badges-*-shape-color que faltam no repo não são necessários.",
+  "variants": ["tag", "status"],
+  "states": [],
+  "slots": ["icon", "children"],
+  "tokens": {
+    "new": [],
+    "existing": ["badges-base-*", "badges-tag-color-*", "badges-tag-font-color-*", "badges-status-color-*", "badges-status-font-color-*", "font-family-jakarta"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "8986:12209", "componentKey": "639276068d6c0b961c1ecfb529c0e67bc9ffce46" }
+}

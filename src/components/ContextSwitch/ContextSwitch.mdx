@@ -1,0 +1,62 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as ContextSwitchStories from './ContextSwitch.stories';
+
+<Meta of={ContextSwitchStories} />
+
+# ContextSwitch
+
+Seletor compacto que mostra o contexto atual (empresa, loja, conta ou ambiente) e permite alternar entre os contextos disponíveis. O gatilho exibe só o nome do contexto; a descrição de cada opção (ex.: CNPJ) aparece apenas na lista aberta.
+
+Para filtros de listagem use o `Dropdown`; para campos de formulário com rótulo e validação, o `InputSelect`; para trocar de produto, o `ProductSwitch`.
+
+## Import
+
+```tsx
+import { ContextSwitch } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const lojas = [
+  { value: 'matriz', label: 'Loja Matriz', description: '00.000.000/0001-00' },
+  { value: 'filial', label: 'Loja Filial', description: '00.000.000/0002-00' },
+];
+
+<ContextSwitch options={lojas} value={loja} onChange={setLoja} />
+```
+
+## Playground
+
+<Canvas of={ContextSwitchStories.Padrao} />
+<Controls of={ContextSwitchStories.Padrao} />
+
+## Preenchido
+
+<Canvas of={ContextSwitchStories.Preenchido} />
+
+## Com descrição
+
+<Canvas of={ContextSwitchStories.ComDescricao} />
+
+## Aberto
+
+No Figma, o estado `focused` corresponde à lista aberta.
+
+<Canvas of={ContextSwitchStories.Aberto} />
+
+## Desabilitado
+
+<Canvas of={ContextSwitchStories.Desabilitado} />
+
+## Acessibilidade
+
+- Sem label visível, o nome acessível vem de `aria-label`; o padrão é `Contexto: NOME`.
+- Gatilho com `role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded` e `aria-controls`; a lista usa `role="listbox"` e itens com `role="option"` e `aria-selected`.
+- Teclado: `ArrowUp`/`ArrowDown` abrem e navegam, `Enter`/`Space` abrem e selecionam, `Home`/`End` vão às pontas, `Escape` fecha.
+- Clicar fora ou perder o foco (`Tab`) fecha a lista.
+- O valor é sempre único.
+
+## Props
+
+<ArgTypes of={ContextSwitchStories} />

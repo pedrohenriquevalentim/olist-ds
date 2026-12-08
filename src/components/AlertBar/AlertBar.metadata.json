@@ -1,0 +1,16 @@
+{
+  "name": "AlertBar",
+  "purpose": "Faixa de aviso fixa no conteúdo, com uma linha de texto e uma ação opcional, que comunica o estado de uma tela ou seção.",
+  "useWhen": ["Aviso persistente sobre a tela inteira ou uma seção (manutenção, pendência, novidade)", "Feedback de status com ação direta (ex.: \"Reenviar\", \"Ver detalhes\")"],
+  "doNotUseWhen": ["Confirmação passageira após uma ação — usar Toast", "Erro de campo — usar a mensagem do próprio input", "Decisão obrigatória — usar AlertDialog"],
+  "pairsWith": ["Button", "Link", "ButtonIcon"],
+  "note": "Uma única linha de texto mais ação. Borda inferior de 2px via shape-border-width-x2-2px. Só a intenção error usa role=\"alert\"; as demais usam role=\"status\".",
+  "variants": ["brand", "neutral", "informative", "success", "warning", "error"],
+  "states": [],
+  "slots": ["icon", "message", "action"],
+  "tokens": {
+    "new": [],
+    "existing": ["alert-bar-*", "shape-border-width-x2-2px", "text-paragraph-*"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "11281:180", "componentKey": "be29264c3efa7c8af4ce872925ededed101b44d4" }
+}

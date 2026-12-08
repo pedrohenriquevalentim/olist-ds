@@ -1,0 +1,62 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as CalendarStories from './Calendar.stories';
+
+<Meta of={CalendarStories} />
+
+# Calendar
+
+Grade mensal para escolher um dia, com navegação entre meses e destaque do dia selecionado. Use para agendas e filtros por data, ou dentro do popover de um InputDate. Para digitar uma data conhecida, use o InputDate; para escolher só mês ou ano, use o Dropdown.
+
+## Import
+
+```tsx
+import { Calendar } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const [data, setData] = useState<Date | null>(null);
+
+<Calendar value={data} onChange={setData} />
+```
+
+## Playground
+
+<Canvas of={CalendarStories.Playground} />
+<Controls of={CalendarStories.Playground} />
+
+## Com data selecionada
+
+Sem `value`, o componente guarda a seleção sozinho; passe `defaultValue` para começar com um dia marcado.
+
+<Canvas of={CalendarStories.ComDataSelecionada} />
+
+## Visão de meses
+
+Clique no título do cabeçalho para alternar para a grade de meses. As setas passam a navegar por ano e escolher um mês volta para a grade de dias. Controle com `view` e `onViewChange`.
+
+<Canvas of={CalendarStories.VisaoDeMeses} />
+
+## Limites e datas bloqueadas
+
+Use `minDate` e `maxDate` para o intervalo permitido e `disabledDates` (lista ou função) para bloqueios pontuais. Dias desabilitados não recebem foco e as setas do cabeçalho se desabilitam quando o mês está inteiro fora do intervalo.
+
+<Canvas of={CalendarStories.ComLimites} />
+<Canvas of={CalendarStories.SemFinsDeSemana} />
+<Canvas of={CalendarStories.DatasBloqueadas} />
+
+## No InputDate
+
+<Canvas of={CalendarStories.NoInputDate} />
+
+## Acessibilidade
+
+- Grade com `role="grid"`, cabeçalhos `columnheader` com o nome completo do dia da semana e dias com `role="gridcell"`.
+- Cada dia tem `aria-label` com a data completa, `aria-selected` e `aria-disabled`; o dia de hoje recebe `aria-current="date"`.
+- Setas movem o foco entre dias (pulando os desabilitados), `Home` e `End` vão ao início e fim da semana, `PageUp` e `PageDown` trocam o mês, `Enter` e `Espaço` selecionam.
+- Apenas um dia fica na ordem de Tab; dias de outros meses aparecem apagados.
+
+## Props
+
+<ArgTypes of={CalendarStories} />

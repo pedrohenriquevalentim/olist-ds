@@ -1,0 +1,30 @@
+{
+  "name": "InputToken",
+  "purpose": "Campo de código com uma caixa por caractere, para códigos de verificação de uso único enviados por SMS, e-mail ou aplicativo.",
+  "useWhen": ["Confirmar um código enviado por SMS, e-mail ou aplicativo autenticador"],
+  "doNotUseWhen": ["Senha ou texto livre — usar InputPassword ou InputText", "Códigos longos com letras e símbolos — usar InputText"],
+  "pairsWith": ["Button", "Link", "Tooltip"],
+  "note": "length define o número de caixas (padrão 6, caixas de 40px com gap 8). Aceita só dígitos por padrão; characters=\"alphanumeric\" libera letras. O foco avança ao digitar, Backspace apaga e volta, setas movem entre caixas e colar distribui o código completo. Usa autocomplete=\"one-time-code\". Grupo com role=\"group\" e cada caixa com aria-label \"dígito N de M\". onComplete dispara ao preencher todas.",
+  "variants": [],
+  "states": ["enabled", "hover", "pressed", "focused", "filled", "success", "error", "disabled"],
+  "slots": ["tooltip"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "input-token-width",
+      "input-token-gap",
+      "input-token-min-width",
+      "input-base-size-input-height",
+      "input-base-spacing-*",
+      "input-base-border-radius-default",
+      "input-base-border-width-*",
+      "input-base-border-color-*",
+      "input-base-color-*",
+      "input-base-font-color-*",
+      "text-label-*",
+      "text-support-text-*",
+      "font-family-jakarta"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "5002:1400", "componentKey": "14487f6dc6518ffe15b53a4fe2dbecf54c3da81e" }
+}

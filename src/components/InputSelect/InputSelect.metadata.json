@@ -1,10 +1,7 @@
 {
   "name": "InputSelect",
   "purpose": "Campo de seleção com quatro modos (single, multi, autocomplete, multi-autocomplete), implementando o padrão ARIA combobox/listbox com navegação completa por teclado.",
-  "useWhen": [
-    "Selecionar um ou mais valores de uma lista de opções, com ou sem busca",
-    "Lista de opções grande o suficiente para justificar autocomplete"
-  ],
+  "useWhen": ["Selecionar um ou mais valores de uma lista de opções, com ou sem busca", "Lista de opções grande o suficiente para justificar autocomplete"],
   "doNotUseWhen": [
     "Poucas opções (~5) sempre visíveis e mutuamente exclusivas — usar Radio",
     "Seleção múltipla curta e sempre visível — usar grupo de Checkbox",

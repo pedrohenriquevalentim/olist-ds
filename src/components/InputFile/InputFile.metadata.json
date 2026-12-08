@@ -1,0 +1,30 @@
+{
+  "name": "InputFile",
+  "purpose": "Área para anexar um arquivo por seleção ou arrastando e soltando, mostrando o arquivo escolhido e permitindo removê-lo.",
+  "useWhen": ["Anexar documentos, comprovantes e imagens a um cadastro", "Importar um arquivo de planilha ou catálogo"],
+  "doNotUseWhen": ["Upload em massa com fila de acompanhamento — usar uma tela de importação dedicada", "Escolher uma opção de lista — usar InputSelect"],
+  "pairsWith": ["ButtonIcon", "Tooltip", "Badge"],
+  "note": "Entrega um único arquivo (sem múltiplos, lista ou progresso, que o Figma não desenha). Clique, Enter e Espaço abrem o seletor nativo; arrastar e soltar também. Informe formatos aceitos e tamanho máximo no texto de apoio; accept e maxSize validam e o erro nunca depende só da cor. No estado preenchido há um ButtonIcon \"Remover arquivo\". O arquivo anexado é anunciado com aria-live=\"polite\".",
+  "variants": [],
+  "states": ["enabled", "hover", "pressed", "focused", "filled", "error", "disabled"],
+  "slots": ["icon", "filledIcon", "errorIcon", "tooltip"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "input-file-height",
+      "input-base-size-min-width",
+      "input-base-spacing-gap",
+      "input-base-spacing-padding",
+      "input-base-border-radius-default",
+      "input-base-border-width-*",
+      "input-base-border-color-*",
+      "input-base-color-*",
+      "input-base-shape-color-*",
+      "input-base-font-color-*",
+      "text-label-*",
+      "text-support-text-*",
+      "font-family-jakarta"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "6053:5164", "componentKey": "efa8855a476f6b080369fafdc08b611561826149" }
+}

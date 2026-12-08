@@ -1,0 +1,80 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TableStories from './Table.stories';
+
+<Meta of={TableStories} />
+
+# Table
+
+Tabela de dados com cabeçalho, linhas e células, ordenação por coluna, seleção controlada e barra de ações em lote. Use para listar registros comparáveis em colunas, como pedidos, produtos e clientes.
+
+A primeira versão não inclui toolbar, status pill, gerenciador de colunas nem estado de carregamento.
+
+## Import
+
+```tsx
+import {
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeadCell,
+  TableCell,
+} from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Table aria-label="Pedidos recentes">
+  <TableHead>
+    <TableHeadCell>Pedido</TableHeadCell>
+    <TableHeadCell>Cliente</TableHeadCell>
+  </TableHead>
+  <TableBody>
+    <TableRow>
+      <TableCell>#1001</TableCell>
+      <TableCell>Ana Souza</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+## Playground
+
+<Canvas of={TableStories.Default} />
+<Controls of={TableStories.Default} />
+
+## Tamanhos
+
+A prop `size` define a altura das linhas: `small` (32px), `medium` (36px) e `big` (40px).
+
+<Canvas of={TableStories.Pequena} />
+<Canvas of={TableStories.Grande} />
+
+## Ordenação
+
+Use `sortable`, `sortDirection` (`asc`, `desc` ou `none`) e `onSort` em `TableHeadCell`. O estado de ordenação e a ordem dos dados ficam com quem usa.
+
+## Seleção e ações em lote
+
+A seleção é controlada: passe `selectable`, `selectedIds`, `rowIds` (todos os ids visíveis) e `onSelectionChange`. Cada `TableRow` recebe seu `rowId`. O checkbox do cabeçalho seleciona todos e fica indeterminado na seleção parcial.
+
+Com `bulkActions`, a barra com a contagem e as ações aparece quando há linhas selecionadas.
+
+<Canvas of={TableStories.ComSelecao} />
+<Canvas of={TableStories.ComAcoesEmLote} />
+
+## Acessibilidade
+
+- Usa `table` semântico, com `scope="col"` nos cabeçalhos.
+- Cabeçalho ordenável tem um botão (Enter e Espaço) e `aria-sort` com `ascending`, `descending` ou `none`.
+- Linha selecionada recebe `aria-selected="true"`.
+- O checkbox "Selecionar todos" usa o estado indeterminado na seleção parcial.
+- A barra de ações em lote é uma `region` com `aria-live="polite"` e anuncia a contagem.
+- Informe `aria-label` na tabela e `selectLabel` em cada linha para nomes claros.
+
+## Quando não usar
+
+- Poucos itens simples, sem colunas: use List.
+- Resumo ou comparação visual: use Chart ou KPI Strip.
+- Layout de formulário: use os inputs diretamente.

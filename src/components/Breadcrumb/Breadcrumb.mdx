@@ -1,0 +1,70 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as BreadcrumbStories from './Breadcrumb.stories';
+
+<Meta of={BreadcrumbStories} />
+
+# Breadcrumb
+
+Trilha de navegação que mostra onde o usuário está na hierarquia do produto e permite voltar a qualquer nível anterior. A última entrada é a página atual. Para fluxos lineares com etapas, use o Stepper; para um link isolado de voltar, use o Link.
+
+## Import
+
+```tsx
+import { Breadcrumb } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Breadcrumb
+  homeIcon={<Icon name="home" size={16} color="currentColor" />}
+  homeHref="/"
+  items={[
+    { label: 'Produtos', href: '/produtos' },
+    { label: 'Categorias', href: '/produtos/categorias' },
+    { label: 'Calçados' },
+  ]}
+/>
+```
+
+## Playground
+
+<Canvas of={BreadcrumbStories.Playground} />
+<Controls of={BreadcrumbStories.Playground} />
+
+## Níveis
+
+A trilha aceita de 1 a 5 níveis. Não há colapso nem truncamento.
+
+<Canvas of={BreadcrumbStories.UmNivel} />
+<Canvas of={BreadcrumbStories.DoisNiveis} />
+<Canvas of={BreadcrumbStories.TresNiveis} />
+<Canvas of={BreadcrumbStories.QuatroNiveis} />
+<Canvas of={BreadcrumbStories.CincoNiveis} />
+
+## Item inicial (home)
+
+`homeIcon` exibe um item inicial com o visual do ButtonIcon tertiary/big. Como o ButtonIcon renderiza apenas `button`, o Breadcrumb usa um `a` com as mesmas classes e tokens, apontando para `homeHref`.
+
+<Canvas of={BreadcrumbStories.ComHome} />
+
+## Página atual
+
+O último item de `items` é a página atual: renderiza um `span` com `aria-current="page"` e nunca é clicável, mesmo que tenha `href`.
+
+## onClick
+
+Use `onClick` nos níveis anteriores para integrar com um router. Com `href`, o link continua funcionando sem JavaScript. Sem `href`, o item recebe `role="link"` e `tabIndex=0` e responde a Enter.
+
+<Canvas of={BreadcrumbStories.ComOnClick} />
+
+## Acessibilidade
+
+- A estrutura é `nav`, `ol` e `li`, com `aria-label` padrão "Você está aqui" (substituível).
+- Os separadores (chevron) são decorativos e ficam com `aria-hidden="true"`.
+- O item inicial tem nome acessível via `homeLabel` (padrão "Início").
+- Foco visível com os tokens `focus-border-*`.
+
+## Props
+
+<ArgTypes of={BreadcrumbStories} />

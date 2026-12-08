@@ -19,6 +19,13 @@ const meta: Meta<typeof Card> = {
       control: 'text',
       description: 'Texto do título principal (H3).',
     },
+    titleAs: {
+      control: { type: 'select' },
+      options: ['h2', 'h3', 'h4'],
+      description:
+        'Elemento de cabeçalho do título. O visual é sempre o mesmo (H3); escolha o nível conforme a hierarquia da página.',
+      table: { defaultValue: { summary: 'h3' } },
+    },
     subtitle: {
       control: 'boolean',
       description: 'Exibe ou oculta o subtítulo.',
@@ -115,6 +122,47 @@ export const ComMidiaEAcoes: Story = {
     secondaryButton: true,
     primaryLabel: 'Ver detalhes',
     secondaryLabel: 'Ignorar',
+  },
+};
+
+export const NivelDoTitulo: Story = {
+  name: 'Nível do título',
+  args: {
+    titleText: 'Card em seção de nível 2',
+    titleAs: 'h4',
+    subtitleText: 'Título renderizado como h4',
+    paragraphText:
+      'Use titleAs para manter a hierarquia de cabeçalhos correta (h2, h3 ou h4) sem alterar o visual do card.',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'O título é um elemento de cabeçalho (padrão h3). A prop titleAs troca apenas a tag, sem mudar o estilo.',
+      },
+    },
+  },
+};
+
+export const MidiaComAlt: Story = {
+  name: 'Mídia com texto alternativo',
+  args: {
+    titleText: 'Card com mídia informativa',
+    subtitleText: 'Alt definido por quem passa a mídia',
+    media: (
+      <img
+        src="https://placehold.co/480x200/e8e5de/8f8d85?text=Media"
+        alt="Ilustração de exemplo do produto"
+      />
+    ),
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A área de mídia não é mais ocultada para tecnologias assistivas. Quem passa a mídia é responsável pelo texto alternativo: use alt descritivo para imagens informativas e alt="" para imagens decorativas.',
+      },
+    },
   },
 };
 

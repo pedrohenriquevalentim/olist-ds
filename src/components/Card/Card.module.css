@@ -57,8 +57,8 @@
 .subtitle {
   font-family: var(--text-font-family-default);
   font-weight: var(--text-heading-font-weight);
-  font-size: var(--text-heading-h5-font-size);
-  line-height: var(--text-heading-h5-line-height);
+  font-size: var(--text-heading-h6-font-size);
+  line-height: var(--text-heading-h6-line-height);
   color: var(--text-paragraph-color);
   font-feature-settings: 'ss03' 1, 'lnum' 1, 'tnum' 1;
   width: 100%;

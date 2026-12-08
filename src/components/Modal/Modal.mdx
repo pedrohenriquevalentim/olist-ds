@@ -1,0 +1,61 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ModalStories from './Modal.stories';
+
+<Meta of={ModalStories} />
+
+# Modal
+
+Janela centralizada que interrompe o fluxo para uma tarefa curta ou formulário, escurecendo o resto da tela.
+
+## Import
+
+```tsx
+import { Modal } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<Modal
+  open={open}
+  title="Editar contato"
+  onClose={() => setOpen(false)}
+  actions={<Button onClick={salvar}>Salvar</Button>}
+>
+  Conteúdo livre
+</Modal>
+```
+
+## Playground
+
+<Canvas of={ModalStories.Simples} />
+<Controls of={ModalStories.Simples} />
+
+## Com ações
+
+O slot `actions` fica no rodapé, alinhado ao fim.
+
+<Canvas of={ModalStories.ComAcoes} />
+
+## Conteúdo longo
+
+O corpo (`children`) rola internamente; título e ações permanecem visíveis.
+
+<Canvas of={ModalStories.ConteudoLongo} />
+
+## Quando usar outro componente
+
+- Confirmação de ação destrutiva: use `AlertDialog`.
+- Conteúdo longo ou que precisa da página visível ao fundo: use `Drawer`.
+- Aviso passageiro: use `Toast` ou Alert Bar.
+
+## Largura
+
+O design define 480px de largura máxima, composta por tokens de tamanho (3 x 160px). O mínimo vem de `--modal-size-min-width` (280px) e cede ao espaço disponível em telas muito estreitas.
+
+## Acessibilidade
+
+- `role="dialog"` com `aria-modal="true"` e `aria-labelledby` apontando para o título.
+- Foco inicial no botão fechar; Tab e Shift+Tab ficam presos na janela.
+- `Escape`, o botão fechar e o clique no fundo chamam `onClose`.
+- O scroll do body é travado enquanto aberto e o foco volta ao elemento que abriu.

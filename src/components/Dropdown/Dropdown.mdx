@@ -1,0 +1,61 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as DropdownStories from './Dropdown.stories';
+
+<Meta of={DropdownStories} />
+
+# Dropdown
+
+Gatilho compacto em formato pill que abre uma lista de opções. Use em filtros e barras de ferramentas, quando não há espaço (nem necessidade) de um label visível. Para campos de formulário com rótulo e validação, use o `InputSelect`.
+
+## Import
+
+```tsx
+import { Dropdown } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+const opcoes = [
+  { value: 'recentes', label: 'Mais recentes' },
+  { value: 'antigos', label: 'Mais antigos' },
+];
+
+// Seleção única — value é string
+<Dropdown aria-label="Ordenar por" placeholder="Ordenar por" options={opcoes} value={ordem} onChange={setOrdem} />
+
+// Seleção múltipla — value é string[]
+<Dropdown variant="multi" aria-label="Filtrar por status" placeholder="Status" options={opcoes} value={status} onChange={setStatus} />
+```
+
+## Playground
+
+<Canvas of={DropdownStories.Playground} />
+<Controls of={DropdownStories.Playground} />
+
+## Single
+
+A lista fecha ao escolher uma opção e o gatilho mostra o rótulo selecionado.
+
+<Canvas of={DropdownStories.Single} />
+
+## Multi
+
+Cada item tem um Checkbox e a lista permanece aberta. O gatilho mostra o placeholder, o rótulo (1 item) ou "N selecionados".
+
+<Canvas of={DropdownStories.Multi} />
+
+## Desabilitado
+
+<Canvas of={DropdownStories.Desabilitado} />
+
+## Acessibilidade
+
+- Como não há label visível, `aria-label` é obrigatório.
+- Gatilho com `role="combobox"`, lista com `role="listbox"` e itens com `role="option"`.
+- Teclado: `ArrowUp`/`ArrowDown` navegam, `Enter`/`Space` selecionam (`Space` também abre), `Home`/`End` vão às pontas, `Escape` fecha e `Tab` fecha a lista.
+- Clicar fora fecha a lista.
+
+## Props
+
+<ArgTypes of={DropdownStories} />

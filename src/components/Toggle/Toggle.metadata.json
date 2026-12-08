@@ -1,0 +1,27 @@
+{
+  "name": "Toggle",
+  "purpose": "Liga ou desliga uma configuração, com efeito imediato.",
+  "useWhen": ["Ativar ou desativar uma opção que se aplica na hora, sem botão de salvar", "Preferências e configurações de estado binário (notificações, modo, recurso)"],
+  "doNotUseWhen": ["A escolha só vale depois de enviar um formulário — usar Checkbox", "Seleção entre mais de duas opções — usar RadioButton ou InputSelect", "Disparar uma ação — usar Button"],
+  "pairsWith": ["List", "Card"],
+  "note": "Renderiza um input type=checkbox com role=\"switch\" e aria-checked; Space e Enter alternam. Precisa de nome acessível: passe label ou aria-label. O Figma não define estado desabilitado e selecionado ao mesmo tempo; nesse caso o componente mantém o azul esmaecido com os tokens de disabled.",
+  "variants": [],
+  "states": ["enabled", "hover", "pressed", "selected", "selected-hover", "selected-pressed", "disabled", "focused"],
+  "slots": ["label"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "toggle-color-*",
+      "toggle-size-*",
+      "toggle-border-color-enabled",
+      "toggle-border-radius-pill",
+      "toggle-color-dot",
+      "segmented-button-control-spacing-*",
+      "focus-border-color-default",
+      "focus-border-width-default",
+      "font-family-jakarta",
+      "text-label-*"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "7623:11862", "componentKey": "ef0ab115509f94cca96620106fa82bf7d61ae55a" }
+}

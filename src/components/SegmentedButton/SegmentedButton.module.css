@@ -1,0 +1,149 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Raiz (rótulo + controle)
+   ============================ */
+
+.root {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--segmented-button-segmented-button-spacing-gap);
+  padding: var(--segmented-button-segmented-button-spacing-padding);
+}
+
+.vertical {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ============================
+   Rótulo do grupo
+   ============================ */
+
+.labelArea {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--text-label-gap);
+}
+
+.label {
+  font-family: var(--font-family-jakarta);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  color: var(--text-label-color-enabled);
+  font-feature-settings: 'ss03' 1;
+}
+
+.tooltip {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-label-color-enabled);
+}
+
+/* ============================
+   Controle (trilho em pílula)
+   ============================ */
+
+.control {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--segmented-button-control-spacing-gap);
+  height: var(--segmented-button-control-size-height);
+  padding: var(--segmented-button-control-spacing-padding);
+  border: var(--shape-border-width-x1-1px) solid var(--segmented-button-control-border-color-default);
+  border-radius: var(--segmented-button-control-border-radius-pill);
+}
+
+/* ============================
+   Segmento
+   ============================ */
+
+.segment {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--segmented-button-segment-spacing-gap);
+  height: var(--segmented-button-segment-size-height);
+  padding: 0 var(--segmented-button-segment-spacing-padding);
+  margin: 0;
+  border: none;
+  border-radius: var(--segmented-button-segment-border-radius-pill);
+  background-color: var(--segmented-button-segment-color-enabled);
+  color: var(--segmented-button-segment-font-color-enabled);
+  font-family: var(--font-family-jakarta);
+  font-size: var(--segmented-button-segment-font-size);
+  font-weight: var(--segmented-button-segment-font-weight);
+  line-height: var(--segmented-button-segment-font-line-height);
+  font-feature-settings: 'ss03' 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.segment:hover:not(:disabled) {
+  background-color: var(--segmented-button-segment-color-hover);
+  color: var(--segmented-button-segment-font-color-hover);
+}
+
+.segment:active:not(:disabled) {
+  background-color: var(--segmented-button-segment-color-pressed);
+  color: var(--segmented-button-segment-font-color-pressed);
+}
+
+/* Ativo: fundo + texto azul + peso maior (não depende só da cor) */
+.segmentSelected,
+.segmentSelected:hover:not(:disabled),
+.segmentSelected:active:not(:disabled) {
+  background-color: var(--segmented-button-segment-color-selected);
+  color: var(--segmented-button-segment-font-color-selected);
+  font-weight: var(--font-weight-medium);
+}
+
+.segment:disabled {
+  background-color: var(--segmented-button-segment-color-disabled);
+  color: var(--segmented-button-segment-font-color-disabled);
+  cursor: not-allowed;
+}
+
+.segment:focus-visible {
+  outline: var(--focus-border-width-default) solid var(--focus-border-color-default);
+  outline-offset: 0;
+}
+
+/* ============================
+   Ícone (herda a cor do texto)
+   ============================ */
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.segmentLabel {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font: inherit;
+  color: inherit;
+}
+
+/* Reserva a largura do texto no peso do selecionado (medium) para o segmento
+   não mudar de largura ao selecionar. Texto invisível, sem altura, fora da a11y. */
+.segmentLabel::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  font-weight: var(--font-weight-medium);
+}

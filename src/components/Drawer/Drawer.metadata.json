@@ -1,0 +1,20 @@
+{
+  "name": "Drawer",
+  "purpose": "Painel lateral que desliza sobre a página para mostrar conteúdo ou tarefas secundárias sem sair do contexto atual.",
+  "useWhen": [
+    "Exibir detalhes, filtros ou um formulário curto ligado a um item da tela atual",
+    "Conteúdo mais longo que cabe num Modal, mantendo a página visível ao fundo",
+    "Painel com mídia de destaque (variante media) acima do conteúdo"
+  ],
+  "doNotUseWhen": ["Confirmação rápida de uma ação destrutiva — usar AlertDialog", "Tarefa curta e centralizada que interrompe o fluxo — usar Modal", "Mensagem informativa passageira — usar Toast ou Alert Bar"],
+  "pairsWith": ["Overlay", "Button", "ButtonIcon"],
+  "note": "Abre pela direita (raio de 24px só nos cantos esquerdos), com 25rem de largura mínima. Usa role=\"dialog\" com aria-modal e foco preso; o foco inicial vai para o botão fechar, e volta ao elemento que abriu ao fechar. A variante simple usa um espaço de 80px no topo para o botão fechar; a media usa a área de mídia de 400px de altura, sobre a qual o botão fechar flutua. O body é um slot livre.",
+  "variants": ["media", "simple"],
+  "states": [],
+  "slots": ["media", "title", "subtitle", "body", "actions", "closeButton"],
+  "tokens": {
+    "new": [],
+    "existing": ["drawer-*", "overlay-color-default", "text-heading-*", "text-paragraph-*", "font-family-jakarta", "focus-border-*"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "9088:12931", "componentKey": "f466ce17b00d813e1a9e48fdbf4030980371e6c5" }
+}

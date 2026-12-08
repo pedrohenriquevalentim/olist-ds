@@ -6,6 +6,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   content?: 'simple' | 'slot';
   media?: React.ReactNode;
   titleText?: string;
+  titleAs?: 'h2' | 'h3' | 'h4';
   subtitle?: boolean;
   subtitleText?: string;
   paragraphText?: string;
@@ -23,6 +24,7 @@ export const Card = ({
   content = 'simple',
   media,
   titleText = 'Card Title',
+  titleAs: TitleTag = 'h3',
   subtitle = true,
   subtitleText = 'Subtitle text',
   paragraphText,
@@ -44,7 +46,7 @@ export const Card = ({
       {...rest}
     >
       {media && (
-        <div className={styles.media} aria-hidden="true">
+        <div className={styles.media}>
           {media}
         </div>
       )}
@@ -52,7 +54,7 @@ export const Card = ({
       {content === 'simple' && (
         <div className={styles.content}>
           <div className={styles.titleSection}>
-            <p className={styles.title}>{titleText}</p>
+            <TitleTag className={styles.title}>{titleText}</TitleTag>
             {subtitle && <p className={styles.subtitle}>{subtitleText}</p>}
           </div>
           {paragraphText && <p className={styles.paragraph}>{paragraphText}</p>}

@@ -1,46 +1,25 @@
 {
   "name": "ButtonIcon",
-  "purpose": "Botão de ação com apenas ícone, sem label. Variante compacta do Button para ações cujo ícone é suficientemente reconhecível no contexto.",
+  "purpose": "Botão de ação com apenas ícone, sem label. Variante compacta do Button para ações cujo ícone é reconhecível no contexto.",
   "useWhen": [
-    "A ação é universalmente reconhecível pelo ícone (fechar, editar, deletar, expandir)",
-    "Espaço horizontal é limitado e o label seria redundante",
-    "Dentro de toolbars, cards de lista, cabeçalhos de seção ou menus de contexto"
+    "A ação é universalmente reconhecível pelo ícone (fechar, editar, expandir)",
+    "O espaço horizontal é limitado e o label seria redundante",
+    "Dentro de toolbars, cards de lista, cabeçalhos de seção ou campos de busca",
+    "Ação destrutiva por ícone (excluir) — usar intent=\"danger\""
   ],
   "doNotUseWhen": [
-    "A ação precisa de texto para ser compreendida — use Button com label",
-    "É a ação principal da tela — prefira Button primary com label visível",
-    "Há mais de 3 ButtonIcon consecutivos sem agrupamento visual claro — use um menu de ações"
+    "A ação precisa de texto para ser compreendida — usar Button com label",
+    "É a ação principal da tela — usar Button primary com label visível",
+    "Há mais de 3 ButtonIcon seguidos sem agrupamento — usar um menu de ações"
   ],
   "pairsWith": ["Button", "InputSearch", "Card", "Tooltip"],
-  "note": "Sempre forneça aria-label descritivo — o ícone não é acessível por si só. O componente é 48×48px (área de toque), mas o círculo visual é menor; não reduza o elemento para caber em áreas menores.",
+  "note": "aria-label passa a ser obrigatório na interface: o ícone não é acessível por si só. Tamanhos: big 40px, medium 36px, small 32px (antes a metadata dizia 48px, o que estava errado).",
   "variants": ["primary", "secondary", "tertiary"],
-  "states": ["enabled", "hover", "pressed", "disabled"],
+  "states": ["enabled", "hover", "pressed", "disabled", "focused"],
   "slots": ["icon"],
   "tokens": {
-    "new": [],
-    "existing": [
-      "--button-color-primary-enabled",
-      "--button-color-primary-hover",
-      "--button-color-primary-pressed",
-      "--button-color-primary-disabled",
-      "--button-color-secondary-enabled",
-      "--button-color-secondary-hover",
-      "--button-color-secondary-pressed",
-      "--button-color-secondary-disabled",
-      "--button-color-tertiary-enabled",
-      "--button-color-tertiary-hover",
-      "--button-color-tertiary-pressed",
-      "--button-color-tertiary-disabled",
-      "--button-font-font-color-primary-enabled",
-      "--button-font-font-color-secondary-enabled",
-      "--button-font-font-color-tertiary-enabled",
-      "--button-border-radius-pill",
-      "--button-size-height"
-    ]
+    "new": ["button-color-*-danger-*", "button-font-font-color-*-danger-*", "button-border-color-secondary-danger-*"],
+    "existing": ["button-color-primary-*", "button-color-secondary-*", "button-color-tertiary-*", "button-font-font-color-*", "button-border-radius-pill", "button-size-height", "button-size-height-medium", "button-size-height-small", "focus-border-color-default", "focus-border-width-default"]
   },
-  "figma": {
-    "fileKey": "HeyN4w209HWh8rfpTDiwyf",
-    "nodeId": "4926:426",
-    "componentKey": "0a4fdb6997f71ed5c9ed5c9993d682090d55597e"
-  }
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "4926:426", "componentKey": "0a4fdb6997f71ed5c9ed5c9993d682090d55597e" }
 }

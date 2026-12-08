@@ -1,0 +1,28 @@
+{
+  "name": "InputDate",
+  "purpose": "Campo de data que aceita digitação no formato DD/MM/AAAA e abre um calendário como seletor.",
+  "useWhen": ["Informar uma data específica: vencimento, emissão, nascimento", "Filtros de período combinando dois campos de data"],
+  "doNotUseWhen": ["Datas relativas como \"últimos 7 dias\" — usar Chip ou Dropdown de períodos", "Texto livre — usar InputText"],
+  "pairsWith": ["Calendar", "Tooltip"],
+  "note": "Campo com máscara DD/MM/AAAA (insere as barras sozinho) e validação de data real, incluindo ano bissexto. value é uma string DD/MM/AAAA e onChange recebe (valor, Date | null). O slot calendar recebe o Calendar em um popover abaixo do campo, aberto no foco e fechado com Escape ou clique fora; open e onOpenChange permitem controlar. Sem o slot funciona só com digitação. O ícone de calendário é decorativo. Não existem tokens input-date*: usa input-base-* e, no popover, calendar-control-*. Informe o formato no texto de apoio.",
+  "variants": [],
+  "states": ["enabled", "hover", "pressed", "focused", "filled", "error", "disabled"],
+  "slots": ["icon", "calendar", "tooltip"],
+  "tokens": {
+    "new": [],
+    "existing": [
+      "input-base-*",
+      "calendar-control-color-default",
+      "calendar-control-border-radius-default",
+      "calendar-control-border-color-default",
+      "calendar-control-spacing-padding",
+      "shadow-*-level-3",
+      "shadow-*-contact",
+      "text-label-*",
+      "text-placeholder-text-*",
+      "text-support-text-*",
+      "font-family-jakarta"
+    ]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "11627:29210", "componentKey": "5a09ca8ab231310cb18b354f9f36343aa90f9e91" }
+}

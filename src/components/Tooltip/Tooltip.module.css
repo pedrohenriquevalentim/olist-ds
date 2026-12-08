@@ -1,0 +1,98 @@
+@import '../../generated/variables.css';
+
+/* ============================
+   Base
+   ============================ */
+
+.wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  min-height: var(--tooltip-size-height);
+  padding: 0 var(--tooltip-spacing-padding);
+  background-color: var(--tooltip-color-bg);
+  color: var(--tooltip-font-color);
+  border-radius: var(--tooltip-border-radius-default);
+  font-family: var(--font-family-jakarta);
+  font-size: var(--tooltip-font-size);
+  font-weight: var(--tooltip-font-weight);
+  line-height: var(--tooltip-font-line-height);
+  box-shadow:
+    0 var(--shadow-distance-level-3) var(--shadow-blur-level-3) var(--shadow-color-level-3),
+    0 var(--shadow-distance-contact) var(--shadow-blur-contact) var(--shadow-color-contact);
+  pointer-events: none;
+}
+
+/* Seta: triângulo CSS (base = arrow-2, altura = arrow-1) */
+.tooltip::after {
+  box-sizing: border-box;
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: var(--tooltip-size-arrow-1) solid transparent;
+}
+
+/* ============================
+   Posições (lado do gatilho em que o balão aparece)
+   ============================ */
+
+.top {
+  bottom: calc(100% + var(--tooltip-size-arrow-2));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.top::after {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-top-color: var(--tooltip-color-bg);
+}
+
+.bottom {
+  top: calc(100% + var(--tooltip-size-arrow-2));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bottom::after {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-bottom-color: var(--tooltip-color-bg);
+}
+
+.left {
+  right: calc(100% + var(--tooltip-size-arrow-2));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.left::after {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left-color: var(--tooltip-color-bg);
+}
+
+.right {
+  left: calc(100% + var(--tooltip-size-arrow-2));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.right::after {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-right-color: var(--tooltip-color-bg);
+}

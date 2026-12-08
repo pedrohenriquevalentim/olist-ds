@@ -1,0 +1,16 @@
+{
+  "name": "Overlay",
+  "purpose": "Camada translúcida que cobre a tela atrás de um conteúdo modal, escurecendo o fundo e isolando a interação.",
+  "useWhen": ["Atrás de Drawer, Modal ou AlertDialog para destacar o conteúdo em primeiro plano", "Bloquear a interação com a página enquanto uma decisão ou tarefa está aberta"],
+  "doNotUseWhen": ["Conteúdo que não bloqueia a página (tooltip, popover, menu) — não usar overlay", "Esmaecer um item desabilitado — usar o estado disabled do próprio componente"],
+  "pairsWith": ["Drawer", "Modal", "AlertDialog"],
+  "note": "É apenas a camada visual: não gerencia foco, scroll nem Escape, que ficam com o componente modal que a usa. Tem aria-hidden, pois é decorativo. Se aceitar onClick, o clique no fundo fecha o conteúdo, mas o AlertDialog não deve usar isso (exige decisão).",
+  "variants": [],
+  "states": [],
+  "slots": ["children"],
+  "tokens": {
+    "new": [],
+    "existing": ["overlay-color-default"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "9086:10249", "componentKey": "028e4bf4ce4b5f502d11d77be42fbb72ff1b723a" }
+}

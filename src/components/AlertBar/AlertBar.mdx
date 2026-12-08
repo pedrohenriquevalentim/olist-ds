@@ -1,0 +1,66 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as AlertBarStories from './AlertBar.stories';
+
+<Meta of={AlertBarStories} />
+
+# AlertBar
+
+Faixa de aviso fixa no conteúdo, com uma linha de texto e uma ação opcional, que comunica o estado de uma tela ou seção.
+
+## Import
+
+```tsx
+import { AlertBar } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Uso básico
+
+```tsx
+<AlertBar
+  intent="warning"
+  message="Seu certificado digital vence em 5 dias."
+  action={<Link href="/certificado">Ver detalhes</Link>}
+/>
+```
+
+<Canvas of={AlertBarStories.Neutro} />
+
+## Intenções
+
+`brand`, `neutral`, `informative`, `success`, `warning` e `error`. A cor de fundo, do texto e da borda inferior de 2px vêm dos tokens `--alert-bar-*`.
+
+<Canvas of={AlertBarStories.Intencoes} />
+
+## Com ação
+
+Passe um `Link` ou `Button` em `action`. Ele fica alinhado à direita da faixa.
+
+<Canvas of={AlertBarStories.ComAcao} />
+
+## Com ícone
+
+`icon` aceita qualquer ReactNode. Use `currentColor` nos SVGs para herdar a cor da intenção.
+
+<Canvas of={AlertBarStories.ComIcone} />
+
+## Quando usar
+
+- Aviso persistente sobre a tela inteira ou uma seção (manutenção, pendência, novidade).
+- Feedback de status com ação direta, como "Reenviar" ou "Ver detalhes".
+
+## Quando não usar
+
+- Confirmação passageira após uma ação: use Toast.
+- Erro de campo: use a mensagem do próprio input.
+- Decisão obrigatória: use AlertDialog.
+
+## Acessibilidade
+
+- `role="alert"` apenas na intenção `error`.
+- `role="status"` nas demais intenções.
+- O ícone é decorativo (`aria-hidden`).
+- A mensagem ocupa uma única linha e é truncada com reticências se faltar espaço.
+
+## Propriedades
+
+<Controls of={AlertBarStories.Neutro} />
