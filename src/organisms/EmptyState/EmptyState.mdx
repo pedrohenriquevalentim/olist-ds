@@ -1,0 +1,45 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as EmptyStateStories from './EmptyState.stories';
+
+<Meta of={EmptyStateStories} />
+
+# EmptyState
+
+Bloco que explica por que uma área está vazia ou indisponível e indica o próximo passo. O `tipo` define layout e ícone padrão.
+
+## Import
+
+```tsx
+import { EmptyState } from '@pedrohenriquevalentim/olist-ds';
+```
+
+## Vazio
+
+<Canvas of={EmptyStateStories.Vazio} />
+
+## Sem resultado, erro, sem permissão e sucesso
+
+<Canvas of={EmptyStateStories.SemResultado} />
+<Canvas of={EmptyStateStories.Erro} />
+<Canvas of={EmptyStateStories.SemPermissao} />
+<Canvas of={EmptyStateStories.Sucesso} />
+
+## Primeiro uso
+
+Alinhado à esquerda, com `media` e `eyebrow`.
+
+<Canvas of={EmptyStateStories.PrimeiroUso} />
+
+## Educativo
+
+Recebe os cards de apoio em `children`.
+
+<Canvas of={EmptyStateStories.Educativo} />
+
+## Props
+
+<Controls />
+
+## Quando usar
+
+Listas, tabelas e seções sem conteúdo, buscas sem resultado, erros e falta de permissão. Use no máximo uma ação primária. Para carregamento use skeleton; para avisos em páginas com conteúdo use `NoticeBar`.

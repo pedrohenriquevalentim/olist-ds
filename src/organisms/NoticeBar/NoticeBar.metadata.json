@@ -1,0 +1,26 @@
+{
+  "name": "NoticeBar",
+  "purpose": "Faixa de aviso de largura total que comunica um estado da página ou do fluxo (informação, sucesso, atenção, erro) com ação opcional e opção de dispensar.",
+  "useWhen": [
+    "Avisar algo que vale para a página inteira ou para uma seção (manutenção, pendência, limite de plano)",
+    "Comunicar o resultado de uma ação que precisa continuar visível até ser lida",
+    "Oferecer uma ação direta ligada ao aviso (link ou botão)"
+  ],
+  "doNotUseWhen": [
+    "Feedback transitório de uma ação pontual — use Toast",
+    "Confirmação que bloqueia o fluxo — use AlertDialog",
+    "Erro de um campo — use a mensagem do próprio campo",
+    "Mais de um aviso no mesmo slot — consolide em um só"
+  ],
+  "pairsWith": ["AlertBar", "Button", "Link"],
+  "note": "Compõe o AlertBar e acrescenta o slot de ação e o dismiss. No Figma, `action` (none/link/button) e `dismiss` (on/off) são variantes; no código, a ação é o slot `action` (passe Button ou Link do DS) e o X aparece quando `onDismiss` é informado. Máximo de uma Notice Bar por slot.",
+  "variants": ["intent: brand | informative | neutral | success | error | warning"],
+  "states": ["enabled"],
+  "slots": ["message", "action"],
+  "allowedZones": ["B0", "R", "C-F"],
+  "tokens": {
+    "new": [],
+    "existing": ["tokens do AlertBar (alert bar/*)", "tokens do Button e do Link"]
+  },
+  "figma": { "fileKey": "HeyN4w209HWh8rfpTDiwyf", "nodeId": "11925:4299", "componentKey": "f20b1f8f20865a89c7209717dc0c49a42851a4a3" }
+}

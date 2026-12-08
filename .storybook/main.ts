@@ -6,6 +6,8 @@ const config: StorybookConfig = {
     '../src/docs/**/*.stories.@(ts|tsx)',
     '../src/components/**/*.stories.@(ts|tsx)',
     '../src/components/**/*.mdx',
+    '../src/organisms/**/*.stories.@(ts|tsx)',
+    '../src/organisms/**/*.mdx',
   ],
   addons: [
     '@storybook/addon-docs',
