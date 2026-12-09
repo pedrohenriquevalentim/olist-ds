@@ -441,7 +441,7 @@
   "color/border/hover/product credito": "{base:color/product/credito 700}",
   "color/border/pressed/neutral": "{base:color/gray/gray 100}",
   "color/border/pressed/brand": "{base:color/blue/blue 300}",
-  "color/border/filled/neutral": "{base:color/gray/gray 0}",
+  "color/border/filled/neutral": "{base:color/gray/gray 600}",
   "color/border/selected/default": "{base:color/blue/blue 500}",
   "color/border/selected/product erp": "{base:color/product/erp 200}",
   "color/border/selected/product hub": "{base:color/product/hub 200}",
