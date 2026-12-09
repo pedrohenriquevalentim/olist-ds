@@ -1,6 +1,6 @@
 {
   "name": "@pedrohenriquevalentim/olist-ds",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Olist Design System — componentes React + tokens",
   "workspaces": [
     "packages/*"
